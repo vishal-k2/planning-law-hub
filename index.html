@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planning Law I Study Hub · BPC 7.2</title>
+<meta name="description" content="Free study hub for Planning Legislation I (BPC 7.2, SPA Delhi): 12-day plan, notes for all 8 units, solved 2024 and 2025 papers, flashcards, explainer videos and YouTube picks for every topic.">
+<meta name="theme-color" content="#ffd23f">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/hls.min.js" defer></script>
+<script src="assets/plv.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool: calm, quick, one tap to anything
+   IDEA a master-plan land-use sheet: each unit is a zone colour, the 12 days are plots along one road
+   PICTURE the strip of 12 day-plots on a yellow residential band, today's plot opened as the routine card
+   COLOUR yellow band #ffd23f, white sheet, ink #17202a, eight zone colours for the units
+   TYPE Barlow Condensed 700 for titles and times + Barlow for text
+   LAYOUT laptop: band with title, strip, today card; then exam and links side by side; topic index. phone: one column in the same order */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121519);--ink:light-dark(#17202a,#eef1f4);--mute:light-dark(#4b5563,#a7b0ba);--line:light-dark(#dfe3e8,#2c333b);--card:light-dark(#ffffff,#1a1f25);--soft:light-dark(#f4f5f7,#1a1f25);--band:light-dark(#ffd23f,#2b2510);--bandink:light-dark(#17202a,#ffe48a);--road:light-dark(#2a2f36,#0b0d10);--z1:#2f6fdb;--z2:#c8283a;--z3:#7b3fb5;--z4:#b85a0e;--z5:#0c7678;--z6:#5f6672;--z7:#8a5a2b;--z8:#23804a;--z0:light-dark(#17202a,#4a5563)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,52px)}
+h2{font-size:clamp(26px,4vw,34px)}
+h3{font-size:21px}
+p{margin:0}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.top{background:var(--band);color:var(--bandink)}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 24px}
+.sub{font-size:16px;margin-top:6px;max-width:62ch}
+.nav{display:flex;flex-wrap:wrap;gap:8px}
+.nav a{font-weight:600;text-decoration:none;border:2px solid currentColor;border-radius:999px;padding:8px 14px;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{background:var(--bandink);color:var(--band)}
+.status{margin:18px 0 10px;font-weight:600}
+.road{position:relative;margin:0 -8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 8px 0}
+.plots{display:grid;grid-template-columns:repeat(12,minmax(64px,1fr));gap:6px;padding-bottom:16px;border-bottom:12px solid var(--road);position:relative}
+.plots::after{content:"";position:absolute;left:0;right:0;bottom:-7px;border-bottom:2px dashed light-dark(#ffd23f,#8a7a3a)}
+.plot{scroll-snap-align:start;border:0;border-radius:4px 4px 0 0;color:#fff;font:inherit;text-align:left;padding:8px 8px 10px;min-height:86px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;outline-offset:3px;position:relative}
+.plot b{font-family:"Barlow Condensed",sans-serif;font-size:24px;line-height:1}
+.plot small{font-size:13px;line-height:1.2;opacity:.95}
+.plot .mk{position:absolute;top:6px;right:6px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid #17202a}
+.plot[aria-pressed=true]{box-shadow:0 0 0 3px var(--band),0 0 0 6px var(--bandink);transform:translateY(-4px)}
+.plot.past{opacity:.55}
+.plot:focus-visible{outline:3px solid var(--bandink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;border-radius:3px;display:inline-block;flex:none}
+.dot{width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid #17202a;display:inline-block}
+.today{background:var(--card);color:var(--ink);border-radius:10px;margin-top:20px;padding:clamp(16px,3vw,28px);box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.th{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px}
+.th p{color:var(--mute)}
+.sched{list-style:none;margin:0;padding:0}
+.sched>li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.sched>li:last-child{border-bottom:0;padding-bottom:0}
+.sched time{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:22px;line-height:1.1;white-space:nowrap}
+.sched time small{display:block;font-family:Barlow,sans-serif;font-weight:500;font-size:13px;color:var(--mute)}
+.sched .off{color:var(--mute)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:8px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:15px}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:hover{filter:brightness(1.15)}
+.btn:focus-visible,.chip:focus-visible,input:focus-visible{outline:3px solid var(--z1);outline-offset:2px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;padding:0;list-style:none;font-size:14px}
+.steps li{background:var(--soft);border-radius:6px;padding:3px 9px}
+.tl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.tl li{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;font-size:15px}
+.tl li>span{flex:1 1 220px}
+.ln{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:14px}
+.ln a{font-weight:600;white-space:nowrap}
+.tag{font-size:13px;color:var(--mute);white-space:nowrap}
+.hi{font-size:12px;font-weight:600;font-style:normal;border-radius:4px;padding:1px 6px;background:light-dark(#fff1c2,#3a3112);color:light-dark(#5c4300,#ffe48a);white-space:nowrap}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(20px,4vw,48px)}
+.sec h2{margin-bottom:12px}
+.bar{display:flex;height:58px;border-radius:8px;overflow:hidden;margin:14px 0 6px;font-family:"Barlow Condensed",sans-serif;font-weight:700;color:#fff}
+.bar div{display:flex;flex-direction:column;justify-content:center;padding:0 12px;line-height:1.05}
+.bar small{font-family:Barlow,sans-serif;font-weight:500;font-size:13px}
+.qs{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+.qs td,.qs th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.qs th{font-size:14px;color:var(--mute);font-weight:600}
+.qs .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{font-size:15px;margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:15px;min-height:40px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.rc{border:1.5px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px;background:var(--card)}
+.rc p{color:var(--mute);font-size:15px}
+.rc .btns{margin-top:auto;padding-top:6px}
+.vl{list-style:none;margin:4px 0 0;padding:0;font-size:15px;columns:2 200px;column-gap:18px}
+.vl li{break-inside:avoid;padding:3px 0}
+.vl a{text-decoration:none;border-bottom:1px solid var(--line)}
+.vl .tag{margin-left:4px}
+.find{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 14px}
+.find input{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);flex:1 1 240px}
+.unit{margin-top:0}
+.uh h3{display:flex;align-items:center;gap:10px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.uh h3 .sw{width:18px;height:18px}
+.uh h3 a{margin-left:auto;font-family:Barlow,sans-serif;font-size:14px;font-weight:600}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.trow .tt{font-weight:500}
+.trow .meta{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:3px}
+.trow .ln{justify-content:flex-end;align-self:center}
+.trow.flash{background:light-dark(#fff6d1,#2b2510)}
+.empty{padding:16px 0;color:var(--mute)}
+.btn.sm{min-height:40px;padding:6px 12px;font-size:14px;border:0;cursor:pointer;font-family:inherit}
+.btn[aria-expanded=true]{background:var(--z2)}
+.mp{grid-column:1/-1;flex:1 1 100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px;margin-top:10px;padding:12px;background:var(--soft);border-radius:10px}
+.vc{margin:0;display:flex;flex-direction:column;gap:6px}
+.vc video{width:100%;aspect-ratio:16/9;background:#000;border-radius:6px;display:block}
+.vc figcaption{display:flex;flex-direction:column;font-size:15px;line-height:1.35}
+.yc{display:flex;gap:12px;align-items:flex-start;text-decoration:none;background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:12px;font-size:15px;line-height:1.35}
+.yc:hover{border-color:#e62117}
+.yc>span:last-child{display:flex;flex-direction:column;gap:2px}
+.yc small{font-size:13px;color:var(--mute)}
+.yp{flex:none;width:52px;height:36px;border-radius:9px;background:#e62117;position:relative}
+.yp::after{content:"";position:absolute;left:21px;top:11px;border-left:13px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.ytnote{grid-column:1/-1;font-size:13px;color:var(--mute)}
+.yv .ytf{position:relative;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:6px;overflow:hidden;background:#000 center/cover no-repeat;cursor:pointer;display:block;color:#fff}
+.yv .ytf img{width:100%;height:100%;object-fit:cover;display:block;opacity:.88}
+.yv .ytf .yp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:48px;border-radius:12px}
+.yv .ytf .yp::after{left:27px;top:14px;border-left-width:18px;border-top-width:10px;border-bottom-width:10px}
+.yv .ytf:hover .yp,.yv .ytf:focus-visible .yp{background:#ff0000}
+.yv .ytf:focus-visible{outline:3px solid var(--z1);outline-offset:2px}
+.yv .ytf .st{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.78);font-size:13px;font-weight:600;padding:2px 8px;border-radius:4px}
+.yv .ytf .len{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.78);font-size:13px;padding:2px 6px;border-radius:4px}
+.vfb{position:relative;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:6px;overflow:hidden;background:#000;cursor:pointer;display:block;color:#fff}
+.vfb img{width:100%;height:100%;object-fit:cover;display:block}
+.vfb .pp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:60px;height:60px;border-radius:50%;background:rgba(23,32,42,.85);box-shadow:0 0 0 3px #fff}
+.vfb .pp::after{content:"";position:absolute;left:23px;top:18px;border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent}
+.vfb:hover .pp,.vfb:focus-visible .pp{background:var(--z2)}
+.vfb:focus-visible{outline:3px solid var(--z1);outline-offset:2px}
+.vfb .st{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.78);font-size:13px;font-weight:600;padding:2px 8px;border-radius:4px}
+.yv iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:6px;display:block;background:#000}
+.yv .jp{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.yv .jp button{font:inherit;font-size:13px;min-height:32px;padding:2px 10px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.yv .yl{font-size:13px;font-weight:600}
+.kinds{font-size:13px;color:var(--mute);white-space:nowrap}
+.yb{display:inline-block;width:16px;height:11px;border-radius:3px;background:#e62117;vertical-align:-1px;position:relative;margin-right:3px}
+.yb::after{content:"";position:absolute;left:6px;top:2.5px;border-left:5px solid #fff;border-top:3px solid transparent;border-bottom:3px solid transparent}
+.dn{font:inherit;font-size:14px;min-height:40px;padding:6px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.dn::before{content:"";width:16px;height:16px;border-radius:4px;border:2px solid var(--mute);display:inline-block;box-sizing:border-box}
+.dn[aria-pressed=true]{border-color:var(--z8);color:var(--z8);font-weight:600}
+.dn[aria-pressed=true]::before{background:var(--z8);border-color:var(--z8);box-shadow:inset 0 0 0 2px var(--card)}
+.trow.done .tt{color:var(--mute)}
+.prog{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 14px;font-size:15px}
+.prog .pb{flex:1 1 200px;height:10px;border-radius:999px;background:var(--soft);overflow:hidden;border:1px solid var(--line)}
+.prog .pb i{display:block;height:100%;background:var(--z8);width:0}
+.priv{font-size:12px;font-weight:600;border-radius:4px;padding:1px 6px;background:var(--soft);color:var(--mute);border:1px solid var(--line);margin-left:6px;vertical-align:2px;white-space:nowrap}
+.uh{margin-top:22px}
+footer{color:var(--mute);font-size:14px}
+@media(max-width:600px){.sched>li{grid-template-columns:1fr;gap:4px}.trow{grid-template-columns:1fr}.trow .ln{justify-content:flex-start}.plots{grid-template-columns:repeat(12,68px)}.bar{height:64px}.bar div{padding:0 8px}}
+@media(prefers-reduced-motion:reduce){.plot{transition:none}}
+@media(prefers-reduced-motion:no-preference){.plot{transition:transform .15s}}
+</style>
+</head>
+<body>
+<nav class="plbar" aria-label="Site"><a class="plbrand" href="./"><b>PL</b><span>Planning Law I</span></a><div class="pllinks"><a href="./" aria-current="page">Hub</a><a href="guide.html">Study guide</a><a href="papers.html">Solved papers</a><a href="trainer.html">Trainer</a><a href="explainers/">Explainers</a><a href="oneshot/">One-shot</a></div></nav>
+<header class="band top" id="today">
+ <div class="wrap">
+  <div class="head">
+   <div>
+    <h1>Planning Law I study hub</h1>
+    <p class="sub">BPC 7.2, SPA Delhi. Your 12-day plan, today's routine, the exam pattern and every resource, one tap away.</p>
+   </div>
+   <nav class="nav" aria-label="Sections"><a href="#exam">Exam pattern</a><a href="#links">All resources</a><a href="#topics">Topic index</a></nav>
+  </div>
+  <p class="status" id="status">12-day plan, 7 to 18 December.</p>
+  <div class="road" id="road"><div class="plots" id="plots" role="group" aria-label="12-day plan"></div></div>
+  <div class="legend" id="legend"></div>
+  <article class="today" aria-live="polite">
+   <div class="th"><h2 id="dt">Day 1</h2><p id="dsub"></p></div>
+   <ol class="sched" id="sched"></ol>
+  </article>
+ </div>
+</header>
+
+<main>
+<section class="band"><div class="wrap grid2">
+ <div class="sec" id="exam">
+  <h2>Exam pattern: 100 marks in 3 hours</h2>
+  <p>Q1 is compulsory. Then pick any two of Q2, Q3 and Q4.</p>
+  <div class="bar" role="img" aria-label="Q1 20 marks, then two chosen questions of 40 marks each">
+   <div style="flex:20;background:var(--z2)">Q1<small>20</small></div>
+   <div style="flex:40;background:var(--z1)">Your pick 1<small>40</small></div>
+   <div style="flex:40;background:var(--z5)">Your pick 2<small>40</small></div>
+  </div>
+  <table class="qs">
+   <thead><tr><th>Question</th><th>What you do</th><th class="n">Marks</th></tr></thead>
+   <tbody>
+    <tr><td>Q1</td><td>Fill in the blanks, about 10 blanks of 2 marks. Only from topics taught in class.</td><td class="n">20</td></tr>
+    <tr><td>Q2</td><td>Any 4 of 6 short answers, 10 marks each</td><td class="n">40</td></tr>
+    <tr><td>Q3</td><td>Any 4 of 6 short answers, 10 marks each</td><td class="n">40</td></tr>
+    <tr><td>Q4</td><td>Any 2 of 4 long answers, 20 marks each</td><td class="n">40</td></tr>
+   </tbody>
+  </table>
+  <p class="note"><b>Answer length.</b> A 10-mark answer is 1.5 to 2 pages: a definition, one table, one case, one planning example and a one-line conclusion. A 20-mark answer is 3 to 4 pages with at least one diagram or timeline.</p>
+  <p class="note"><b>Asked in both 2024 and 2025.</b> Tap one to find it in the topic index.</p>
+  <div class="chips" id="rep" style="margin-top:8px"></div>
+ </div>
+ <div class="sec" id="routine">
+  <h2>Every day, the same routine</h2>
+  <ol class="sched">
+   <li><time>7:40 am<small>20 min</small></time><div><b>Flashcards, due cards only.</b> Say each answer aloud before you flip it.</div></li>
+   <li><time>Study<small>60 min</small></time><div><b>One new unit.</b><ul class="steps"><li>Watch the video</li><li>Read the unit tab</li><li>Blurt 5 min on blank paper</li><li>Fix gaps in red</li></ul></div></li>
+   <li><time>Practice<small>30 min</small></time><div><b>10 blanks</b> from the Blanks bank, 1 minute each.</div></li>
+   <li><time>Write<small>45 min</small></time><div><b>One 10-mark answer by hand</b> in 15 minutes, then compare with the model answer.</div></li>
+   <li><time>6:40 pm<small>20 min</small></time><div><b>Q1 mock</b> on days 2, 4, 7, 10 and 12: 10 blanks in 10 minutes, then check and note misses.</div></li>
+   <li><time>Night<small>15 min</small></time><div><b>Blurt today's unit once more</b>, then tick Watched, Blurted, Flashcards and Answer written in Notion.</div></li>
+  </ol>
+ </div>
+</div></section>
+
+<section class="band" style="background:var(--soft)" id="links"><div class="wrap">
+ <h2 style="margin-bottom:14px">All resources</h2>
+ <div class="res" id="res"></div>
+</div></section>
+
+<section class="band" id="topics"><div class="wrap">
+ <h2>Topic index</h2>
+ <p style="color:var(--mute);margin-top:6px;max-width:70ch">48 topics in 8 units. Tap <b>Watch</b> to play a topic's videos right here: our explainer, the exact part of the one-shot, and the YouTube picks, which play on this page and start at the right minute. Each row also links the notes and a written answer. Tick <b>Done</b> when a topic is finished; ticks are saved in this browser.</p>
+ <div class="find">
+  <input id="q" type="search" placeholder="Search a topic, case or Act" aria-label="Search topics">
+  <button class="chip" id="asked" aria-pressed="false">Asked in past papers</button>
+  <button class="chip" id="hasyt" aria-pressed="false"><i class="yb" aria-hidden="true"></i>Has YouTube</button>
+ </div>
+ <div class="prog" id="prog"></div>
+ <div class="chips" id="ufil" aria-label="Filter by unit"></div>
+ <div id="list"></div>
+</div></section>
+</main>
+
+<footer class="band" style="padding-top:0"><div class="wrap">
+ <p>Exam date not announced yet, so the plan assumes 7 to 18 December 2026. The notes are our own summaries of the class material for BPC 7.2; "Beyond notes" marks anything added from outside it. YouTube videos belong to their channels and play through YouTube.</p>
+</div></footer>
+
+<script>
+{
+const D={"topics": [{"u": 1, "t": "Definitions of law (Austin, Kelsen, inter/intra-personal)", "p": "High", "a": "2024 Q1, 2025 Q1", "d": 1, "v": {"k": "own", "n": "10"}, "m": null, "g": "u1-1", "clips": [[1, 10.5, 132.9, "What is law, and its five sources"]], "yt": [{"id": "Z_XsVWcWd2Y", "t": "Austin's Definition of Law | Jurisprudence", "c": "The Law Academy", "d": 598, "l": "English", "s": 0, "j": [], "n": ""}, {"id": "3Ts-NMs0Y-0", "t": "Kelsen's Pure Theory of Law | Concept of Grundnorm", "c": "The Law Insight", "d": 434, "l": "Hindi / Hinglish", "s": 0, "j": [], "n": ""}]}, {"u": 1, "t": "Five sources of law; international treaties and conventions", "p": "High", "a": "2024 Q2a, 2025 Q2a", "d": 1, "v": {"k": "own", "n": "10"}, "m": "A2", "g": "u1-2", "clips": [[1, 10.5, 132.9, "What is law, and its five sources"]], "yt": [{"id": "-4TbtDcoAIE", "t": "Sources of Law (JIGL)", "c": "CS Wallah by PW", "d": 5722, "l": "Hindi / Hinglish", "s": 1200, "j": [[1200, "Sources of law"], [3650, "Custom"]], "n": "Long class. It starts at the sources of law; tap a time to jump."}]}, {"u": 1, "t": "Jurisdiction: territorial, pecuniary, subject-matter", "p": "High", "a": "2024 Q1", "d": 1, "v": null, "m": null, "g": "u1-7", "clips": [[1, 162.3, 214.0, "Courts and the three jurisdictions"]], "yt": [{"id": "BmhbDhdtNX4", "t": "Jurisdiction Explained | Types & Examples", "c": "Priya Jain", "d": 626, "l": "Hindi / Hinglish", "s": 0, "j": [], "n": ""}]}, {"u": 1, "t": "Federal structure and why town planning laws differ by state", "p": "Medium", "a": "2024 Q1", "d": 1, "v": null, "m": null, "g": "u1-8", "clips": [[1, 214.0, 262.8, "Federal structure: why TP laws differ"]], "yt": [{"id": "P3ajvfRcm-I", "t": "Three lists of the Constitution: Union, State and Concurrent", "c": "The Learning Lens", "d": 187, "l": "", "s": 0, "j": [], "n": "Land and local government are on the State List, which is why each State has its own planning Act."}]}, {"u": 1, "t": "How a bill becomes an act; bill vs act", "p": "Medium", "a": "", "d": 1, "v": null, "m": null, "g": "u1-4", "clips": [[1, 262.8, 330.9, "How a bill becomes an Act"]], "yt": [{"id": "oOTPsAcIRIQ", "t": "From Bill to Law: Understanding India’s Legislative Process", "c": "Universal Group of Institutions", "d": 60, "l": "Hindi / Hinglish", "s": 0, "j": [], "n": "Short overview. An ordinary bill needs a simple majority, not two-thirds (see Fixes in the study guide)."}]}, {"u": 1, "t": "Act, rules, regulations, bylaws, guidelines; MP → DCR → BBL → NBC", "p": "Medium", "a": "", "d": 1, "v": {"k": "own", "n": "08"}, "m": null, "g": "u1-5", "clips": [[1, 365.4, 417.8, "Act, rules, regulations, bye-laws"]], "yt": [{"id": "4LQ2UrPUu5I", "t": "Difference between Act, Bill, Rules, Regulations, Ordinance, Bye-Laws", "c": "Priya Jain", "d": 984, "l": "Hindi / Hinglish", "s": 0, "j": [], "n": ""}]}, {"u": 1, "t": "Constitutional vs statutory authorities", "p": "Low", "a": "", "d": 1, "v": null, "m": null, "g": "u1-6", "clips": [[1, 330.9, 365.4, "Constitutional vs statutory authorities"]]}, {"u": 1, "t": "Mistake of law vs mistake of fact", "p": "Medium", "a": "", "d": 1, "v": null, "m": null, "g": "u1-7", "clips": [[1, 417.8, 435.8, "Mistake of law vs mistake of fact"]]}, {"u": 2, "t": "Legal right; legal vs moral rights; ubi jus ibi remedium", "p": "High", "a": "2024 Q3a, Q4a", "d": 2, "v": null, "m": "A12", "g": "u2-1", "clips": [[2, 9.6, 112.5, "What is a legal right (20 marks, 2024)"]]}, {"u": 2, "t": "Article 21 (health, shelter), 48A, 51A(g)", "p": "High", "a": "2024 Q1, 2025 Q1", "d": 2, "v": null, "m": null, "g": "u2-3", "clips": [[2, 112.5, 187.4, "Article 21, 48A and 51A(g)"]], "yt": [{"id": "Esasbjws6_k", "t": "Article 21 | Right to Life Explained | Polity Simplified", "c": "Drishti IAS : English", "d": 799, "l": "English", "s": 0, "j": [], "n": ""}]}, {"u": 2, "t": "Five writs; Articles 32 and 226", "p": "High", "a": "2024 Q3c", "d": 2, "v": null, "m": null, "g": "u2-4", "clips": [[2, 294.8, 384.9, "The five writs"]], "yt": [{"id": "ZkLqIN6A4IA", "t": "Types of Writs in Indian Constitution", "c": "Padhaku Log", "d": 959, "l": "Hindi / Hinglish", "s": 0, "j": [], "n": ""}]}, {"u": 2, "t": "Writ vs PIL; locus standi; Bichhri case", "p": "High", "a": "2024 Q2f, 2025 Q3a", "d": 2, "v": null, "m": "A11", "g": "u2-5", "clips": [[2, 384.9, 497.3, "Writ petition vs PIL; Bichhri case"]], "yt": [{"id": "NT-VbNsCeW4", "t": "Public Interest Litigation: How Courts Changed India", "c": "National Law Training Institute", "d": 1003, "l": "English", "s": 0, "j": [], "n": ""}]}, {"u": 2, "t": "UN four generations of rights", "p": "Medium", "a": "", "d": 2, "v": null, "m": null, "g": "u2-2", "clips": [[2, 563.3, 629.0, "UN generations of rights; public trust"]], "yt": [{"id": "XlZXOAcLK7Q", "t": "Three Generations of Rights: Evolution of Rights in 3 Waves", "c": "POL SC HELP", "d": 606, "l": "", "s": 0, "j": [], "n": "Covers the first three generations; the class adds a fourth."}]}, {"u": 2, "t": "Principles of natural justice; suo motu", "p": "Medium", "a": "", "d": 2, "v": null, "m": null, "g": "u2-6", "clips": [[2, 497.3, 563.3, "Principles of natural justice"]], "yt": [{"id": "d0hSg8VsSt0", "t": "Principles of Natural Justice: Nemo judex in causa sua", "c": "LEGAL PRECEPT", "d": 508, "l": "English", "s": 0, "j": [], "n": ""}]}, {"u": 2, "t": "Directive Principles of State Policy", "p": "Medium", "a": "", "d": 2, "v": null, "m": null, "g": "u2-7", "clips": [[2, 187.4, 294.8, "Fundamental rights, DPSP and duties"]], "yt": [{"id": "JBy7JegqQoQ", "t": "In-Depth: Directive Principles of State Policy", "c": "Sansad TV", "d": 1274, "l": "English", "s": 0, "j": [], "n": "Long discussion programme. Search the transcript for \"39(b)\" or \"48A\"."}]}, {"u": 3, "t": "Shankari Prasad and the First Amendment (31A, 31B, Ninth Schedule)", "p": "High", "a": "2025 Q4a", "d": 3, "v": {"k": "own", "n": "07"}, "m": "A8", "g": "u3-4", "clips": [[3, 298.7, 466.8, "First Amendment 1951 and Shankari Prasad (20 marks, 2025)"]], "yt": [{"id": "45MIa1diBRw", "t": "Shankari Prasad vs Union of India (1951)", "c": "Legalcart", "d": 49, "l": "English", "s": 0, "j": [], "n": ""}, {"id": "w6x4XLS-Hv8", "t": "How did the Zamindari System End in India? Shankari Prasad case", "c": "StudyIQ Judiciary", "d": 978, "l": "Hindi / Hinglish", "s": 0, "j": [], "n": ""}]}, {"u": 3, "t": "Maneklal Chhotalal (Bombay Town Planning Act)", "p": "High", "a": "", "d": 3, "v": {"k": "own", "n": "04"}, "m": null, "g": "u3-3", "clips": [[3, 814.9, 952.3, "Maneklal Chhotalal, 1967: can a TP scheme take your land?"]]}, {"u": 3, "t": "44th Amendment and Article 300A", "p": "High", "a": "", "d": 4, "v": {"k": "own", "n": "07"}, "m": null, "g": "u3-6", "clips": [[3, 561.5, 654.5, "44th Amendment and Article 300A"], [3, 163.4, 298.7, "Right to property: the timeline, 1950 to 2024"]], "yt": [{"id": "rUBASPYDlqw", "t": "How the socialist state took our right to property", "c": "ThePrint", "d": 1444, "l": "English", "s": 780, "j": [], "n": ""}, {"id": "o3UVdxpwVcI", "t": "SC ruling rejecting blanket state control over private property", "c": "PTI News", "d": 205, "l": "English", "s": 0, "j": [], "n": ""}]}, {"u": 3, "t": "Article 39(b): Property Owners Association 2024", "p": "High", "a": "2025 Q3e", "d": 4, "v": {"k": "own", "n": "07"}, "m": "A9", "g": "u3-7", "clips": [[3, 654.5, 814.9, "Article 39(b): the 2024 private property case"]], "yt": [{"id": "rUBASPYDlqw", "t": "How the socialist state took our right to property", "c": "ThePrint", "d": 1444, "l": "English", "s": 465, "j": [], "n": ""}, {"id": "o3UVdxpwVcI", "t": "SC ruling rejecting blanket state control over private property", "c": "PTI News", "d": 205, "l": "English", "s": 0, "j": [], "n": ""}]}, {"u": 3, "t": "Golak Nath, Kesavananda, Minerva Mills, Waman Rao", "p": "Medium", "a": "", "d": 3, "v": {"k": "own", "n": "07"}, "m": null, "g": "u3-5", "clips": [[3, 466.8, 561.5, "Golak Nath, Kesavananda, Minerva Mills, Waman Rao"]], "yt": [{"id": "QvbqAG21bGY", "t": "Parliament can’t amend Fundamental Rights: Golaknath", "c": "Civilsdaily IAS", "d": 371, "l": "Hindi / Hinglish", "s": 0, "j": [], "n": ""}, {"id": "Z55FTQk_LRc", "t": "Explained: The Kesavananda Bharati Case", "c": "Drishti IAS English", "d": 689, "l": "English", "s": 0, "j": [], "n": ""}, {"id": "ww72yg-2IA4", "t": "Keshavananda Bharti Case, Explained", "c": "Live Law", "d": 487, "l": "English", "s": 125, "j": [[125, "Facts"], [398, "Basic structure"]], "n": ""}, {"id": "Cz2gf0TCcJQ", "t": "Waman Rao v Union of India (1981) Explained", "c": "BHARAT that is INDIA", "d": 429, "l": "Hindi / Hinglish", "s": 0, "j": [], "n": ""}]}, {"u": 3, "t": "Zamindari system and land reforms", "p": "Medium", "a": "", "d": 3, "v": null, "m": null, "g": "u3-8", "clips": [[3, 78.3, 163.4, "Zamindari and land reform"]], "yt": [{"id": "w6x4XLS-Hv8", "t": "How did the Zamindari System End in India? Shankari Prasad case", "c": "StudyIQ Judiciary", "d": 978, "l": "Hindi / Hinglish", "s": 0, "j": [], "n": ""}, {"id": "bzlWXDengO8", "t": "Land Reforms in India | 7 PM Highlights", "c": "ForumIAS Official", "d": 643, "l": "", "s": 0, "j": [], "n": ""}]}, {"u": 3, "t": "Locke, Rousseau, Hobbes, Hume on property", "p": "Low", "a": "", "d": 3, "v": null, "m": null, "g": "u3-2", "clips": [[3, 11.9, 78.3, "Why we own anything: four thinkers"]], "yt": [{"id": "DsQ932QazvA", "t": "Essential John Locke: The Right to Property", "c": "The Fraser Institute", "d": 139, "l": "English", "s": 0, "j": [], "n": ""}]}, {"u": 4, "t": "Land as a bundle of rights; legal meaning of land", "p": "High", "a": "2024 Q3a, 2025 Q3b", "d": 5, "v": {"k": "own", "n": "06"}, "m": "A12", "g": "u4-1", "clips": [[4, 10.1, 143.0, "What land means in law (and more)"]], "yt": [{"id": "RnbFDwRbVMI", "t": "Bundle of Rights", "c": "PrepAgent", "d": 252, "l": "English", "s": 0, "j": [], "n": "A US real-estate example, but the same idea as \"land as a bundle of rights\"."}]}, {"u": 4, "t": "Freehold vs leasehold vs leave and licence; DDA perpetual lease", "p": "High", "a": "2024 Q3e, 2025 Q3d", "d": 5, "v": {"k": "own", "n": "09"}, "m": "A7", "g": "u4-4", "clips": [[4, 143.0, 351.7, "Freehold, leasehold, leave and licence (and more)"]], "yt": [{"id": "wVSpDCO6OQY", "t": "Difference between leasehold and freehold property", "c": "Mirror Now", "d": 110, "l": "English", "s": 0, "j": [], "n": ""}, {"id": "pOttkwMY_Ec", "t": "Sections 105–107, Lease of Immovable Property", "c": "Dr. Archna Sukhija", "d": 1015, "l": "", "s": 0, "j": [], "n": ""}]}, {"u": 4, "t": "Seven attributes of ownership", "p": "Medium", "a": "", "d": 5, "v": {"k": "own", "n": "06"}, "m": null, "g": "u4-2", "clips": [[4, 38.8, 143.0, "Land as a bundle of rights; seven attributes"]], "yt": [{"id": "KJwX5HUiSq4", "t": "Concept of Ownership and Possession", "c": "The Vaidha", "d": 1510, "l": "Hindi / Hinglish", "s": 0, "j": [], "n": ""}]}, {"u": 4, "t": "Owner, possessor, occupier; adverse possession; revenue records", "p": "Medium", "a": "", "d": 5, "v": null, "m": null, "g": "u4-3", "clips": [[4, 351.7, 437.3, "Four people on land; revenue records"]], "yt": [{"id": "KJwX5HUiSq4", "t": "Concept of Ownership and Possession", "c": "The Vaidha", "d": 1510, "l": "Hindi / Hinglish", "s": 0, "j": [], "n": ""}]}, {"u": 4, "t": "Apartments, pro-rata share, AOA vs RWA, redevelopment", "p": "Medium", "a": "2025 Q4b", "d": 5, "v": null, "m": "A12", "g": "u4-6", "clips": [[4, 437.3, 608.4, "Apartments: what do you own? (and more)"]]}, {"u": 5, "t": "Agreement vs contract; competence; how a contract ends", "p": "High", "a": "2024 Q2b", "d": 6, "v": null, "m": null, "g": "u5-2", "clips": [[5, 41.5, 183.0, "Agreement vs contract (2024, 10 marks) (and more)"]], "yt": [{"id": "i5rRe46CvIk", "t": "Difference between Agreement and Contract | Indian Contract Act 1872", "c": "StudyIQ IAS", "d": 1075, "l": "Hindi / Hinglish", "s": 0, "j": [], "n": ""}]}, {"u": 5, "t": "Free will and what vitiates it", "p": "High", "a": "2024 Q2c, 2025 Q2b", "d": 6, "v": null, "m": "A3", "g": "u5-3", "clips": [[5, 183.0, 277.3, "Free will in a contract (both years)"]], "yt": [{"id": "4qPnrmMz0yo", "t": "Free Consent: Coercion, Undue Influence", "c": "Advocate Farheen Ansari", "d": 734, "l": "Hindi / Hinglish", "s": 0, "j": [], "n": ""}]}, {"u": 5, "t": "Sale deed vs agreement to sell", "p": "High", "a": "2024 Q3d", "d": 6, "v": null, "m": null, "g": "u5-5", "clips": [[5, 277.3, 328.4, "Sale deed vs agreement to sell (2024)"]], "yt": [{"id": "N24yrfcoJ_0", "t": "Difference Between Sale and Agreement to Sell", "c": "Key Differences", "d": 445, "l": "English", "s": 0, "j": [], "n": ""}]}, {"u": 5, "t": "Registration: purpose; not proof of ownership; Torrens", "p": "High", "a": "2024 Q2f, 2025 Q2f", "d": 6, "v": null, "m": "A11", "g": "u5-7", "clips": [[5, 328.4, 507.3, "Registration: purpose, and not proof of ownership"]], "yt": [{"id": "SYjbYxh0xak", "t": "SC: Registered Deed Doesn’t Guarantee Ownership", "c": "CNBC-TV18", "d": 232, "l": "English", "s": 0, "j": [], "n": ""}]}, {"u": 5, "t": "Third-party rights; compensation vs consideration", "p": "Medium", "a": "2025 Q2f", "d": 6, "v": null, "m": "A11", "g": "u5-4", "clips": [[5, 507.3, 558.5, "Third-party rights; consideration vs compensation (2025)"]]}, {"u": 5, "t": "Contract of service vs contract for service", "p": "Medium", "a": "", "d": 6, "v": null, "m": null, "g": "u5-6", "clips": [[5, 558.5, 590.5, "Contract of service vs contract for service"]], "yt": [{"id": "awtxP2Y-fBQ", "t": "Difference between Contract of Service vs Contract for Service", "c": "Labour Law with LawSikho", "d": 339, "l": "English", "s": 0, "j": [], "n": ""}]}, {"u": 5, "t": "Registration and land-record reform (Haryana, Draft Bill 2025)", "p": "Medium", "a": "", "d": 6, "v": null, "m": null, "g": "u4-7", "clips": [[5, 328.4, 507.3, "Registration: purpose, and not proof of ownership"]], "yt": [{"id": "QLHqSS_NZEM", "t": "NITI Aayog's Model Bill on Conclusive Land Titling", "c": "Drishti IAS : English", "d": 283, "l": "English", "s": 0, "j": [], "n": ""}]}, {"u": 6, "t": "Eminent domain; LA Act 1894 vs LARR 2013 vs TPA", "p": "High", "a": "2024 Q3b, 2025 Q3c", "d": 7, "v": {"k": "own", "n": "05"}, "m": "A6", "g": "u6-1", "clips": [[6, 10.8, 246.6, "Land acquisition vs transfer of property (and more)"]], "yt": [{"id": "rZnCnFdbLHg", "t": "Lecture 35: Land Acquisition Act", "c": "IIT Roorkee NPTEL", "d": 3078, "l": "English", "s": 745, "j": [], "n": "The NPTEL one is a full lecture; it starts at the part for this topic."}, {"id": "eOo5tTx9JDA", "t": "Land Acquisition Act 2013: Public Purpose", "c": "Niyamath Nisha", "d": 851, "l": "English", "s": 0, "j": [], "n": "The NPTEL one is a full lecture; it starts at the part for this topic."}]}, {"u": 6, "t": "Market value, solatium; Mihin Laling 2025", "p": "Medium", "a": "", "d": 7, "v": {"k": "own", "n": "05"}, "m": null, "g": "u6-5", "clips": [[6, 146.6, 246.6, "LARR 2013, solatium and Mihin Laling"]], "yt": [{"id": "rZnCnFdbLHg", "t": "Lecture 35: Land Acquisition Act", "c": "IIT Roorkee NPTEL", "d": 3078, "l": "English", "s": 2040, "j": [], "n": "The NPTEL one is a full lecture; it starts at the part for this topic."}, {"id": "eOo5tTx9JDA", "t": "Land Acquisition Act 2013: Public Purpose", "c": "Niyamath Nisha", "d": 851, "l": "English", "s": 0, "j": [], "n": "The NPTEL one is a full lecture; it starts at the part for this topic."}]}, {"u": 6, "t": "Compensatory FAR, TDR, purchasable FAR", "p": "Medium", "a": "", "d": 7, "v": {"k": "own", "n": "11"}, "m": null, "g": "u6-6", "clips": [[6, 246.6, 416.2, "Paying in floor area: compensatory FAR and TDR (and more)"]], "yt": [{"id": "a0kKVKzbiY4", "t": "Transferable Development Rights (TDR) Explained", "c": "Asset Yogi", "d": 877, "l": "Hindi / Hinglish", "s": 0, "j": [], "n": ""}]}, {"u": 7, "t": "Unauthorised vs illegal construction; Supertech twin towers", "p": "High", "a": "2024 Q2e, 2025 Q1, Q2e", "d": 8, "v": {"k": "own", "n": "01"}, "m": "A5", "g": "u7-3", "clips": [[7, 147.9, 304.4, "Unauthorised vs illegal construction"]], "yt": [{"id": "9E0Gbn8HnAU", "t": "SC Calls Out Noida Authority–Builder Nexus (Supertech)", "c": "Moneycontrol", "d": 230, "l": "English", "s": 0, "j": [], "n": ""}]}, {"u": 7, "t": "Show cause notice and inter-office memo", "p": "High", "a": "2024 Q4c, 2025 Q4d", "d": 8, "v": {"k": "own", "n": "02"}, "m": "A1", "g": "u7-6", "clips": [[7, 304.4, 462.5, "Writing a show cause notice (20 marks)"]], "yt": [{"id": "WkHsiIbyTIw", "t": "Principle of Natural Justice | Rule Against Bias | Audi alteram partem", "c": "StudyIQ IAS", "d": 1168, "l": "Hindi / Hinglish", "s": 0, "j": [], "n": "The principle behind every show cause notice. For the letter format, use Model answer A1."}]}, {"u": 7, "t": "Slum vs squatter", "p": "High", "a": "2024 Q1, Q2d; 2025 Q1, Q2d", "d": 8, "v": {"k": "own", "n": "03"}, "m": "A4", "g": "u7-7", "clips": [[7, 462.5, 587.5, "Slum vs squatter"]], "yt": [{"id": "WLX6DVBxUhw", "t": "What is a Slum: Definition of a Global Housing Crisis", "c": "Habitat for Humanity Great Britain", "d": 139, "l": "English", "s": 0, "j": [], "n": ""}]}, {"u": 7, "t": "Liabilities: strict, absolute, vicarious; Rylands v Fletcher", "p": "High", "a": "2024 Q1, 2025 Q1, Q2c", "d": 8, "v": null, "m": null, "g": "u7-8", "clips": [[7, 587.5, 733.7, "Three types of liability (blank in both years)"]], "yt": [{"id": "Uc3rOt1Voac", "t": "Rule of Strict Liability and Absolute Liability", "c": "Legal Bites Academy", "d": 888, "l": "English", "s": 0, "j": [], "n": ""}]}, {"u": 7, "t": "Completion vs occupancy certificate; RERA", "p": "High", "a": "2025 Q3f", "d": 8, "v": null, "m": "A12", "g": "u7-5", "clips": [[7, 733.7, 823.8, "Completion vs occupancy certificate; RERA (2025)"]], "yt": [{"id": "o2En3CFKDTc", "t": "Occupancy Certificate & Completion Certificate", "c": "Asset Yogi", "d": 837, "l": "Hindi / Hinglish", "s": 495, "j": [], "n": ""}]}, {"u": 7, "t": "Master plan as law; plan hierarchy; zoning", "p": "Medium", "a": "", "d": 8, "v": {"k": "own", "n": "08"}, "m": null, "g": "u7-2", "clips": [[7, 12.0, 147.9, "Why planning law began; the plan hierarchy (and more)"]], "yt": [{"id": "docdJdD9gWg", "t": "Master Plan and Zonal Development Plan (UP Urban Planning and Development Act 1973)", "c": "Advocate Kapish Srivastava", "d": 519, "l": "", "s": 0, "j": [], "n": ""}]}, {"u": 7, "t": "Plague, health and hygiene; planner's social role", "p": "Medium", "a": "2024 Q4b, Q4d", "d": 8, "v": {"k": "own", "n": "08"}, "m": "A12", "g": "u7-1", "clips": [[7, 12.0, 106.2, "Why planning law began; the plan hierarchy"], [7, 823.8, 893.4, "Are planners responsible for crime? (20 marks, 2024)"]], "yt": [{"id": "6lkAnGuz-PA", "t": "Bombay Plague 1896 | The Plague That Changed Mumbai", "c": "Siddhesh Jaiswal", "d": 486, "l": "English", "s": 0, "j": [], "n": ""}]}, {"u": 8, "t": "Two laws (besides TP and DA Acts) needed to plan an area", "p": "High", "a": "2024 Q3f, 2025 Q4c", "d": 9, "v": null, "m": "A10", "g": "u8-7", "clips": [[8, 7.4, 70.1, "Two laws to plan an area (both years)"]], "yt": [{"id": "3KooEwZtLcw", "t": "Real Estate Regulation and Development Act 2016: Analysing RERA", "c": "StudyIQ IAS", "d": 1554, "l": "English", "s": 0, "j": [], "n": "RERA is one of the laws you can pick for \"two legislations\"."}]}, {"u": 8, "t": "Forest laws: 1927, 1980, 2006", "p": "Medium", "a": "", "d": 9, "v": null, "m": null, "g": "u8-1", "clips": [[8, 70.1, 143.5, "Forest laws"]], "yt": [{"id": "PI8_-OhX3Jk", "t": "Forest Rights Act: Rights & Challenges", "c": "BYJU’S IAS", "d": 1752, "l": "English", "s": 0, "j": [], "n": ""}]}, {"u": 8, "t": "Environment laws; public trust doctrine", "p": "Medium", "a": "", "d": 9, "v": null, "m": null, "g": "u8-2", "clips": [[8, 143.5, 180.8, "Environment laws"], [2, 563.3, 629.0, "UN generations of rights; public trust"]], "yt": [{"id": "KxP2xCfqIVE", "t": "M.C. Mehta v. Kamal Nath | Public Trust Doctrine", "c": "lawHub", "d": 307, "l": "", "s": 0, "j": [], "n": ""}]}, {"u": 8, "t": "EPZ → SEZ → GCC", "p": "Medium", "a": "", "d": 9, "v": null, "m": null, "g": "u8-3", "clips": [[8, 180.8, 239.6, "EPZ to SEZ to GCC"]], "yt": [{"id": "6pVO12wpPKY", "t": "India’s SEZ Journey: From 1965 Law to High-Tech Growth Hubs", "c": "The Secretariat", "d": 330, "l": "English", "s": 0, "j": [], "n": ""}]}], "vids": [{"n": "01", "slug": "01-unauthorised-vs-illegal", "s": "Unauthorised vs illegal", "u": 7, "dur": 142}, {"n": "02", "slug": "02-show-cause-notice", "s": "Show cause notice", "u": 7, "dur": 143}, {"n": "03", "slug": "03-slum-vs-squatter", "s": "Slum vs squatter", "u": 7, "dur": 115}, {"n": "04", "slug": "04-maneklal-tp-scheme", "s": "Maneklal Chhotalal, 1967", "u": 3, "dur": 134}, {"n": "05", "slug": "05-land-acquisition-vs-tpa", "s": "Acquisition vs transfer", "u": 6, "dur": 126}, {"n": "06", "slug": "06-land-bundle-of-rights", "s": "Land as a bundle of rights", "u": 4, "dur": 93}, {"n": "07", "slug": "07-right-to-property-timeline", "s": "Right to property, 1950-2024", "u": 3, "dur": 131}, {"n": "08", "slug": "08-plague-and-plan-hierarchy", "s": "Why planning law began", "u": 7, "dur": 88}, {"n": "09", "slug": "09-freehold-leasehold-licence", "s": "Freehold, leasehold, licence", "u": 4, "dur": 88}, {"n": "10", "slug": "10-sources-of-law", "s": "Sources of law", "u": 1, "dur": 112}, {"n": "11", "slug": "11-tdr-compensatory-far", "s": "TDR and compensatory FAR", "u": 6, "dur": 121}], "parts": [{"n": 0, "name": "Start here", "dur": 112}, {"n": 1, "name": "Unit 1: Law basics", "dur": 516}, {"n": 2, "name": "Unit 2: Rights and remedies", "dur": 717}, {"n": 3, "name": "Unit 3: Property and the Constitution", "dur": 1047}, {"n": 4, "name": "Unit 4: Ownership and tenure", "dur": 695}, {"n": 5, "name": "Unit 5: Contracts and registration", "dur": 669}, {"n": 6, "name": "Unit 6: Land acquisition", "dur": 493}, {"n": 7, "name": "Unit 7: Planning control", "dur": 998}, {"n": 8, "name": "Unit 8: Other laws for planning", "dur": 293}, {"n": 9, "name": "Exam strategy", "dur": 68}]};
+const L={guide:"guide.html",trainer:"trainer.html",expl:"explainers/",one:"oneshot/",papers:"papers.html",notion:"https://app.notion.com/p/42e0074553f081ad8b3cd186639acd02",drive:"https://drive.google.com/drive/folders/1hjI-KIbcA3JzV2RrliHRnTZpXYpjhU7H"};
+const UN=["","Law basics","Rights and remedies","Property and Constitution","Ownership and tenure","Contracts and registration","Land acquisition","Planning control","Other laws"];
+const DAYS=[
+ {u:1,main:"Unit 1 Law basics",also:"Read the Exam pattern and Topic map in the Study guide's Start here tab"},
+ {u:2,main:"Unit 2 Rights and remedies",also:"Review Unit 1 cards",mock:1},
+ {u:3,main:"Unit 3 Property and Constitution, part 1 (timeline and cases)",also:"Review Units 1 and 2"},
+ {u:3,main:"Unit 3 part 2 (Article 39(b), 300A)",write:"the Shankari Prasad 20-marker (Model answer A8)",mock:1},
+ {u:4,main:"Unit 4 Ownership and tenure",also:"Review Units 1 to 3",write:"freehold vs leasehold (A7)"},
+ {u:5,main:"Unit 5 Contracts and registration",write:"free will (A3)"},
+ {u:6,main:"Unit 6 Land acquisition",write:"LA vs TPA (A6)",mock:1},
+ {u:7,main:"Unit 7 Planning control",write:"show cause notice (A1)"},
+ {u:8,main:"Unit 8 Other laws",write:"two laws for planning an area (A10)"},
+ {u:0,main:"No new unit. Full mock: Dec 2025 paper, 3 hours, by hand",mock:1,paper:1},
+ {u:0,main:"No new unit. Fix weak cards, then full mock: Dec 2024 paper",paper:1},
+ {u:0,main:"No new unit. All due cards, the Blanks bank twice, then sleep early",mock:1}];
+const T0=new Date(2026,11,7);
+const dayDate=i=>new Date(2026,11,7+i);
+const fmt=d=>d.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mins=s=>{const m=Math.floor(s/60),r=s%60;return m>=60?Math.floor(m/60)+" h "+(m%60)+" min":m+":"+String(r).padStart(2,"0")};
+const zc=u=>"var(--z"+u+")";
+const $=id=>document.getElementById(id);
+const now=new Date();const td=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const dn=Math.round((td-T0)/864e5)+1;
+let sel=Math.min(Math.max(dn,1),12);
+
+function asked(a){const o=[];let y="";for(const x of String(a||"").split(/[,;]/)){const m=/(?:(20\d\d)\s*)?(Q\d[a-f]?)/.exec(x.trim());if(!m)continue;if(m[1])y=m[1];if(y)o.push([y,m[2]])}return o}
+function links(t){return[`<a href="${t.g?L.guide+"#"+t.g:L.guide+"#unit-"+t.u}">Notes</a>`,t.m?`<a href="${L.guide}#${t.m.toLowerCase()}">Model answer ${t.m}</a>`:"",...asked(t.a).map(([y,q])=>`<a href="${L.papers}#y${y}-${q.toLowerCase()}">Solved ${y} ${q}</a>`)].filter(Boolean).join("")}
+
+const TI=t=>D.topics.indexOf(t);
+function nvid(t){return(t.v&&t.v.k==="own"?1:0)+t.clips.length+(t.yt?t.yt.length:0)}
+function wbtn(t){const y=t.yt?t.yt.length:0;return`<button class="btn sm" data-w="${TI(t)}" aria-expanded="false" aria-label="Watch ${nvid(t)} videos for ${esc(t.t)}">Watch (${nvid(t)})</button>${y?`<span class="kinds"><i class="yb" aria-hidden="true"></i>${y} YouTube</span>`:""}`}
+function vcard(src,poster,title,meta,st){return`<figure class="vc"><video controls playsinline preload="none" poster="${poster}" data-s="${st||0}" src="${src}"></video><figcaption><b>${esc(title)}</b><span class="tag">${esc(meta)}</span></figcaption></figure>`}
+const hms=s=>{s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60;return(h?h+":"+String(m).padStart(2,"0"):m)+":"+String(r).padStart(2,"0")};
+function hcard(url,poster,title,meta,s,e){return`<figure class="vc"><button type="button" class="vfb" data-hls="${url}" data-s="${s||0}" data-e="${e||0}" aria-label="Play ${esc(title)}"><img src="${poster}" alt="" loading="lazy"><span class="pp" aria-hidden="true"></span>${s?`<span class="st">From ${hms(s)}</span>`:""}</button><figcaption><b>${esc(title)}</b><span class="tag">${esc(meta)}</span></figcaption></figure>`}
+document.addEventListener("click",e=>{const b=e.target.closest(".vfb");if(!b)return;const v=document.createElement("video");v.controls=true;v.playsInline=true;v.setAttribute("playsinline","");const im=b.querySelector("img");if(im)v.poster=im.src;b.replaceWith(v);for(const o of document.querySelectorAll("video"))if(o!==v)o.pause();window.PLV?PLV.attach(v,b.dataset.hls,b.dataset.s,b.dataset.e,true):(v.src=b.dataset.hls,v.play().catch(()=>{}))});
+function ycard(y){const id=encodeURIComponent(y.id),st=y.s||0;const jp=(y.j||[]);return`<figure class="vc yv" data-yid="${id}"><button type="button" class="ytf" data-yt="${id}" data-st="${st}" aria-label="Play ${esc(y.t)} on YouTube${st?", from "+hms(st):""}"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="yp" aria-hidden="true"></span>${st?`<span class="st">Starts at ${hms(st)}</span>`:""}${y.d?`<span class="len">${hms(y.d)}</span>`:""}</button><figcaption><b>${esc(y.t)}</b><span class="tag">YouTube · ${esc(y.c)}${y.l?" · "+esc(y.l):""}</span>${jp.length?`<span class="jp">${jp.map(j=>`<button type="button" data-yt="${id}" data-st="${j[0]}">${hms(j[0])} ${esc(j[1])}</button>`).join("")}</span>`:""}${y.n?`<small class="tag" style="white-space:normal">${esc(y.n)}</small>`:""}<a class="yl" href="https://www.youtube.com/watch?v=${id}${st?"&t="+st+"s":""}" target="_blank" rel="noopener">Open on YouTube</a></figcaption></figure>`}
+function ytPlay(id,st,fig){for(const v of document.querySelectorAll("video"))v.pause();for(const f of document.querySelectorAll(".yv iframe"))if(!fig.contains(f))try{f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}',"*")}catch(e){}
+ const old=fig.querySelector("iframe,.ytf");const fr=document.createElement("iframe");fr.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&enablejsapi=1${+st?"&start="+(+st):""}`;fr.title="YouTube video player";fr.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";fr.allowFullscreen=true;fr.referrerPolicy="strict-origin-when-cross-origin";old.replaceWith(fr)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-yt]");if(!b)return;const fig=b.closest(".yv");if(fig)ytPlay(b.dataset.yt,b.dataset.st,fig)});
+function panel(t){let h="";
+ if(t.v&&t.v.k==="own"){const v=D.vids.find(x=>x.n===t.v.n);h+=vcard(`explainers/videos/${v.slug}.mp4`,`assets/p/${v.n}.jpg`,`Explainer ${v.n}: ${v.s}`,mins(v.dur)+", short video")}
+ for(const c of t.clips)h+=hcard(`oneshot/videos/part-${c[0]}/index.m3u8`,`oneshot/posters/part-${c[0]}.jpg`,`One-shot, Unit ${c[0]}: ${c[3]}`,`${mins(Math.round(c[2]-c[1]))} clip from ${mins(Math.round(c[1]))} of the unit video`,c[1],c[2]);
+ if(t.yt&&t.yt.length){h+=t.yt.map(ycard).join("");h+=`<p class="ytnote">YouTube picks play here through YouTube. Where a long video covers more than this topic, it starts at the right minute; the times were read from its transcript or chapters.</p>`}else h+=`<p class="ytnote">No YouTube video covers this topic the way the class did, so watch our explainer and the one-shot clip.</p>`
+ return`<div class="mp">${h}</div>`}
+function unitPanel(u){const p=D.parts[u];return`<div class="mp">${hcard(`oneshot/videos/part-${u}/index.m3u8`,`oneshot/posters/part-${u}.jpg`,`One-shot, ${p.name}`,mins(p.dur)+", whole unit",0)}</div>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-w],[data-u]");if(!b||!b.closest("[data-host]"))return;const host=b.closest("[data-host]");const old=host.querySelector(":scope > .mp");if(old){old.remove();b.setAttribute("aria-expanded","false");return}host.insertAdjacentHTML("beforeend",b.dataset.w!==undefined?panel(D.topics[+b.dataset.w]):unitPanel(+b.dataset.u));b.setAttribute("aria-expanded","true")});
+document.addEventListener("play",e=>{for(const v of document.querySelectorAll("video"))if(v!==e.target)v.pause();for(const f of document.querySelectorAll(".yv iframe"))try{f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}',"*")}catch(x){}},true);
+document.addEventListener("loadedmetadata",e=>{const v=e.target,s=+(v.dataset&&v.dataset.s||0);if(s&&v.currentTime<s-1)v.currentTime=s},true);
+$("plots").innerHTML=DAYS.map((d,i)=>{const n=i+1;const c=d.u?zc(d.u):zc(0);return`<button class="plot${n<dn?" past":""}" data-d="${n}" style="background:${c}" aria-pressed="false" aria-label="Day ${n}, ${fmt(dayDate(i))}${d.mock?", Q1 mock":""}"><b>${n}</b><small>${esc(fmt(dayDate(i)))}</small>${d.mock?'<i class="mk" aria-hidden="true"></i>':""}</button>`}).join("");
+$("legend").innerHTML=UN.slice(1).map((u,i)=>`<span><i class="sw" style="background:${zc(i+1)}"></i>${i+1} ${esc(u)}</span>`).join("")+`<span><i class="sw" style="background:var(--z0)"></i>Mock and revision days</span><span><i class="dot"></i>Q1 mock at 6:40 pm</span>`;
+
+function nextMock(n){for(let i=n;i<12;i++)if(DAYS[i].mock)return i+1;return 0}
+function render(){
+ for(const b of $("plots").children)b.setAttribute("aria-pressed",+b.dataset.d===sel);
+ const d=DAYS[sel-1],date=fmt(dayDate(sel-1));
+ const lab=sel===dn?"Today":dn<1&&sel===1?(dn===0?"Starts tomorrow":"First day"):"";
+ $("dt").textContent=(lab?lab+": ":"")+"Day "+sel+", "+date;
+ $("dsub").textContent=d.u?"Unit "+d.u+" "+UN[d.u]:"Revision and full mocks";
+ const tops=D.topics.filter(t=>t.d===sel);
+ const study=d.u?`<li><time>Study<small>60 min</small></time><div><b>${esc(d.main)}</b>${d.also?`<p>Also: ${esc(d.also)}.</p>`:""}<ul class="steps"><li>Watch</li><li>Read</li><li>Blurt 5 min</li><li>Fix in red</li></ul><div class="btns"><a class="btn" href="${L.one}#part-${d.u}">Watch Unit ${d.u} in the one-shot (${mins(D.parts[d.u].dur)})</a><a class="btn alt" href="${L.guide}#unit-${d.u}">Read: Study guide, Unit ${d.u}</a></div><ul class="tl">${tops.map(t=>`<li data-host><span>${esc(t.t)} ${t.p==="High"?'<i class="hi">High</i>':""}</span><span class="ln">${wbtn(t)}</span></li>`).join("")}</ul></div></li>`
+  :`<li><time>Study<small>3 hours</small></time><div><b>${esc(d.main)}</b><div class="btns">${d.paper?`<a class="btn" href="${L.papers}">Check with Solved past papers</a>`:""}<a class="btn alt" href="${L.guide}#blanks">Blanks bank</a><a class="btn alt" href="${L.guide}#answers">Model answers</a></div></div></li>`;
+ const write=`<li><time>Write<small>45 min</small></time><div><b>${d.write?"Write "+esc(d.write):d.u?"Write one 10-mark answer from this unit":"Your full mock is today's writing"}</b>${d.u?`<p>15 minutes by hand, then compare. <a href="${L.guide}#answers">Model answers</a> or <a href="${L.papers}">Solved past papers</a>.</p>`:""}</div></li>`;
+ const nm=nextMock(sel);
+ const mock=d.mock?`<li><time>6:40 pm<small>20 min</small></time><div><b>Q1 mock: 10 blanks in 10 minutes</b><p>Then check and note your misses.</p><div class="btns"><a class="btn" href="${L.trainer}#mock">Open Q1 mock</a></div></div></li>`
+  :`<li><time class="off">6:40 pm</time><div class="off">No Q1 mock today.${nm?" Next one: Day "+nm+", "+esc(fmt(dayDate(nm-1)))+".":""}</div></li>`;
+ $("sched").innerHTML=`<li><time>7:40 am<small>20 min</small></time><div><b>Flashcards, due cards only</b><div class="btns"><a class="btn" href="${L.trainer}#cards">Open flashcards</a></div></div></li>`+study+(d.u?`<li><time>Practice<small>30 min</small></time><div><b>10 blanks, 1 minute each</b><div class="btns"><a class="btn alt" href="${L.trainer}#blanks">Open blank quiz</a></div></div></li>`:"")+write+mock+`<li><time>Night<small>15 min</small></time><div><b>${d.u?"Blurt today's unit once more":"Look over your misses once more"}</b><div class="btns"><a class="btn alt" href="#topics">Tick today's topics as Done</a><a class="btn alt" href="${L.notion}">Notion tracker<span class="priv">private</span></a></div></div></li>`;
+}
+$("plots").addEventListener("click",e=>{const b=e.target.closest(".plot");if(!b)return;sel=+b.dataset.d;render()});
+$("plots").addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;sel=Math.min(12,Math.max(1,sel+(e.key==="ArrowRight"?1:-1)));render();const b=$("plots").children[sel-1];b.focus();b.scrollIntoView({block:"nearest",inline:"nearest"})});
+$("status").textContent=dn<1?"The 12-day plan starts on Monday 7 December. Today: open each resource once and bookmark this page.":dn>12?"The 12-day plan is done. Keep the 7:40 am flashcards and a Q1 mock every other day until the exam.":"Day "+dn+" of 12. Tap any day to see its plan.";
+render();
+try{$("plots").children[sel-1].scrollIntoView({block:"nearest",inline:"center"});window.scrollTo(0,0)}catch(e){}
+
+const R=[
+ {t:"Study guide",p:"Start here, a section for each of the 8 units, the Blanks bank (113 blanks) and 12 Model answers. Searchable.",b:[["Open study guide",L.guide],["Blanks bank",L.guide+"#blanks"],["Model answers",L.guide+"#answers"]]},
+ {t:"Recall Trainer",p:"Flashcards with Leitner drawers, blank quiz, Q1 mock and visual maps. Progress is saved in this browser.",b:[["Flashcards",L.trainer+"#cards"],["Blank quiz",L.trainer+"#blanks"],["Q1 mock",L.trainer+"#mock"],["Maps",L.trainer+"#maps"]]},
+ {t:"Solved past papers",p:"Every question of the Dec 2024 and Dec 2025 papers, answered in exam style, with diagrams.",b:[["Open solved papers",L.papers],["2024 paper",L.papers+"#y2024"],["2025 paper",L.papers+"#y2025"]]},
+ {t:"Explainer videos",p:"11 short narrated videos with chapters and a tap-to-jump script.",b:[["Open video player",L.expl]],list:D.vids.map(v=>`<li><a href="${L.expl}#v${v.n}">${v.n} ${esc(v.s)}</a><span class="tag">${mins(v.dur)}</span></li>`)},
+ {t:"One-shot revision",p:"The whole course in one 93-minute video, in 10 parts. Your place is saved on each device.",b:[["Open one-shot",L.one]],list:D.parts.map(p=>`<li><a href="${L.one}#part-${p.n}">${esc(p.name)}</a><span class="tag">${mins(p.dur)}</span></li>`)},
+ {t:"Revision tracker (Notion)",priv:1,p:"The 12-day to-do list and all 48 topics with Watched, Blurted, Flashcards and Answer written boxes. Opens only for the owner's Notion account.",b:[["Open in Notion",L.notion]]},
+ {t:"NotebookLM sources (Google Drive)",priv:1,p:"5 source docs and 15 video prompts for NotebookLM Video Overviews. Opens only for the owner's Google account.",b:[["Open Drive folder",L.drive]]}];
+$("res").innerHTML=R.map(r=>`<div class="rc"><h3>${esc(r.t)}${r.priv?'<span class="priv">private</span>':""}</h3><p>${esc(r.p)}</p>${r.list?`<ul class="vl">${r.list.join("")}</ul>`:""}<div class="btns">${r.b.map((b,i)=>`<a class="btn${i?" alt":""}" href="${b[1]}">${esc(b[0])}</a>`).join("")}</div></div>`).join("");
+
+let uf=0,ask=false,hy=false;
+const DK="pl-hub-done";let done={};try{done=JSON.parse(localStorage.getItem(DK)||"{}")}catch(e){}
+const saveDone=()=>{try{localStorage.setItem(DK,JSON.stringify(done))}catch(e){}};
+function prog(){const n=D.topics.filter(t=>done[t.t]).length;$("prog").innerHTML=`<b>${n} of ${D.topics.length} topics done</b><span class="pb" role="progressbar" aria-valuemin="0" aria-valuemax="${D.topics.length}" aria-valuenow="${n}" aria-label="Topics done"><i style="width:${(100*n/D.topics.length).toFixed(1)}%"></i></span>`}
+$("ufil").innerHTML=`<button class="chip" data-u="0" aria-pressed="true">All units</button>`+UN.slice(1).map((u,i)=>`<button class="chip" data-u="${i+1}" aria-pressed="false"><i class="sw" style="background:${zc(i+1)}"></i>${i+1} ${esc(u)}</button>`).join("");
+function list(){
+ const q=$("q").value.trim().toLowerCase();
+ let html="";
+ for(let u=1;u<=8;u++){
+  if(uf&&uf!==u)continue;
+  const ts=D.topics.filter(t=>t.u===u&&(!ask||t.a)&&(!hy||(t.yt&&t.yt.length))&&(!q||(t.t+" "+t.a+" "+UN[u]).toLowerCase().includes(q)));
+  if(!ts.length)continue;
+  html+=`<div class="uh" data-host><h3><i class="sw" style="background:${zc(u)}"></i>Unit ${u}: ${esc(UN[u])}<button class="btn sm alt" style="margin-left:auto" data-u="${u}" aria-expanded="false">Whole unit video (${mins(D.parts[u].dur)})</button></h3></div><div class="unit">`+ts.map(t=>`<div class="trow${done[t.t]?" done":""}" data-host data-t="${esc(t.t)}"><div><div class="tt">${esc(t.t)}</div><div class="meta">${t.p==="High"?'<i class="hi">High priority</i>':""}${t.a?`<span class="tag">Asked: ${esc(t.a)}</span>`:""}<span class="tag">Plan day ${t.d}</span></div></div><div class="ln">${wbtn(t)}${links(t)}<button class="dn" data-dn="${TI(t)}" aria-pressed="${!!done[t.t]}">Done</button></div></div>`).join("")+`</div>`;
+ }
+ $("list").innerHTML=html||`<p class="empty">No topic matches. Try a shorter word, or clear the filters.</p>`;
+}
+$("q").addEventListener("input",list);
+$("list").addEventListener("click",e=>{const b=e.target.closest("[data-dn]");if(!b)return;const t=D.topics[+b.dataset.dn];if(done[t.t])delete done[t.t];else done[t.t]=1;saveDone();b.setAttribute("aria-pressed",!!done[t.t]);b.closest(".trow").classList.toggle("done",!!done[t.t]);prog()});
+$("hasyt").addEventListener("click",()=>{hy=!hy;$("hasyt").setAttribute("aria-pressed",hy);list()});prog();
+$("asked").addEventListener("click",()=>{ask=!ask;$("asked").setAttribute("aria-pressed",ask);list()});
+$("ufil").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;uf=+b.dataset.u;for(const c of $("ufil").children)c.setAttribute("aria-pressed",c===b);list()});
+list();
+
+const both=D.topics.filter(t=>/2024/.test(t.a)&&/2025/.test(t.a));
+$("rep").innerHTML=both.map(t=>`<button class="chip" data-t="${esc(t.t)}"><i class="sw" style="background:${zc(t.u)}"></i>${esc(t.t.split(/[;:(]/)[0].trim())}</button>`).join("");
+$("rep").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;$("q").value="";ask=false;$("asked").setAttribute("aria-pressed","false");uf=0;for(const c of $("ufil").children)c.setAttribute("aria-pressed",c.dataset.u==="0");list();const row=[...document.querySelectorAll(".trow")].find(r=>r.dataset.t===b.dataset.t);if(row){row.scrollIntoView({block:"center"});row.classList.add("flash");setTimeout(()=>row.classList.remove("flash"),2000)}});
+}
+</script>
+</body>
+</html>

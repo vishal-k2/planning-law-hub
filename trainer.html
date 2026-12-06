@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recall Trainer · Planning Law I</title><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@600&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/site.css"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><meta name="theme-color" content="#ffd23f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool, calm and exact, made for daily drilling
+   IDEA a planning office index-card box: white cards filed in five numbered drawers (Leitner box)
+   PICTURE the live card, large, beside the drawer stack that fills as you learn
+   COLOUR stone ground, black ink, white card panels, brick red for misses and the illegal, ochre for the unauthorised
+   TYPE Schibsted Grotesk 800 display + Schibsted Grotesk text
+   LAYOUT laptop: card 2/3, drawers 1/3 beside it; 720px: same, tighter; phone: title, card, drawers, controls stacked */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#24211e);--ink:light-dark(#141210,#eeeae4);--soft:light-dark(#5b554e,#b3aca3);--rule:light-dark(#cfc9c0,#3a3530);--brick:light-dark(#c8371e,#ef6a4f);--ochre:light-dark(#b9770e,#e0a43a);--tint:light-dark(#f3efe9,#2d2925)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px)}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800;text-wrap:balance}
+h2{font-size:22px;line-height:1.2;margin:0 0 12px;letter-spacing:-.01em}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:18px}
+.sub{color:var(--soft);margin:6px 0 0;max-width:60ch}
+.tabs,.chips{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:10px;min-height:44px;padding:8px 16px;border:1.5px solid var(--ink);background:transparent}
+button:focus-visible,input:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.tab[aria-selected=true],.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chip{min-height:40px;padding:6px 12px;border-color:var(--rule);font-size:15px}
+.solid{background:var(--ink);color:var(--bg)}
+.miss{border-color:var(--brick);color:var(--brick)}
+.ghost{border-color:var(--rule)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.stage{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px;margin-top:16px}
+.card{background:var(--panel);border-radius:14px;padding:clamp(20px,3vw,36px);min-height:340px;display:flex;flex-direction:column;gap:16px;border:1px solid var(--rule);background-image:linear-gradient(var(--panel) 46px,transparent 46px),repeating-linear-gradient(transparent 0 31px,var(--tint) 31px 32px)}
+.meta{display:flex;justify-content:space-between;gap:12px;color:var(--soft);font-size:14px}
+.meta b{color:var(--brick);font-weight:700}
+.q{font-size:clamp(22px,2.6vw,30px);line-height:1.25;font-weight:700;letter-spacing:-.01em}
+.a{font-size:18px;line-height:1.55;border-top:2px solid var(--brick);padding-top:14px}
+.grow{flex:1}
+.box{background:var(--panel);border-radius:14px;padding:20px;border:1px solid var(--rule)}
+.drawer{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2.5em;gap:10px;align-items:center;margin:10px 0;font-size:14px}
+.bar{height:22px;background:var(--tint);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink);border-radius:6px;transition:width .4s}
+.drawer:first-of-type .bar i{background:var(--brick)}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big{font-size:40px;font-weight:800;line-height:1}
+.note{font-size:14px;color:var(--soft)}
+input[type=text]{font:inherit;font-size:17px;width:100%;min-height:48px;padding:10px 14px;border-radius:10px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink)}
+.ok{color:var(--ink);font-weight:700}.bad{color:var(--brick);font-weight:700}
+.paper{background:var(--panel);border-radius:14px;padding:clamp(18px,3vw,32px);border:1px solid var(--rule);margin-top:16px}
+.paper ol{padding-left:1.4em;margin:0}.paper li{margin:0 0 18px}
+.score{font-size:clamp(40px,6vw,64px);font-weight:800;line-height:1}
+.maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:20px;margin-top:16px}
+.map{background:var(--panel);border-radius:14px;padding:22px;border:1px solid var(--rule)}
+.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--ink);margin-left:6px}
+.tl li{position:relative;padding:0 0 12px 18px}
+.tl li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--panel);border:3px solid var(--ink)}
+.tl li.key::before{background:var(--brick);border-color:var(--brick)}
+.tl b{display:inline-block;min-width:3.2em;font-variant-numeric:tabular-nums}
+.tl span{color:var(--soft);display:block;font-size:15px}
+.bldg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:end}
+.fl{height:44px;border:2px solid var(--ink);border-bottom:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.fl.ill{background:var(--brick);color:#fff;border-style:dashed}
+.fl.una{background:var(--ochre);color:#1a1206}
+.fl.ok2{background:var(--tint)}
+.ground{height:10px;background:var(--ink)}
+.legend p{margin:0 0 10px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px;counter-reset:s}
+.step{background:var(--tint);border-radius:10px;padding:12px;font-size:15px}
+.step b{display:block;font-size:22px;color:var(--brick)}
+.meter{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:10px 0}
+.writs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px}
+.writ{border:1.5px solid var(--ink);border-radius:10px;padding:12px;font-size:15px}
+.writ b{display:block;font-size:17px}
+.writ i{color:var(--brick);font-style:normal;font-weight:700}
+[hidden]{display:none!important}
+footer{margin-top:28px;font-size:14px;color:var(--soft)}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}.bldg{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<nav class="plbar" aria-label="Site"><a class="plbrand" href="./"><b>PL</b><span>Planning Law I</span></a><div class="pllinks"><a href="./">Hub</a><a href="guide.html">Study guide</a><a href="papers.html">Solved papers</a><a href="trainer.html" aria-current="page">Trainer</a><a href="explainers/">Explainers</a><a href="oneshot/">One-shot</a></div></nav>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Planning Law Recall Trainer</h1>
+      <p class="sub">BPC 7.2 Planning Legislation I. Cards and blanks built only from the teacher's articles and class notes. Say the answer aloud before you reveal it.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Mode">
+      <button class="tab" role="tab" id="t-cards" aria-selected="true">Flashcards</button>
+      <button class="tab" role="tab" id="t-blanks" aria-selected="false">Blank quiz</button>
+      <button class="tab" role="tab" id="t-mock" aria-selected="false">Q1 mock</button>
+      <button class="tab" role="tab" id="t-maps" aria-selected="false">Visual maps</button>
+    </div>
+  </div>
+  <div class="chips" id="units" aria-label="Unit filter"></div>
+
+  <section id="v-cards">
+    <div class="stage">
+      <article class="card" aria-live="polite">
+        <div class="meta"><span id="c-unit"></span><span>Drawer <b id="c-box"></b></span></div>
+        <div class="q" id="c-q"></div>
+        <div class="a" id="c-a" hidden></div>
+        <div class="grow"></div>
+        <div class="row" id="c-front"><button class="solid" id="c-show">Show answer</button><button class="ghost" id="c-say" hidden>Listen</button></div>
+        <div class="row" id="c-back" hidden><button class="solid" id="c-got">Got it</button><button class="miss" id="c-miss">Missed</button><button class="ghost" id="c-say2" hidden>Listen</button></div>
+        <div class="row" id="c-done" hidden><span class="note">Nothing due in this unit. Come back tomorrow, or</span><button class="ghost" id="c-more">practise anyway</button></div>
+      </article>
+      <aside class="box">
+        <h2>Your card box</h2>
+        <div><span class="big" id="due">0</span> <span class="note">due now in this view</span></div>
+        <div id="drawers"></div>
+        <p class="note">Got it moves a card one drawer up. Missed sends it back to drawer 1. Drawer 1 repeats every session, drawer 2 after 1 day, 3 after 2, 4 after 4, 5 after 8.</p>
+        <div class="row"><button class="ghost" id="read" hidden>Read this unit aloud</button><button class="ghost" id="reset">Reset progress</button></div>
+        <p class="note" id="reset-ask" hidden>Clear all drawers? <button class="miss" id="reset-yes">Yes, clear</button> <button class="ghost" id="reset-no">Keep</button></p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="v-blanks" hidden>
+    <div class="stage">
+      <article class="card">
+        <div class="meta"><span id="b-unit"></span><span id="b-src"></span></div>
+        <div class="q" id="b-q"></div>
+        <form id="b-form" class="row"><input type="text" id="b-in" autocomplete="off" placeholder="Type the missing word(s)" aria-label="Your answer"><button class="solid" type="submit">Check</button></form>
+        <div class="a" id="b-a" hidden></div>
+        <div class="grow"></div>
+        <div class="row" id="b-mark" hidden><button class="solid" id="b-right">I was right</button><button class="miss" id="b-wrong">I was wrong</button></div>
+      </article>
+      <aside class="box">
+        <h2>This round</h2>
+        <div><span class="big" id="b-score">0/0</span></div>
+        <p class="note">Blanks you miss come back at the end of the round and are saved for tomorrow. Two gaps in one blank need both answers.</p>
+        <div id="b-misses"></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="v-mock" hidden>
+    <div class="paper">
+      <div class="row" style="justify-content:space-between"><h2>Q1. Fill in all the blanks (2 marks each blank)</h2><button class="ghost" id="m-new">New paper</button></div>
+      <p class="note">Ten blanks from the chosen units, like the real Q1. Write your answers, then mark the paper.</p>
+      <form id="m-form"><ol id="m-list"></ol><div class="row"><button class="solid" type="submit">Mark my paper</button><span class="score" id="m-score"></span></div></form>
+    </div>
+  </section>
+
+  <section id="v-maps" hidden>
+    <div class="maps">
+      <div class="map">
+        <h2>Right to property, 1935 to 2024</h2>
+        <ul class="tl" id="tl"></ul>
+      </div>
+      <div class="map">
+        <h2>Unauthorised is fixable, illegal is not</h2>
+        <div class="bldg">
+          <div><div class="fl ill">Floor 5</div><div class="fl una">Floor 4</div><div class="fl ok2">Floor 3</div><div class="fl ok2">Floor 2</div><div class="fl ok2">Floor 1</div><div class="ground"></div></div>
+          <div class="legend">
+            <p><b>Plot 1,000 sq m.</b> FAR 2, ground coverage 50%, so 4 floors allowed. 3 sanctioned, 5 built.</p>
+            <p><b>Floors 1 to 3: authorised.</b> Sanctioned.</p>
+            <p><b style="color:var(--ochre)">Floor 4: unauthorised.</b> Allowed but not sanctioned. Regularise by fee or penalty. Delhi: sealing.</p>
+            <p><b style="color:var(--brick)">Floor 5: illegal.</b> Beyond the plan. Demolition.</p>
+          </div>
+        </div>
+      </div>
+      <div class="map">
+        <h2>The five writs: Help Me Quickly, Court Please</h2>
+        <div class="writs">
+          <div class="writ"><b>Habeas corpus</b><i>Produce the body</i><br>Illegal detention by police.</div>
+          <div class="writ"><b>Mandamus</b><i>We command</i><br>Authority ignores illegal construction; court orders it to act.</div>
+          <div class="writ"><b>Quo warranto</b><i>By what authority?</i><br>Person holds a public office without right.</div>
+          <div class="writ"><b>Certiorari</b><i>Quash after</i><br>Higher court cancels a lower court's order beyond jurisdiction.</div>
+          <div class="writ"><b>Prohibition</b><i>Stop before</i><br>Higher court stops a lower court or tribunal before it oversteps.</div>
+        </div>
+        <p class="note">Art 32 in the Supreme Court, Art 226 in the High Courts. Property cases go to Art 226 since 1978.</p>
+      </div>
+      <div class="map">
+        <h2>Show cause notice: Real Notices Protect Rights Till Failure</h2>
+        <div class="steps">
+          <div class="step"><b>R</b>Receipt of complaint and inspection report</div>
+          <div class="step"><b>N</b>Norms broken: plan, bye-law, Act</div>
+          <div class="step"><b>P</b>Possible action: seal, penalty, demolish</div>
+          <div class="step"><b>R</b>Redemption: show cause, produce documents</div>
+          <div class="step"><b>T</b>Time: reply within 15 days</div>
+          <div class="step"><b>F</b>Failure: action without further notice</div>
+        </div>
+        <p class="note">It applies audi alteram partem. Write directed or required, never request. Keep proof of delivery.</p>
+      </div>
+      <div class="map">
+        <h2>How a bill becomes an Act</h2>
+        <div class="steps">
+          <div class="step"><b>1</b>Presented in Lok Sabha</div>
+          <div class="step"><b>2</b>Passed by simple majority</div>
+          <div class="step"><b>3</b>Rajya Sabha debates, may return it</div>
+          <div class="step"><b>4</b>Deadlock: joint sitting, Art 108</div>
+          <div class="step"><b>5</b>President: assent or return once, Art 111</div>
+          <div class="step"><b>6</b>Assent given: it is an Act</div>
+        </div>
+      </div>
+      <div class="map">
+        <h2>Free will decides the law that applies</h2>
+        <div class="meter"><span>TPA 1882</span><div class="bar"><i style="width:100%"></i></div><span class="num">100%</span></div>
+        <div class="meter"><span>LARR 2013</span><div class="bar"><i style="width:75%"></i></div><span class="num">70 to 80%</span></div>
+        <div class="meter"><span>LA 1894</span><div class="bar"><i style="width:2%;background:var(--brick)"></i></div><span class="num">0%</span></div>
+        <p class="note">Free will acts on the right of choice, price and time. TPA pays consideration. LA pays compensation.</p>
+        <h2 style="margin-top:18px">What each tenure gives you</h2>
+        <div class="meter"><span>Freehold</span><div class="bar"><i style="width:100%"></i></div><span class="num">Own</span></div>
+        <div class="meter"><span>Leasehold</span><div class="bar"><i style="width:62%"></i></div><span class="num">Possess</span></div>
+        <div class="meter"><span>Licence</span><div class="bar"><i style="width:28%"></i></div><span class="num">Occupy</span></div>
+      </div>
+    </div>
+  </section>
+  <footer>Progress is saved in this browser only. Each card names its unit; the full notes are in the study guide.</footer>
+</div>
+<script>
+{
+const CARDS=[{"u": 1, "f": "Three definitions of law?", "b": "Kelsen: law rests on the grundnorm. Austin: command of the sovereign backed by sanction. Class: rules governing inter and intra personal relationships."}, {"u": 1, "f": "Five sources of law (mnemonic)?", "b": "Can Lawyers Prove Judges Innocent: Customs, Legislation, Precedent, Jurisprudence, International treaties and conventions."}, {"u": 1, "f": "Two requirements of a valid custom?", "b": "Antiquity and habitual obedience."}, {"u": 1, "f": "How do international treaties become law in India? Give an example.", "b": "Signed and ratified, then Parliament legislates (Art 51 DPSP; Art 253). Stockholm 1972 led to Water Act 1974, Arts 48A and 51A(g) (1976), Air Act 1981, EPA 1986."}, {"u": 1, "f": "Steps from bill to Act?", "b": "Presented in Lok Sabha, passed by simple majority, Rajya Sabha, joint sitting if deadlock (Art 108), President's assent (may return once, Art 111), then Act."}, {"u": 1, "f": "Constitutional authority vs statutory body?", "b": "Constitutional: created by the Constitution, powers fixed (SC, HC, CAG). Statutory: created by an Act, powers change with the Act (DDA, NGT, CAMPA, NOIDA)."}, {"u": 1, "f": "Three types of jurisdiction?", "b": "Territorial (area), pecuniary (money value), subject-matter (kind of case)."}, {"u": 1, "f": "Why are TP laws not uniform across India?", "b": "Federal structure. Land is Entry 18, List II (State). Economic and social planning is Entry 20, List III. Each State makes its own TP Act."}, {"u": 1, "f": "Article vs Section vs Clause?", "b": "Article: Constitution and UN. Section: Acts. Clause: rules and bye-laws."}, {"u": 1, "f": "Why is a Master Plan treated as law?", "b": "It is approved like a law and notified in the gazette, so it is statutory."}, {"u": 2, "f": "Five writs (mnemonic)?", "b": "Help Me Quickly, Court Please: Habeas corpus, Mandamus, Quo warranto, Certiorari, Prohibition."}, {"u": 2, "f": "Mandamus: planning example?", "b": "Development authority ignores illegal construction; the court commands it to do its duty."}, {"u": 2, "f": "Certiorari vs prohibition?", "b": "Certiorari quashes a lower court's order after it acts beyond jurisdiction. Prohibition stops it before it decides."}, {"u": 2, "f": "Writ petition vs PIL?", "b": "Writ: filed by the person whose right is hit, strict locus standi. PIL: any public-spirited person or NGO, locus standi relaxed, for public interest. Every PIL is a writ petition, not every writ is a PIL."}, {"u": 2, "f": "Bichhri case in two lines?", "b": "Chemical industries poisoned groundwater in Bichhri village, Rajasthan. An NGO (Indian Council for Enviro-Legal Action) went to SC as a PIL; polluters made to pay (1996)."}, {"u": 2, "f": "Principles of natural justice?", "b": "Audi alteram partem (hear the other side: show cause notice). Nemo judex in causa sua (no judge in own cause). Plus a reasoned decision."}, {"u": 2, "f": "Can a legal right exist in isolation?", "b": "No. Every right has a matching duty on others. It is dynamic (property 1950 vs 1978) and is limited by reasonable restrictions for society."}, {"u": 2, "f": "Four UN generations of rights?", "b": "1st civil and political; 2nd social, economic, cultural; 3rd collective (environment, development, peace); 4th humanity rights (genetics, euthanasia, habitat)."}, {"u": 2, "f": "Art 48A vs Art 51A(g)?", "b": "48A (DPSP): State protects environment, forests, wildlife. 51A(g) (Fundamental Duty): citizen protects environment and has compassion for living creatures."}, {"u": 2, "f": "FR vs DPSP in four points?", "b": "FR Part III, Arts 12 to 35, negative limits, enforceable. DPSP Part IV, Arts 36 to 51, positive directions, not enforceable (Art 37)."}, {"u": 2, "f": "Public trust doctrine?", "b": "State holds natural resources like rivers and forests as trustee for the public. M.C. Mehta v Kamal Nath, 1997."}, {"u": 3, "f": "First Amendment 1951 added what?", "b": "Art 31A (estate laws safe from Arts 14 and 19), Art 31B and the Ninth Schedule (13 laws), plus changes to Art 19 and 15(4)."}, {"u": 3, "f": "Shankari Prasad (1951) held?", "b": "Five judges upheld the First Amendment. An amendment is not 'law' under Art 13(2), so Parliament can amend Fundamental Rights."}, {"u": 3, "f": "Golak Nath (1967) held?", "b": "11 judges, 6:5. Parliament cannot take away FRs. CJ Subba Rao. Prospective overruling: earlier amendments stay valid."}, {"u": 3, "f": "Kesavananda Bharati (1973) held?", "b": "7:6. Parliament can amend any part but not the basic structure. Right to property is not basic structure."}, {"u": 3, "f": "Waman Rao (1981) held?", "b": "Ninth Schedule laws added before 24 April 1973 are safe; later ones can be tested on basic structure. 'The Constitution is not a plaything of Parliament.'"}, {"u": 3, "f": "44th Amendment: what and when?", "b": "Passed 1978, in force 20 June 1979. Deleted Art 19(1)(f) and Art 31; added Art 300A. Property became a constitutional right."}, {"u": 3, "f": "Three implications of the 44th Amendment?", "b": "Go to HC under Art 226, not SC under Art 32. Constitution no longer itself guarantees compensation. Deprivation still needs a valid law and fair procedure."}, {"u": 3, "f": "Which amendment added Art 31C?", "b": "25th Amendment, 1971 (not the First). 42nd extended it in 1976; Minerva Mills struck that extension down."}, {"u": 3, "f": "Maneklal (1967): two key holdings?", "b": "State competent via Entry 18 List II and Entry 20 List III, read with 'large and liberal interpretation'. TP scheme restrictions are reasonable under Art 19(5); no breach of Arts 14 or 31."}, {"u": 3, "f": "TP scheme flow under Bombay TP Act 1954?", "b": "Declaration of intention (s.22), draft within 12 months (s.23), objections (s.27), State sanction (s.28), TPO (s.31, s.32), Board of Appeal (s.34, 35), final scheme vests land (s.53)."}, {"u": 3, "f": "Contribution in a TP scheme?", "b": "50% of the increment in plot value (s.66). Maneklal: it is a share of scheme cost, not a tax."}, {"u": 3, "f": "Art 39(b) case 2024: name, bench, split?", "b": "Property Owners Association v State of Maharashtra, 5 Nov 2024. Nine judges, CJI D.Y. Chandrachud, 7:2. Nagarathna partly agreed; Dhulia dissented."}, {"u": 3, "f": "Four factors for a 'material resource of the community'?", "b": "NISC: Nature of resource, Impact on community well-being, Scarcity, Consequences of concentration in private hands. Plus public trust doctrine."}, {"u": 3, "f": "What did the 2024 Art 39(b) bench overrule?", "b": "Justice Krishna Iyer's view (Ranganatha Reddy 1977, Sanjeev Coke 1983) that all private resources are community resources."}, {"u": 3, "f": "Locke vs Hobbes on property?", "b": "Locke: property comes from labour; constitution only protects it. Hobbes: the sovereign designs property rules."}, {"u": 3, "f": "Eminent domain: definition and two essentials?", "b": "State's power to take private property for public use even without consent. Essentials: public purpose and compensation."}, {"u": 3, "f": "Zamindari: who, when, how?", "b": "Lord Cornwallis, 1793, Permanent Settlement. Government took 10/11 of revenue, zamindars kept 1/11. Abolished after independence."}, {"u": 4, "f": "Land as a bundle of rights?", "b": "Land in law is the rights over it. If rights are extinguished, land is meaningless. Rights are never destroyed, only transferred."}, {"u": 4, "f": "Owner's four rights (class)?", "b": "ROC right of choice, ROP right of price, ROT right of time, ROU right of use. Zoning refines, confines and defines ROU."}, {"u": 4, "f": "Seven attributes of ownership (mnemonic)?", "b": "PUF-DAV-E: jus Possidendi, Utendi, Fruendi, Disponendi, Abutendi, Vindicandi, and Exclusivity."}, {"u": 4, "f": "Three legal limits on ownership?", "b": "PET: Police power (zoning, codes), Eminent domain, Taxation."}, {"u": 4, "f": "Freehold vs leasehold vs leave and licence in one line?", "b": "Freehold gives ownership, leasehold gives possession, licence gives only occupation."}, {"u": 4, "f": "Where are lease and licence in law?", "b": "Lease: TPA 1882 s.105. Leave and licence: Indian Easements Act 1882 s.52. Freehold has no formal definition."}, {"u": 4, "f": "DDA perpetual lease?", "b": "99-year lease, ground rent paid upfront; on resale 50% of the unearned increase goes to DDA."}, {"u": 4, "f": "Four kinds of people on land?", "b": "Owner, possessor (tenant, lessee), occupier (licensee, encroacher), FRA right-holder (rights on produce only)."}, {"u": 4, "f": "Apartment ownership: what do you own?", "b": "Your flat plus an undivided, impartible, pro-rata share in the land (16 flats: 1/16 each). Open spaces belong to owners, not the builder (DLF case)."}, {"u": 4, "f": "Do revenue records prove ownership?", "b": "No. Jamabandi and khasra girdawari show possession, not title (SC, Sept 2026). Adverse possession needs open, continuous, hostile possession."}, {"u": 4, "f": "Presumptive vs Torrens title?", "b": "India: presumptive; registration records the deed, State does not guarantee title. Torrens (Australia): State guarantees title and compensates if it fails."}, {"u": 5, "f": "Agreement vs contract?", "b": "All contracts are agreements, not all agreements are contracts. Contract = agreement + legal intention + consideration + competent parties + free consent."}, {"u": 5, "f": "Competence to contract?", "b": "18 or above, sound mind, not declared insolvent by a competent court."}, {"u": 5, "f": "Five things that spoil free will (mnemonic)?", "b": "Fear Can Usually Make Fools: Force, Coercion, Undue influence, Mistake, Fraud. Add misrepresentation (s.14)."}, {"u": 5, "f": "Free will acts on which three rights?", "b": "Right of choice, right of price, right of time (ROC, ROP, ROT)."}, {"u": 5, "f": "Free will under TPA, LA 1894 and LARR?", "b": "TPA 100%; LA 1894 0%; LARR partial (consent of 70 to 80% in some projects)."}, {"u": 5, "f": "Agreement to sell vs sale deed?", "b": "Agreement to sell: promise to sell in future, no ownership passes, remedy is breach of contract. Sale deed: completed transfer, buyer gets 100%."}, {"u": 5, "f": "Contract for service vs contract of service?", "b": "For service: independent contractor, no vicarious liability. Of service: employer and employee, employer vicariously liable."}, {"u": 5, "f": "Purpose of registration?", "b": "Public record and notice, evidence in court, revenue for government, prevents double sale, transparency."}, {"u": 5, "f": "Why is registration not proof of ownership?", "b": "It records a transaction, not title. K. Gopi (Apr 2025) and Samiullah (Nov 2025): sub-registrar's role is ministerial. Civil courts decide ownership."}, {"u": 5, "f": "Consideration vs compensation?", "b": "Consideration: price agreed with free will (TPA). Compensation: fixed by the State without consent (LA), includes solatium and interest."}, {"u": 5, "f": "Three laws behind a property sale?", "b": "Transfer of Property Act 1882, Indian Stamp Act 1899, Registration Act 1908."}, {"u": 6, "f": "Main difference between LA and TPA transfer?", "b": "Free will. TPA: voluntary, consideration. LA: eminent domain, compulsory, compensation, only for public purpose."}, {"u": 6, "f": "Section 4 of LA Act 1894 does what?", "b": "Starts the process by notification and freezes the market rate on that date. Class: the spirit of the Act."}, {"u": 6, "f": "How is market value fixed (class)?", "b": "Average of the top 50% of sale deeds by price in the 3 years before notification. Ensures transparency."}, {"u": 6, "f": "Full name of LARR 2013?", "b": "Right to Fair Compensation and Transparency in Land Acquisition, Rehabilitation and Resettlement Act, 2013."}, {"u": 6, "f": "Mihin Laling (2025) held?", "b": "Land for Trans-Arunachal Highway under Jhum Land Regulation 1947. Solatium and interest are part of fair compensation (Arts 14, 300A)."}, {"u": 6, "f": "Compensatory FAR vs TDR vs purchasable FAR?", "b": "Compensatory: lost FAR added on remaining plot. TDR: tradable certificate for lost buildable area. Purchasable: extra FAR bought cheaply before construction to attract development."}, {"u": 6, "f": "Why aren't highways acquired under LARR?", "b": "Linear projects cross States; land taken under the National Highways Act 1956 (railways under the Railways Act)."}, {"u": 7, "f": "Plan hierarchy (statutory)?", "b": "My Dog Barks Nightly: MP, DCR, BBL, NBC. MP and DCR legislative; BBL and NBC administrative. NBC is a guideline."}, {"u": 7, "f": "Unauthorised vs illegal?", "b": "Unauthorised: permissible but not sanctioned; regularise by penalty (Delhi: sealing). Illegal: not permissible at all; demolition."}, {"u": 7, "f": "1,000 sq m example: floors 4 and 5?", "b": "FAR 2, GC 50%, 4 floors allowed, 3 sanctioned, 5 built. Floor 4 unauthorised (regularise). Floor 5 illegal (demolish)."}, {"u": 7, "f": "CC vs OC?", "b": "CC: built as per sanctioned plan. OC: fit for human habitation. RERA treats them as different; promoter gets both; 5-year defect liability."}, {"u": 7, "f": "Show cause notice: six parts?", "b": "Real Notices Protect Rights Till Failure: Receipt, Norms, Possible actions, Redemption (show cause, documents), Time, Failure."}, {"u": 7, "f": "Inter-office memo steps?", "b": "Visit, Record, Photograph, Verify records, Report within 10 days. No action on allegations alone."}, {"u": 7, "f": "Slum vs squatter?", "b": "Slum: living or physical condition (Slum Areas Act 1956); solve by improvement. Squatter: legal status, no title; demolition or relocation."}, {"u": 7, "f": "UN-Habitat slum household lacks (mnemonic)?", "b": "WASTE: Water, Area (over 3 per room), Sanitation, Tenure security, Enduring housing."}, {"u": 7, "f": "Three liabilities with cases?", "b": "Strict: Rylands v Fletcher 1868, defences allowed. Absolute: M.C. Mehta 1987, no exceptions. Vicarious: employer for employee."}, {"u": 7, "f": "Rylands v Fletcher in two lines?", "b": "Reservoir built over old mine shafts burst into neighbour's mine. Liable without fault: non-natural use, escape, mischief, damage."}, {"u": 7, "f": "Plague and planning?", "b": "Bubonic plague 1896, Bombay; Bombay Improvement Trust 1898; Bombay TP Act 1915. Bye-laws on light, ventilation and room size come from this."}, {"u": 7, "f": "Supertech twin towers lesson?", "b": "NOIDA approved towers without the required gap. SC ordered demolition. An approved plan is not always legal."}, {"u": 8, "f": "Three forest laws?", "b": "Indian Forest Act 1927 (produce is ours), Forest Conservation Act 1980 (registration, personal use), Forest Rights Act 2006 (3 generations, consumption and trade)."}, {"u": 8, "f": "Where does the 33% forest cover goal come from?", "b": "National Forest Policy 1988."}, {"u": 8, "f": "Environment law chain?", "b": "Stockholm 1972, Water Act 1974, 42nd Amendment 1976, Air Act 1981, EPA 1986."}, {"u": 8, "f": "EPZ vs SEZ?", "b": "EPZ: government-run, 100% export, till 2006. SEZ (Act 2005, in force 2006): private developers, single window, some domestic sale."}, {"u": 8, "f": "After SEZ comes?", "b": "GCC (Global Capability Centres, international players, even one building), then FCC (Flexible Capability Centres)."}, {"u": 8, "f": "RERA key points for planners?", "b": "Promoter gets CC and OC; 5-year defect liability; project registration; buyer protection."}, {"u": 8, "f": "Two laws for a new town extension?", "b": "LARR 2013 (fair land acquisition, SIA, R&R) and EPA 1986 (EIA, eco-sensitive zones). Link to Arts 300A, 48A, 51A(g)."}];
+const BLANKS=[{"u": 0, "q": "Law is a set of rules which governs the inter and ___ personal relationships.", "a": "intra", "s": "Past paper 2024"}, {"u": 0, "q": "The Supreme Court interpreted Right to Health as integral to Right to ___ under Article 21.", "a": "life", "s": "Past paper 2024"}, {"u": 0, "q": "Article ___ makes it obligatory upon the citizen to protect and improve the natural environment and have compassion for living creatures.", "a": "51A(g)", "s": "Past paper 2024 and 2025"}, {"u": 0, "q": "When dealing with slums the focus is on the ___ condition of the property; with squatters it is on ___ status.", "a": "living; legal", "s": "Past paper 2024"}, {"u": 0, "q": "The three types of liabilities are ___, ___ and vicarious.", "a": "strict; absolute", "s": "Past paper 2024"}, {"u": 0, "q": "The three types of jurisdiction are ___, pecuniary and ___.", "a": "territorial; subject-matter", "s": "Past paper 2024"}, {"u": 0, "q": "The ___ structure of government could be one reason for non-uniform town planning laws in India.", "a": "federal", "s": "Past paper 2024"}, {"u": 0, "q": "According to John Austin, law is the command of the ___, backed by ___.", "a": "sovereign; sanction", "s": "Past paper 2025"}, {"u": 0, "q": "The SC interpreted the Right to Shelter as integral to the Right to ___ and ___ under Article 21.", "a": "life; (personal) liberty", "s": "Past paper 2025"}, {"u": 0, "q": "The definition of slum under the Slum Areas Act 1956 focuses on the ___ condition of property.", "a": "living / physical", "s": "Past paper 2025"}, {"u": 0, "q": "The remedy for unauthorised construction is ___, while for illegal construction it is ___.", "a": "regularisation by penalty; demolition", "s": "Past paper 2025"}, {"u": 1, "q": "Hans Kelsen said law rests on the ___.", "a": "grundnorm (basic norm)", "s": ""}, {"u": 1, "q": "The two requirements of a valid custom are antiquity and ___.", "a": "habitual obedience", "s": ""}, {"u": 1, "q": "A law that does not comply with the Constitution is called ___.", "a": "ultra vires", "s": ""}, {"u": 1, "q": "The five sources of law are customs, legislation, precedent, jurisprudence and ___.", "a": "international treaties and conventions", "s": ""}, {"u": 1, "q": "The Constitution was adopted on ___ and came into force on ___.", "a": "26 Nov 1949; 26 Jan 1950", "s": ""}, {"u": 1, "q": "An ordinary bill is passed in each House by a ___ majority.", "a": "simple", "s": ""}, {"u": 1, "q": "A deadlock between the two Houses on a bill is resolved by a ___ under Article 108.", "a": "joint sitting", "s": ""}, {"u": 1, "q": "The word 'Article' is used in the Constitution; 'Section' is used in an ___; 'Clause' in rules and bye-laws.", "a": "Act", "s": ""}, {"u": 1, "q": "The hierarchy of rights is Fundamental, then ___, then Statutory.", "a": "Constitutional", "s": ""}, {"u": 1, "q": "DDA, NGT and CAMPA are ___ bodies, created by an Act.", "a": "statutory", "s": ""}, {"u": 1, "q": "The Supreme Court, High Courts and CAG are ___ authorities.", "a": "constitutional", "s": ""}, {"u": 1, "q": "Land is in Entry ___ of List II (State List).", "a": "18", "s": ""}, {"u": 1, "q": "Economic and social planning is Entry 20 of List ___ (Concurrent).", "a": "III", "s": ""}, {"u": 1, "q": "A mistake of ___ may be excused, but a mistake of ___ is never excused.", "a": "fact; law", "s": ""}, {"u": 1, "q": "Your standing to approach a court is called ___.", "a": "locus standi", "s": ""}, {"u": 2, "q": "The maxim 'where there is a right, there is a remedy' is ___.", "a": "Ubi jus ibi remedium", "s": ""}, {"u": 2, "q": "The writ that means 'produce the body' is ___.", "a": "habeas corpus", "s": ""}, {"u": 2, "q": "The writ ordering an authority to perform its public duty is ___.", "a": "mandamus", "s": ""}, {"u": 2, "q": "The writ asking 'by what authority' a person holds office is ___.", "a": "quo warranto", "s": ""}, {"u": 2, "q": "A higher court stops a lower court from exceeding jurisdiction by a writ of ___.", "a": "prohibition", "s": ""}, {"u": 2, "q": "Writs are issued by the Supreme Court under Article ___ and by High Courts under Article ___.", "a": "32; 226", "s": ""}, {"u": 2, "q": "In a PIL the rule of ___ is relaxed.", "a": "locus standi", "s": ""}, {"u": 2, "q": "'Hear the other side' is the principle of ___.", "a": "audi alteram partem", "s": ""}, {"u": 2, "q": "'No one should be a judge in their own cause' is ___.", "a": "nemo judex in causa sua", "s": ""}, {"u": 2, "q": "'No one can give what they do not own' is ___.", "a": "nemo dat quod non habet", "s": ""}, {"u": 2, "q": "DPSP are in Part ___ of the Constitution, Articles 36 to 51.", "a": "IV", "s": ""}, {"u": 2, "q": "Under Article ___ the Directive Principles are not enforceable by any court.", "a": "37", "s": ""}, {"u": 2, "q": "The idea of DPSP came to India from the ___ Constitution.", "a": "Irish", "s": ""}, {"u": 2, "q": "Article ___ asks the State to protect the environment, forests and wildlife.", "a": "48A", "s": ""}, {"u": 2, "q": "The third generation of UN rights is called ___ or solidarity rights.", "a": "collective", "s": ""}, {"u": 2, "q": "The main difference between demand and need is ___.", "a": "ability to pay", "s": ""}, {"u": 2, "q": "The State holds natural resources as trustee for the public under the ___ doctrine.", "a": "public trust", "s": ""}, {"u": 3, "q": "The First Amendment Act 1951 inserted Articles ___ and ___ and the Ninth Schedule.", "a": "31A; 31B", "s": ""}, {"u": 3, "q": "The Ninth Schedule initially had ___ laws.", "a": "13", "s": ""}, {"u": 3, "q": "Article 31C was inserted by the ___ Amendment in 1971.", "a": "25th", "s": ""}, {"u": 3, "q": "Golak Nath (1967) was decided by an ___-judge bench by a 6:5 majority.", "a": "11", "s": ""}, {"u": 3, "q": "Golak Nath introduced the doctrine of ___ overruling.", "a": "prospective", "s": ""}, {"u": 3, "q": "The basic structure doctrine came from ___ v State of Kerala (1973).", "a": "Kesavananda Bharati", "s": ""}, {"u": 3, "q": "Waman Rao (1981) fixed ___ as the cut-off date for Ninth Schedule protection.", "a": "24 April 1973", "s": ""}, {"u": 3, "q": "The 44th Amendment deleted Articles 19(1)(f) and 31 and added Article ___.", "a": "300A", "s": ""}, {"u": 3, "q": "After 1978 the right to property is a ___ right, not a Fundamental Right.", "a": "constitutional", "s": ""}, {"u": 3, "q": "Maneklal Chhotalal (1967) arose from TP Scheme No. 19 of ___.", "a": "Ahmedabad", "s": ""}, {"u": 3, "q": "In Maneklal, legislative heads were given a 'large and ___ interpretation'.", "a": "liberal", "s": ""}, {"u": 3, "q": "Under the Bombay TP Act 1954, contribution is ___% of the increment.", "a": "50", "s": ""}, {"u": 3, "q": "Maneklal held the TP Act's restrictions reasonable under Article ___.", "a": "19(5)", "s": ""}, {"u": 3, "q": "The 2024 case on Article 39(b) is Property Owners Association v State of ___.", "a": "Maharashtra", "s": ""}, {"u": 3, "q": "The 2024 Art 39(b) majority was written by CJI ___.", "a": "D.Y. Chandrachud", "s": ""}, {"u": 3, "q": "Justice ___ dissented in the 2024 Art 39(b) case.", "a": "Sudhanshu Dhulia", "s": ""}, {"u": 3, "q": "Zamindari was set up by Lord Cornwallis in ___ through the Permanent Settlement.", "a": "1793", "s": ""}, {"u": 3, "q": "John Locke said property comes from a person's ___.", "a": "labour", "s": ""}, {"u": 4, "q": "In legal parlance, land is only a ___ of rights.", "a": "bundle", "s": ""}, {"u": 4, "q": "Under the TPA, standing timber, growing crops and ___ are not immovable property.", "a": "grass", "s": ""}, {"u": 4, "q": "The owner's four rights are ROC, ROP, ROT and ___.", "a": "ROU (right of use)", "s": ""}, {"u": 4, "q": "Jus ___ is the right to possess.", "a": "possidendi", "s": ""}, {"u": 4, "q": "Jus ___ is the right to the fruits.", "a": "fruendi", "s": ""}, {"u": 4, "q": "Jus ___ is the right to recover property from anyone holding it unlawfully.", "a": "vindicandi", "s": ""}, {"u": 4, "q": "Leasehold gives possession; leave and licence gives only ___.", "a": "occupation", "s": ""}, {"u": 4, "q": "DDA leases land for ___ years, called a perpetual lease.", "a": "99", "s": ""}, {"u": 4, "q": "On resale of DDA leasehold land, ___% of the unearned increase goes to DDA.", "a": "50", "s": ""}, {"u": 4, "q": "Under the Apartment Ownership Act, each owner holds an undivided ___ share in the land.", "a": "pro-rata", "s": ""}, {"u": 4, "q": "Revenue records like jamabandi show ___, not ownership.", "a": "possession", "s": ""}, {"u": 4, "q": "The system where the State guarantees title is the ___ system.", "a": "Torrens", "s": ""}, {"u": 4, "q": "India follows a ___ title system.", "a": "presumptive", "s": ""}, {"u": 5, "q": "All contracts are agreements, but not all ___ are contracts.", "a": "agreements", "s": ""}, {"u": 5, "q": "A contract with a minor is ___.", "a": "void", "s": ""}, {"u": 5, "q": "Free will acts on three rights: right of choice, right of price and right of ___.", "a": "time", "s": ""}, {"u": 5, "q": "Force, coercion, undue influence, mistake and ___ vitiate free will.", "a": "fraud", "s": ""}, {"u": 5, "q": "The Indian Contract Act was passed in ___ and the Transfer of Property Act in ___.", "a": "1872; 1882", "s": ""}, {"u": 5, "q": "Sale is defined in section ___ of the TPA.", "a": "54", "s": ""}, {"u": 5, "q": "Part performance is in section ___ of the TPA.", "a": "53A", "s": ""}, {"u": 5, "q": "The Registration Act is of the year ___.", "a": "1908", "s": ""}, {"u": 5, "q": "In K. Gopi (2025) the SC said a sub-registrar's role is ___, not to check title.", "a": "ministerial", "s": ""}, {"u": 5, "q": "In a contract of ___, the employer is vicariously liable.", "a": "service", "s": ""}, {"u": 5, "q": "Updating land records after a sale is called ___.", "a": "mutation", "s": ""}, {"u": 6, "q": "Land acquisition comes from the State's power of ___.", "a": "eminent domain", "s": ""}, {"u": 6, "q": "Under the LA Act 1894, section ___ is the spirit of the Act.", "a": "4", "s": ""}, {"u": 6, "q": "Market value is the average of the top ___% of sale deeds in the last ___ years.", "a": "50; 3", "s": ""}, {"u": 6, "q": "Transfer under TPA involves consideration; acquisition under LA involves ___.", "a": "compensation", "s": ""}, {"u": 6, "q": "National highways land is acquired under the National Highways Act ___.", "a": "1956", "s": ""}, {"u": 6, "q": "In Mihin Laling (2025), reasonable compensation = market value + ___ + interest.", "a": "solatium", "s": ""}, {"u": 6, "q": "A tradable certificate for lost buildable area is called ___.", "a": "TDR", "s": ""}, {"u": 7, "q": "The hierarchy of planning documents is MP, ___, BBL, NBC.", "a": "DCR", "s": ""}, {"u": 7, "q": "The National Building Code is a ___, not a law.", "a": "guideline", "s": ""}, {"u": 7, "q": "The Master Plan becomes statutory when ___ in the gazette.", "a": "notified", "s": ""}, {"u": 7, "q": "Zoning follows the rule: everything is permissible unless ___.", "a": "prohibited", "s": ""}, {"u": 7, "q": "In Delhi, unauthorised construction is ___ and illegal construction is demolished.", "a": "sealed", "s": ""}, {"u": 7, "q": "A ___ certificate says the building is fit for human habitation.", "a": "occupancy", "s": ""}, {"u": 7, "q": "A ___ certificate says the building is built as per the sanctioned plan.", "a": "completion", "s": ""}, {"u": 7, "q": "RERA gives buyers a ___-year defect liability.", "a": "five", "s": ""}, {"u": 7, "q": "A show cause notice applies the principle of ___.", "a": "audi alteram partem", "s": ""}, {"u": 7, "q": "Courts require proof of ___, not proof of receipt.", "a": "delivery", "s": ""}, {"u": 7, "q": "Strict liability comes from Rylands v ___ (1868).", "a": "Fletcher", "s": ""}, {"u": 7, "q": "In Rylands v Fletcher, storing a large amount of water was a ___ use of land.", "a": "non-natural", "s": ""}, {"u": 7, "q": "The Bubonic plague of ___ in Bombay paved the way for modern planning.", "a": "1896", "s": ""}, {"u": 7, "q": "The Noida twin towers case involved the builder ___.", "a": "Supertech", "s": ""}, {"u": 8, "q": "The Indian Forest Act was passed in ___.", "a": "1927", "s": ""}, {"u": 8, "q": "The Forest Rights Act 2006 needs proof that ___ generations depended on the forest.", "a": "3", "s": ""}, {"u": 8, "q": "The 33% forest cover goal comes from the National Forest Policy ___.", "a": "1988", "s": ""}, {"u": 8, "q": "The UN Conference on the Human Environment was held in Stockholm in ___.", "a": "1972", "s": ""}, {"u": 8, "q": "The Environment (Protection) Act was passed in ___.", "a": "1986", "s": ""}, {"u": 8, "q": "The SEZ Act 2005 came into force in ___.", "a": "2006", "s": ""}, {"u": 8, "q": "Under RERA, the ___ must obtain both CC and OC.", "a": "promoter", "s": ""}];
+const UNITS=["All","1 Law basics","2 Rights","3 Property","4 Ownership","5 Contracts","6 Acquisition","7 Planning control","8 Other laws"];
+const TL=[["1935","Govt of India Act s.299 protects property",0],["1950","Arts 19(1)(f) and 31 make property a Fundamental Right",1],["1951","First Amendment: 31A, 31B, Ninth Schedule. Shankari Prasad upholds it",1],["1967","Golak Nath: FRs cannot be abridged. Maneklal upholds TP schemes",1],["1971","24th and 25th Amendments; Art 31C added",0],["1973","Kesavananda Bharati: basic structure doctrine",1],["1978","44th Amendment: 19(1)(f) and 31 deleted, Art 300A added (in force 1979)",1],["1980","Minerva Mills: limits on amending power",0],["1981","Waman Rao: 24 April 1973 cut-off for Ninth Schedule",1],["2024","Art 39(b): not all private property is a community resource",1]];
+const GAP=[0,0,1,2,4,8].map(d=>d*864e5);
+const KEY="pl-recall-v1";
+let store={};
+try{store=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){store={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let unit=0,mode="cards",tts=null;
+const box=id=>(store[id]&&store[id].b)||1;
+const isDue=id=>{const s=store[id];return !s||Date.now()-s.t>=GAP[s.b]};
+const inUnit=u=>unit===0||u===unit;
+function mark(id,ok){const b=box(id);store[id]={b:ok?Math.min(5,(store[id]?b+1:2)):1,t:Date.now()};save()}
+
+$("units").innerHTML=UNITS.map((u,i)=>`<button class="chip" data-u="${i}" aria-pressed="${i===0}">${esc(u)}</button>`).join("");
+$("units").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;unit=+b.dataset.u;for(const c of $("units").children)c.setAttribute("aria-pressed",c===b);startCards(false);startBlanks();newMock()});
+for(const m of ["cards","blanks","mock","maps"])$("t-"+m).addEventListener("click",()=>{mode=m;for(const x of ["cards","blanks","mock","maps"]){$("t-"+x).setAttribute("aria-selected",x===m);$("v-"+x).hidden=x!==m}$("units").hidden=m==="maps";try{if(location.hash!=="#"+m)history.replaceState(null,"","#"+m)}catch(e){}});
+function fromHash(){const m=/^#(cards|blanks|mock|maps)$/.exec(location.hash);if(m&&m[1]!==mode)$("t-"+m[1]).click()}
+window.addEventListener("hashchange",fromHash);
+
+let q=[],cur=null;
+function startCards(all){q=CARDS.map((c,i)=>({...c,id:"c"+i})).filter(c=>inUnit(c.u)&&(all||isDue(c.id)));q=shuffle(q).sort((a,b)=>box(a.id)-box(b.id));showCard();drawBox()}
+function showCard(){cur=q.shift()||null;$("c-a").hidden=true;$("c-back").hidden=true;$("c-done").hidden=!!cur;$("c-front").hidden=!cur;
+ if(!cur){$("c-q").textContent="All caught up.";$("c-unit").textContent=UNITS[unit];$("c-box").textContent="";return}
+ $("c-q").textContent=cur.f;$("c-a").textContent=cur.b;$("c-unit").textContent="Unit "+UNITS[cur.u];$("c-box").textContent=box(cur.id)}
+$("c-show").addEventListener("click",()=>{$("c-a").hidden=false;$("c-front").hidden=true;$("c-back").hidden=false;$("c-got").focus()});
+$("c-got").addEventListener("click",()=>{mark(cur.id,true);showCard();drawBox()});
+$("c-miss").addEventListener("click",()=>{mark(cur.id,false);q.splice(Math.min(3,q.length),0,cur);showCard();drawBox()});
+$("c-more").addEventListener("click",()=>startCards(true));
+function drawBox(){const ids=CARDS.map((c,i)=>({u:c.u,id:"c"+i})).filter(c=>inUnit(c.u));const n=[0,0,0,0,0,0];let due=0;for(const c of ids){n[box(c.id)]++;if(isDue(c.id))due++}
+ $("due").textContent=due;const mx=Math.max(1,...n);$("drawers").innerHTML=[1,2,3,4,5].map(b=>`<div class="drawer"><span>Drawer ${b}${b===5?" (known)":""}</span><div class="bar"><i style="width:${n[b]/mx*100}%"></i></div><span class="num">${n[b]}</span></div>`).join("")}
+$("reset").addEventListener("click",()=>{$("reset-ask").hidden=false});
+$("reset-no").addEventListener("click",()=>{$("reset-ask").hidden=true});
+$("reset-yes").addEventListener("click",()=>{store={};save();$("reset-ask").hidden=true;startCards(false);startBlanks()});
+
+const norm=s=>String(s).toLowerCase().replace(/\([^)]*\)/g," ").replace(/[^a-z0-9.%]+/g," ").trim();
+const STOP=new Set(["the","and","of","by","or","a","an","to","in","on","for","its"]);
+function judge(inp,ans){const have=new Set(norm(inp).split(" "));return ans.split(";").every(part=>part.split("/").some(alt=>{const t=norm(alt).split(" ").filter(w=>w&&!STOP.has(w));if(!t.length)return true;const hit=t.filter(w=>have.has(w)||[...have].some(h=>h.length>3&&(h.startsWith(w.slice(0,5))||w.startsWith(h.slice(0,5))))).length;return hit/t.length>=0.6}))}
+let bq=[],bcur=null,right=0,done=0,misses=[];
+function startBlanks(){bq=shuffle(BLANKS.map((b,i)=>({...b,id:"b"+i})).filter(b=>inUnit(b.u)));bq.sort((a,b)=>(isDue(b.id)?1:0)-(isDue(a.id)?1:0));right=0;done=0;misses=[];showBlank()}
+function showBlank(){bcur=bq.shift()||null;$("b-a").hidden=true;$("b-mark").hidden=true;$("b-in").value="";$("b-score").textContent=right+"/"+done;
+ $("b-misses").innerHTML=misses.length?"<p class='note'>Missed this round:</p>"+misses.map(m=>`<p class="note"><b>${esc(m.a)}</b> for: ${esc(m.q)}</p>`).join(""):"";
+ if(!bcur){$("b-q").textContent=done?"Round finished. Change unit or reload for a new round.":"No blanks in this unit.";$("b-form").hidden=true;$("b-unit").textContent="";$("b-src").textContent="";return}
+ $("b-form").hidden=false;$("b-q").textContent=bcur.q;$("b-unit").textContent=bcur.u?"Unit "+UNITS[bcur.u]:"Past paper";$("b-src").textContent=bcur.s}
+$("b-form").addEventListener("submit",e=>{e.preventDefault();if(!bcur)return;const ok=judge($("b-in").value,bcur.a);$("b-a").hidden=false;$("b-a").innerHTML=`<span class="${ok?"ok":"bad"}">${ok?"Looks right.":"Not quite."}</span> Answer: <b>${esc(bcur.a)}</b>`;$("b-mark").hidden=false;$("b-form").hidden=true;(ok?$("b-right"):$("b-wrong")).focus()});
+$("b-right").addEventListener("click",()=>{mark(bcur.id,true);right++;done++;showBlank()});
+$("b-wrong").addEventListener("click",()=>{mark(bcur.id,false);done++;misses.push(bcur);bq.push(bcur);showBlank()});
+
+let paper=[];
+function newMock(){const pool=BLANKS.filter(b=>inUnit(b.u)||unit===0);paper=shuffle(pool.slice()).slice(0,10);$("m-score").textContent="";
+ $("m-list").innerHTML=paper.map((b,i)=>`<li><div>${esc(b.q)}</div><input type="text" id="m-${i}" autocomplete="off" aria-label="Answer ${i+1}"><div class="note" id="m-r${i}"></div></li>`).join("")}
+$("m-new").addEventListener("click",newMock);
+$("m-form").addEventListener("submit",e=>{e.preventDefault();let s=0;paper.forEach((b,i)=>{const ok=judge($("m-"+i).value,b.a);if(ok)s+=2;const r=$("m-r"+i);r.innerHTML=`<span class="${ok?"ok":"bad"}">${ok?"Right":"Answer"}:</span> ${esc(b.a)}`});$("m-score").textContent=s+"/"+paper.length*2});
+
+$("tl").innerHTML=TL.map(t=>`<li class="${t[2]?"key":""}"><b>${esc(t[0])}</b><span>${esc(t[1])}</span></li>`).join("");
+
+function speakCard(){if(!tts||!cur)return;const show=!$("c-a").hidden;tts.speak(show?cur.f+". "+cur.b:cur.f,{language:"en"}).catch(()=>{})}
+$("c-say").addEventListener("click",speakCard);$("c-say2").addEventListener("click",speakCard);
+$("read").addEventListener("click",()=>{if(!tts)return;const lines=CARDS.filter(c=>inUnit(c.u)).slice(0,40).map(c=>({text:c.f+" ... "+c.b,language:"en"}));tts.speak(lines).catch(()=>{})});
+if(!(window.claude&&window.claude.use)&&"speechSynthesis" in window){const pick=()=>{const vs=speechSynthesis.getVoices();return vs.find(v=>/en[-_]IN/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null};tts={speak(x,o){return new Promise(res=>{speechSynthesis.cancel();const arr=Array.isArray(x)?x.map(l=>l.text):[x];const v=pick();arr.forEach((s,i)=>{const u=new SpeechSynthesisUtterance(s);u.lang=v?v.lang:"en-IN";if(v)u.voice=v;u.rate=1;if(i===arr.length-1){u.onend=res;u.onerror=res}speechSynthesis.speak(u)})})}};for(const id of ["c-say","c-say2","read"])$(id).hidden=false}
+if(window.claude&&window.claude.use){window.claude.use("tts").then(t=>{if(!t)return;tts=t;for(const id of ["c-say","c-say2","read"])$(id).hidden=false}).catch(()=>{})}
+
+startCards(false);startBlanks();newMock();fromHash();
+}
+</script>
+</body>
+</html>
