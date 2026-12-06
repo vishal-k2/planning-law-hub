@@ -123,6 +123,11 @@ p{margin:0}
 .yp{flex:none;width:52px;height:36px;border-radius:9px;background:#e62117;position:relative}
 .yp::after{content:"";position:absolute;left:21px;top:11px;border-left:13px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent}
 .ytnote{grid-column:1/-1;font-size:13px;color:var(--mute)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.askf{display:flex;gap:8px;margin-top:14px;max-width:560px;background:var(--card);border:2px solid var(--bandink);border-radius:10px;padding:5px}
+.askf input{flex:1;font:inherit;font-size:16px;border:0;background:transparent;color:var(--ink);padding:6px 8px;min-height:44px;outline:0}
+.askf:focus-within{box-shadow:0 0 0 3px var(--z1)}
+.askf .btn{border:0;cursor:pointer;font-family:inherit}
 .yv .ytf{position:relative;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:6px;overflow:hidden;background:#000 center/cover no-repeat;cursor:pointer;display:block;color:#fff}
 .yv .ytf img{width:100%;height:100%;object-fit:cover;display:block;opacity:.88}
 .yv .ytf .yp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:48px;border-radius:12px}
@@ -162,13 +167,14 @@ footer{color:var(--mute);font-size:14px}
 </style>
 </head>
 <body>
-<nav class="plbar" aria-label="Site"><a class="plbrand" href="./"><b>PL</b><span>Planning Law I</span></a><div class="pllinks"><a href="./" aria-current="page">Hub</a><a href="guide.html">Study guide</a><a href="papers.html">Solved papers</a><a href="trainer.html">Trainer</a><a href="explainers/">Explainers</a><a href="oneshot/">One-shot</a></div></nav>
+<nav class="plbar" aria-label="Site"><a class="plbrand" href="./"><b>PL</b><span>Planning Law I</span></a><div class="pllinks"><a href="./" aria-current="page">Hub</a><a href="guide.html">Study guide</a><a href="papers.html">Solved papers</a><a href="trainer.html">Trainer</a><a href="explainers/">Explainers</a><a href="oneshot/">One-shot</a><a href="ask.html">Ask a doubt</a></div></nav>
 <header class="band top" id="today">
  <div class="wrap">
   <div class="head">
    <div>
     <h1>Planning Law I study hub</h1>
     <p class="sub">BPC 7.2, SPA Delhi. Your 12-day plan, today's routine, the exam pattern and every resource, one tap away.</p>
+    <form class="askf" action="ask.html" method="get" role="search"><label for="hq" class="sr">Ask a doubt</label><input id="hq" name="q" type="search" placeholder="Got a doubt? Type your question" enterkeyhint="search"><button class="btn" type="submit">Ask</button></form>
    </div>
    <nav class="nav" aria-label="Sections"><a href="#exam">Exam pattern</a><a href="#links">All resources</a><a href="#topics">Topic index</a></nav>
   </div>
@@ -319,6 +325,7 @@ render();
 try{$("plots").children[sel-1].scrollIntoView({block:"nearest",inline:"center"});window.scrollTo(0,0)}catch(e){}
 
 const R=[
+ {t:"Ask a doubt",p:"Type any question. The answer is written from your notes first, then from Wikipedia, with one-tap searches on Drishti IAS and other IAS sites.",b:[["Ask a doubt","ask.html"]]},
  {t:"Study guide",p:"Start here, a section for each of the 8 units, the Blanks bank (113 blanks) and 12 Model answers. Searchable.",b:[["Open study guide",L.guide],["Blanks bank",L.guide+"#blanks"],["Model answers",L.guide+"#answers"]]},
  {t:"Recall Trainer",p:"Flashcards with Leitner drawers, blank quiz, Q1 mock and visual maps. Progress is saved in this browser.",b:[["Flashcards",L.trainer+"#cards"],["Blank quiz",L.trainer+"#blanks"],["Q1 mock",L.trainer+"#mock"],["Maps",L.trainer+"#maps"]]},
  {t:"Solved past papers",p:"Every question of the Dec 2024 and Dec 2025 papers, answered in exam style, with diagrams.",b:[["Open solved papers",L.papers],["2024 paper",L.papers+"#y2024"],["2025 paper",L.papers+"#y2025"]]},

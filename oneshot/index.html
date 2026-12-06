@@ -70,7 +70,7 @@ button.on{background:var(--brick);border-color:var(--brick);color:#fff}
 <script src="../assets/hls.min.js"></script><script src="../assets/plv.js"></script>
 </head>
 <body>
-<nav class="plbar" aria-label="Site"><a class="plbrand" href="../"><b>PL</b><span>Planning Law I</span></a><div class="pllinks"><a href=".././">Hub</a><a href="../guide.html">Study guide</a><a href="../papers.html">Solved papers</a><a href="../trainer.html">Trainer</a><a href="../explainers/">Explainers</a><a href="../oneshot/" aria-current="page">One-shot</a></div></nav>
+<nav class="plbar" aria-label="Site"><a class="plbrand" href="../"><b>PL</b><span>Planning Law I</span></a><div class="pllinks"><a href=".././">Hub</a><a href="../guide.html">Study guide</a><a href="../papers.html">Solved papers</a><a href="../trainer.html">Trainer</a><a href="../explainers/">Explainers</a><a href="../oneshot/" aria-current="page">One-shot</a><a href="../ask.html">Ask a doubt</a></div></nav>
 <header class="band"><div class="wrap">
   <div class="kick">Planning Legislation I · <b>BPC 7.2</b> · SPA Delhi</div>
   <h1>One-shot revision: the whole course in 93 minutes</h1>
@@ -206,8 +206,9 @@ vid.addEventListener('ended', () => {
 });
 vid.addEventListener('pause', () => drawReel());
 
-function fromHash(){ const m = /^#part-(\d)$/.exec(location.hash); return m ? D.parts.findIndex(p => p.n === +m[1]) : -1; }
-window.addEventListener('hashchange', () => { const i = fromHash(); if (i >= 0 && i !== cur) load(i, false); });
+let hashT = null;
+function fromHash(){ const m = /^#part-(\d)(?:-t(\d+))?$/.exec(location.hash); hashT = m && m[2] ? +m[2] : null; return m ? D.parts.findIndex(p => p.n === +m[1]) : -1; }
+window.addEventListener('hashchange', () => { const i = fromHash(); if (i >= 0 && (i !== cur || hashT != null)) load(i, false, hashT); });
 
 fetch('oneshot.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
   D = d;
@@ -216,7 +217,7 @@ fetch('oneshot.json').then(r => { if (!r.ok) throw new Error(r.status); return r
   if (!(start >= 0 && start < D.parts.length)) start = 0;
   drawReel(); drawAll();
   setRate(store.get('os-rate', 1));
-  load(start, false);
+  load(start, false, hashT);
 }).catch(() => { document.getElementById('vt').textContent = 'The video list could not load. Reload the page.'; });
 }
 </script>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask a doubt · Planning Law I</title>
+<meta name="description" content="Ask any Planning Legislation I doubt. Answers come from the class notes first, then from the internet.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@600&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/site.css"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><meta name="theme-color" content="#ffd23f">
+<style>
+/* VOICE a patient senior who answers from the class notes, then says where else to look
+   IDEA the help desk at the planning office: one counter, a question slip, and the file it was answered from
+   COLOUR same sheet as the hub: yellow band, white cards, ink, unit zone colours for sources
+   TYPE Barlow Condensed for headings, Barlow for text
+   LAYOUT phone first: the question box on the yellow band, then the answer card, then the notes it came from, then the internet */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121519);--ink:light-dark(#17202a,#eef1f4);--mute:light-dark(#4b5563,#a7b0ba);--line:light-dark(#dfe3e8,#2c333b);--card:light-dark(#ffffff,#1a1f25);--soft:light-dark(#f4f5f7,#1a1f25);--band:light-dark(#ffd23f,#2b2510);--bandink:light-dark(#17202a,#ffe48a);--blue:light-dark(#2f6fdb,#7aa7ff);--red:#c8283a;--green:#23804a;--teal:#0c7678;--purple:#7b3fb5;--mark:light-dark(#fff1a8,#4a3f10)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+.awrap{max-width:880px;margin:0 auto;padding:0 max(4vw,16px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.aband{background:var(--band);color:var(--bandink);padding:clamp(20px,4vw,40px) 0 22px}
+.aband h1{font-size:clamp(34px,6vw,50px)}
+.aband p{margin:6px 0 16px;max-width:62ch}
+.ask{display:flex;gap:8px;align-items:stretch;background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:6px}
+.ask textarea{flex:1;font:inherit;font-size:17px;line-height:1.4;border:0;background:transparent;color:var(--ink);resize:none;padding:8px 8px;min-height:48px;outline:0}
+.ask:focus-within{box-shadow:0 0 0 3px var(--blue)}
+.go{flex:none;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.02em;border:0;border-radius:8px;background:var(--ink);color:var(--bg);min-width:84px;min-height:48px;padding:0 18px;cursor:pointer}
+.go:disabled{opacity:.55;cursor:progress}
+.go:focus-visible,.chip:focus-visible,.seg button:focus-visible,.btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.opts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px;font-size:15px;font-weight:600}
+.seg{display:inline-flex;border:1.5px solid var(--bandink);border-radius:999px;overflow:hidden}
+.seg button{font:inherit;font-size:15px;font-weight:600;min-height:40px;padding:4px 14px;border:0;background:transparent;color:var(--bandink);cursor:pointer}
+.seg button[aria-checked=true]{background:var(--bandink);color:var(--band)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips .lab{font-size:14px;font-weight:600;align-self:center;margin-right:2px}
+.chip{font:inherit;font-size:15px;min-height:40px;padding:6px 12px;border-radius:999px;border:1.5px solid light-dark(rgba(23,32,42,.35),rgba(255,228,138,.4));background:light-dark(rgba(255,255,255,.65),rgba(0,0,0,.2));color:var(--bandink);cursor:pointer;text-align:left}
+.chip:hover{background:var(--card)}
+main{padding-top:22px;padding-bottom:30px}
+.empty{color:var(--mute)}
+.blk{margin:0 0 26px}
+.blk>h2{font-size:26px;margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.blk>h2 .n{font:600 14px Barlow,sans-serif;color:var(--mute)}
+.ans{border:2px solid var(--ink);border-radius:12px;padding:16px 18px;background:var(--card)}
+.ans .who{font-size:13px;font-weight:600;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-bottom:8px}
+.ans .who b{color:var(--ink);font-size:14px}
+.pill{font-size:12px;font-weight:600;padding:1px 7px;border-radius:4px;background:var(--soft);border:1px solid var(--line);color:var(--mute)}
+.md p{margin:0 0 10px}.md ul,.md ol{margin:0 0 10px;padding-left:22px}.md li{margin:3px 0}
+.md h3,.md h4{font:700 20px/1.2 "Barlow Condensed",sans-serif;margin:14px 0 6px}
+.md strong{font-weight:600}
+.md table{border-collapse:collapse;width:100%;font-size:15.5px;margin:8px 0 12px}
+.md th,.md td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.md th{background:var(--soft)}
+.tw{overflow-x:auto}
+.cite{display:inline-block;font-size:12px;font-weight:700;text-decoration:none;padding:0 5px;border-radius:4px;background:light-dark(#e8efff,#1c2740);color:light-dark(#1d4ea8,#9dbcff);vertical-align:1px;margin:0 1px}
+.bn{font-size:12px;font-weight:600;padding:0 6px;border-radius:4px;background:light-dark(#fff1c2,#3a3112);color:light-dark(#5c4300,#ffe48a)}
+.wait{display:flex;align-items:center;gap:10px;color:var(--mute)}
+.spin{width:18px;height:18px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--ink);animation:sp 1s linear infinite;flex:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none;border-top-color:var(--line)}}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:6px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer}
+.btn.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:hover{border-color:var(--ink)}
+.note{font-size:14px;color:var(--mute);margin-top:10px}
+.quick{border-left:5px solid var(--green);background:var(--soft);border-radius:0 10px 10px 0;padding:12px 14px;margin-bottom:10px}
+.quick .q{font-weight:600}
+.quick .a{margin-top:4px}
+.src{border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:var(--card)}
+.src .kind{font-size:13px;font-weight:600;color:var(--mute);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.src .kind i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.src h3{font-size:20px;margin:4px 0 6px}
+.src h3 a{color:var(--ink);text-decoration:none}
+.src h3 a:hover{text-decoration:underline}
+.src .ex{font-size:16px}
+.src .ex p{margin:0 0 6px}
+.src .go2{font-size:15px;font-weight:600}
+mark{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px}
+.blank{font-size:16px;padding:8px 0;border-bottom:1px solid var(--line)}
+.blank:last-child{border-bottom:0}
+.blank b{color:var(--green)}
+.web{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px}
+.web a{display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:8px 14px;border:1.5px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);background:var(--card);font-weight:600}
+.web a small{font-weight:400;color:var(--mute);font-size:13px}
+.web a:hover{border-color:var(--ink)}
+.wiki{border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start}
+.wiki img{width:72px;height:72px;object-fit:cover;border-radius:6px;flex:none}
+.weak{background:light-dark(#fff6d1,#2b2510);border-radius:8px;padding:10px 12px;margin-bottom:12px;font-size:15.5px}
+.set{padding-bottom:40px}
+.set details{border:1.5px solid var(--line);border-radius:10px;padding:4px 14px}
+.set summary{font:700 20px "Barlow Condensed",sans-serif;min-height:44px;display:flex;align-items:center;cursor:pointer}
+.set label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer}
+.set input[type=radio]{width:20px;height:20px;margin-top:3px;flex:none}
+.set .key{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px 30px}
+.set .key input{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);flex:1 1 240px}
+.set ol{margin:4px 0 10px 30px;padding-left:18px;font-size:15.5px}
+footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--mute);font-size:14.5px}
+@media(max-width:600px){.ask{flex-direction:column}.go{width:100%}.blk>h2{font-size:24px}}
+</style>
+</head>
+<body>
+<nav class="plbar" aria-label="Site"><a class="plbrand" href="./"><b>PL</b><span>Planning Law I</span></a><div class="pllinks"><a href="./">Hub</a><a href="guide.html">Study guide</a><a href="papers.html">Solved papers</a><a href="trainer.html">Trainer</a><a href="explainers/">Explainers</a><a href="oneshot/">One-shot</a><a href="ask.html" aria-current="page">Ask a doubt</a></div></nav>
+<header class="aband"><div class="awrap">
+ <h1>Ask a doubt</h1>
+ <p>Type any question from Planning Law I. The answer is written from your class notes first. If the notes don't cover it, it comes from the internet, and you get one-tap searches on Drishti IAS and other IAS sites.</p>
+ <form class="ask" id="f" role="search">
+  <label for="q" class="sr">Your doubt</label>
+  <textarea id="q" rows="2" placeholder="For example: Is a writ petition the same as a PIL?" enterkeyhint="send" autocomplete="off"></textarea>
+  <button class="go" id="go" type="submit">Ask</button>
+ </form>
+ <div class="opts"><span id="ml">Answer as</span>
+  <div class="seg" role="radiogroup" aria-labelledby="ml" id="mode">
+   <button type="button" role="radio" data-m="short" aria-checked="true">Short answer</button>
+   <button type="button" role="radio" data-m="exam" aria-checked="false">10-mark answer</button>
+  </div>
+ </div>
+ <div class="chips" id="ex"></div>
+</div></header>
+
+<main class="awrap" id="out" aria-live="polite"><p class="empty" id="hint">Your answer will show here, with the notes it came from.</p></main>
+
+<section class="awrap set" aria-label="Settings">
+ <details id="set"><summary>AI answer settings</summary>
+  <label><input type="radio" name="ai" value="free"><span><b>Free AI, no sign-in</b> (default). Uses Pollinations, a free AI service. Your question and the matching notes are sent to it. If it is busy, the page waits and tries again.</span></label>
+  <label><input type="radio" name="ai" value="gemini"><span><b>My own Gemini key</b>, also free. Better answers and no wait.</span></label>
+  <div id="gem" hidden>
+   <ol>
+    <li>Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> and sign in with Google.</li>
+    <li>Tap <b>Create API key</b> and copy it.</li>
+    <li>Paste it here and tap Save. It stays only in this browser.</li>
+   </ol>
+   <div class="key"><input id="gkey" type="password" autocomplete="off" placeholder="Paste your Gemini API key"><button type="button" class="btn dark" id="gsave">Save</button><button type="button" class="btn" id="gdel">Remove</button></div>
+   <p class="note" id="gmsg">On Google's free plan, Google may use what you send to improve its products. Don't type anything private.</p>
+  </div>
+  <label><input type="radio" name="ai" value="off"><span><b>No AI.</b> Show only the matching notes and the internet links.</span></label>
+ </details>
+</section>
+
+<footer><div class="awrap"><p>Answers are written by an AI from the study notes on this site, which were made from the class material. AI can make mistakes: check every fact against the notes it links to before you write it in the exam.</p></div></footer>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const UC={0:"var(--ink)",1:"#2f6fdb",2:"#c8283a",3:"#7b3fb5",4:"#b85a0e",5:"#0c7678",6:"#5f6672",7:"#8a5a2b",8:"#23804a"};
+const KIND={g:"Study guide",p:"Solved paper",v:"Explainer video",o:"One-shot video",c:"Flashcard",b:"Exam blank"};
+
+/* ---------- search ---------- */
+const STOP=new Set("a an the of to in on for and or is are was were be been being it its this that these those what which who whom whose why how when where do does did can could should would will shall may might must i me my we our you your he she they them their there here with without by from as at into about between under over than then so if not no yes also any all each both more most other some such only own same too very just one two explain tell meaning mean means define definition difference differentiate between vs versus discuss write note notes short give example examples concept please".split(" "));
+const SYN={la:"land acquisition",tpa:"transfer property act",larr:"right fair compensation land acquisition rehabilitation resettlement",pil:"public interest litigation",sc:"supreme court",hc:"high court",far:"floor area ratio",fsi:"floor area ratio",tdr:"transferable development rights",cc:"completion certificate",oc:"occupancy certificate",dpsp:"directive principles state policy",fr:"fundamental rights",mp:"master plan",zdp:"zonal development plan",dcr:"development control regulations",bbl:"building bye laws",bye:"bye laws",bylaws:"bye laws",nbc:"national building code",scn:"show cause notice",atr:"action taken report",art:"article",sec:"section",amdt:"amendment",dda:"delhi development authority",un:"united nations",epa:"environment protection act",sez:"special economic zone",epz:"export processing zone",rera:"real estate regulation development",fra:"forest rights act",eia:"environmental impact assessment",ut:"union territory",ulb:"urban local body",rwa:"resident welfare association",aoa:"apartment owners association",tp:"town planning",da:"development authority",cpc:"civil procedure",ipc:"penal code",nj:"natural justice"};
+const norm=s=>String(s).toLowerCase().replace(/(\d+)\s*\(\s*([a-z])\s*\)/g,"$1$2").replace(/[’'`]/g,"");
+function stem(w){if(w.length>4&&w.endsWith("ies"))return w.slice(0,-3)+"y";if(w.length>5&&w.endsWith("ing"))return w.slice(0,-3);if(w.length>4&&w.endsWith("ed"))return w.slice(0,-2);if(w.length>3&&w.endsWith("s")&&!w.endsWith("ss")&&!w.endsWith("us")&&!w.endsWith("is"))return w.slice(0,-1);return w}
+const toks=s=>norm(s).split(/[^a-z0-9]+/).filter(w=>w&&!STOP.has(w)).map(stem);
+function qtoks(s){const out=new Set(),main=new Set();for(const w of norm(s).split(/[^a-z0-9]+/).filter(Boolean)){if(SYN[w])for(const x of toks(SYN[w]))out.add(x);if(!STOP.has(w)){const st=stem(w);out.add(st);main.add(st)}}return{all:[...out],main:[...main]}}
+let KB=null,IDX=null;
+function build(){const docs=[];for(const d of KB.docs)docs.push(d);
+ KB.cards.forEach(c=>docs.push({k:"c",un:c[0],t:c[1],x:c[2]}));KB.blanks.forEach(b=>docs.push({k:"b",un:b[0],t:b[1],x:b[2],src:b[3]}));
+ const df=new Map();let tot=0;
+ for(const d of docs){const tf=new Map(),tt=toks(d.t),bt=toks(d.x);for(const w of tt)tf.set(w,(tf.get(w)||0)+2.5);for(const w of bt)tf.set(w,(tf.get(w)||0)+1);d.tf=tf;d.len=tt.length*2.5+bt.length;tot+=d.len;for(const w of tf.keys())df.set(w,(df.get(w)||0)+1);
+  if(d.s){const m=/Unit (\d)/.exec(d.s);d.un=m?+m[1]:(d.un||0)}}
+ IDX={docs,N:docs.length,df,avg:tot/docs.length}}
+function search(q){const Q=qtoks(q),qt=Q.all;const{docs,N,df,avg}=IDX;const res=[];
+ for(const d of docs){let s=0,hit=0,mh=0;for(const w of qt){const f=d.tf.get(w);if(!f)continue;hit++;if(Q.main.includes(w))mh++;const n=df.get(w);s+=Math.log(1+(N-n+.5)/(n+.5))*f*2.2/(f+1.2*(.25+.75*d.len/avg))}
+  if(s>0){const cov=Q.main.length?mh/Q.main.length:hit/qt.length;res.push({d,s:s*(.4+cov),cov})}}
+ res.sort((a,b)=>b.s-a.s);return{Q,res}}
+function sentences(x){const out=[];for(const ln of x.split("\n")){if(ln.length<260||/\|/.test(ln))out.push(ln);else out.push(...ln.split(/(?<=[.;?!])\s+(?=[A-Z(•"“])/))}return out.filter(Boolean)}
+function hl(s,set){return esc(s).replace(/[A-Za-z0-9()]+/g,w=>set.has(stem(norm(w).replace(/[()]/g,"")))&&!STOP.has(norm(w))?`<mark>${w}</mark>`:w)}
+function excerpt(d,Q,n){const set=new Set(Q.all);const ss=sentences(d.x);const sc=ss.map((s,i)=>{const t=new Set(toks(s));let h=0;for(const w of set)if(t.has(w))h++;return{i,h}});
+ const hdr=s=>/^[^|]{0,28}(\|[^|]{0,28}){1,3}$/.test(s);const pick=sc.filter(o=>o.h>0&&!(hdr(ss[o.i])&&sc.some(x=>x.h>0&&!hdr(ss[x.i])))).sort((a,b)=>b.h-a.h||a.i-b.i).slice(0,n).sort((a,b)=>a.i-b.i);const use=pick.length?pick:sc.slice(0,Math.min(n,2));return{html:use.map(o=>`<p>${hl(ss[o.i],set)}</p>`).join(""),text:use.map(o=>ss[o.i]).join(" ")}}
+function context(d,Q,max){const set=new Set(Q.all);const ss=sentences(d.x);const sc=ss.map((s,i)=>{const t=new Set(toks(s));let h=0;for(const w of set)if(t.has(w))h++;return{i,h,s}});
+ const keep=new Set();for(const o of [...sc].sort((a,b)=>b.h-a.h)){if(o.h===0)break;keep.add(o.i);if(o.i>0)keep.add(o.i-1);if(o.i+1<ss.length)keep.add(o.i+1);let len=0;for(const k of keep)len+=ss[k].length;if(len>max)break}
+ if(!keep.size)ss.forEach((_,i)=>keep.add(i));let out="";for(const i of [...keep].sort((a,b)=>a-b)){if(out.length+ss[i].length>max)break;out+=ss[i]+"\n"}return out.trim()}
+
+/* ---------- AI ---------- */
+function prompts(q,mode,notes,wiki){
+ const sys="You help a B.Plan student at SPA Delhi revise Planning Legislation I (BPC 7.2) for the university exam. Answer the student's doubt from the NOTES first: they are the class notes and they are the authority. Rules: (1) Plain, simple English. (2) Use facts from the NOTES and cite them inline like [N1] or [N2]. (3) If the NOTES do not cover part of the doubt, you may use the WEB extract (cite [W]) or well-established general knowledge, and begin that sentence with 'Beyond notes:'. (4) Never invent case names, years, Article or section numbers; if you are not sure, say what to check. (5) No greeting, no preamble, no closing offer. "+
+ (mode==="exam"?"Format: a 10-mark exam answer of about 300 words with short bold headings: Introduction (a one-line definition); Main points (bullets, or a small markdown table for a difference question); Case or example; Planning example; Conclusion (one line).":"Format: one bold sentence that answers the doubt directly, then 3 to 6 short bullet points, then one line that starts with 'Exam tip:'.");
+ let u="Doubt: "+q+"\n\nNOTES:\n";notes.forEach((n,i)=>{u+=`[N${i+1}] ${n.d.t} (${n.label})\n${n.ctx}\n\n`});
+ if(wiki)u+=`WEB (Wikipedia, ${wiki.title}):\n${wiki.extract}\n`;else u+="WEB: none.\n";
+ return{sys,user:u}}
+async function aiFree(sys,user){const r=await fetch("https://text.pollinations.ai/openai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:[{role:"system",content:sys},{role:"user",content:user}]})});
+ if(r.status===402||r.status===429){const e=new Error("busy");e.wait=+(r.headers.get("Retry-After")||30)||30;throw e}
+ if(!r.ok)throw new Error("The free AI service did not answer (error "+r.status+").");const j=await r.json();const t=j&&j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;if(!t)throw new Error("The free AI service sent an empty answer.");return t}
+async function gemModel(key){let m=LS.get("pl-gem-model","");if(m)return m;const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key="+encodeURIComponent(key));const j=await r.json().catch(()=>({}));
+ if(!r.ok)throw new Error((j.error&&j.error.message)||"Google did not accept this key.");
+ const ver=n=>{const x=/gemini-(\d+(?:\.\d+)?)/.exec(n);return x?+x[1]:0};
+ const c=(j.models||[]).filter(x=>(x.supportedGenerationMethods||[]).includes("generateContent")&&/gemini-[\d.]+-flash/.test(x.name)&&!/(lite|tts|live|image|audio|transcribe|embed|exp)/.test(x.name));
+ c.sort((a,b)=>(ver(b.name)-ver(a.name))||(/preview/.test(a.name)-/preview/.test(b.name)));if(!c.length)throw new Error("No Gemini Flash model is open to this key.");m=c[0].name;LS.set("pl-gem-model",m);return m}
+async function aiGem(sys,user){const key=LS.get("pl-gem-key","");if(!key)throw new Error("Add your Gemini key in AI answer settings first.");const model=await gemModel(key);
+ const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/${model}:generateContent?key=${encodeURIComponent(key)}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:[{role:"user",parts:[{text:user}]}],generationConfig:{temperature:0.3,maxOutputTokens:4096}})});
+ const j=await r.json().catch(()=>({}));if(!r.ok){if(r.status===404)LS.del("pl-gem-model");if(r.status===429){const e=new Error("busy");e.wait=30;throw e}throw new Error((j.error&&j.error.message)||"Gemini error "+r.status)}
+ const parts=(j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts)||[];const t=parts.filter(p=>!p.thought).map(p=>p.text||"").join("");if(!t)throw new Error("Gemini sent an empty answer.");return t}
+
+/* ---------- markdown (small and safe) ---------- */
+function inline(s,nn){return esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/(^|[^*])\*([^*\s][^*]*?)\*(?!\*)/g,"$1<em>$2</em>")
+ .replace(/\[(N\d+(?:\s*,\s*N\d+)*|W)\]/g,(m,g)=>g.split(/\s*,\s*/).map(x=>x==="W"?`<a class="cite" href="#wiki">Web</a>`:(+x.slice(1)<=nn?`<a class="cite" href="#n${x.slice(1)}">${x}</a>`:"")).join(""))
+ .replace(/Beyond notes:?/g,'<span class="bn">Beyond notes</span>')}
+function md(t,nn){const L=t.replace(/\r/g,"").split("\n");let h="",list=null,i=0;const close=()=>{if(list){h+=`</${list}>`;list=null}};
+ while(i<L.length){let l=L[i];
+  if(/^\s*\|.*\|\s*$/.test(l)){close();const rows=[];while(i<L.length&&/^\s*\|.*\|\s*$/.test(L[i])){rows.push(L[i]);i++}
+   const cells=r=>r.trim().replace(/^\||\|$/g,"").split("|").map(c=>c.trim());const body=rows.filter(r=>!/^\s*\|?\s*:?-{2,}/.test(r));
+   h+=`<div class="tw"><table>`+body.map((r,k)=>`<tr>${cells(r).map(c=>k===0?`<th>${inline(c,nn)}</th>`:`<td>${inline(c,nn)}</td>`).join("")}</tr>`).join("")+`</table></div>`;continue}
+  let m;
+  if(m=/^\s*#{1,4}\s+(.*)$/.exec(l)){close();h+=`<h3>${inline(m[1],nn)}</h3>`}
+  else if(m=/^\s*[-*•]\s+(.*)$/.exec(l)){if(list!=="ul"){close();h+="<ul>";list="ul"}h+=`<li>${inline(m[1],nn)}</li>`}
+  else if(m=/^\s*\d+[.)]\s+(.*)$/.exec(l)){if(list!=="ol"){close();h+="<ol>";list="ol"}h+=`<li>${inline(m[1],nn)}</li>`}
+  else if(!l.trim()){close()}
+  else{close();h+=`<p>${inline(l,nn)}</p>`}
+  i++}
+ close();return h}
+
+/* ---------- web ---------- */
+async function wiki(q){const s=toks(q).length?q.replace(/[?]/g,""):q;
+ const r=await fetch(`https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(s)}&srlimit=3&format=json&origin=*`);if(!r.ok)return null;const j=await r.json();const hit=j.query&&j.query.search&&j.query.search[0];if(!hit)return null;
+ const r2=await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(hit.title.replace(/ /g,"_"))}`);if(!r2.ok)return null;const p=await r2.json();if(!p.extract)return null;
+ return{title:p.title,extract:p.extract,url:(p.content_urls&&p.content_urls.desktop&&p.content_urls.desktop.page)||("https://en.wikipedia.org/wiki/"+encodeURIComponent(p.title)),img:p.thumbnail&&p.thumbnail.source}}
+function webLinks(q){const g=s=>"https://www.google.com/search?q="+encodeURIComponent(s);
+ return[["Drishti IAS","search drishtiias.com",g("site:drishtiias.com "+q)],["IAS prep sites","Drishti, Vision, Insights, ForumIAS",g(q+" site:drishtiias.com OR site:visionias.in OR site:insightsonindia.com OR site:forumias.com")],["Google","the whole web",g(q+" India")],["Indian Kanoon","cases and Acts","https://indiankanoon.org/search/?formInput="+encodeURIComponent(q)],["YouTube","videos","https://www.youtube.com/results?search_query="+encodeURIComponent(q)],["Wikipedia","encyclopedia","https://en.wikipedia.org/w/index.php?search="+encodeURIComponent(q)]]
+  .map(([t,s,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(t)}<small>${esc(s)}</small></a>`).join("")}
+
+/* ---------- page ---------- */
+let mode=LS.get("pl-ask-mode","short"),busy=false,lastQ="",runId=0,cool=0;
+const prov=()=>LS.get("pl-ask-ai","free");
+function paintMode(){for(const b of $("mode").children)b.setAttribute("aria-checked",b.dataset.m===mode)}
+$("mode").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;mode=b.dataset.m;LS.set("pl-ask-mode",mode);paintMode();if(lastQ)ask(lastQ)});
+paintMode();
+const EX=["Is a writ petition the same as a PIL?","What is free will in a contract?","Slum vs squatter","What did the 44th Amendment do to the right to property?","What is solatium?","Unauthorised vs illegal construction","What is TDR?","Explain the Article 39(b) judgment of 2024"];
+function recent(){try{return JSON.parse(LS.get("pl-ask-recent","[]"))}catch(e){return[]}}
+function paintChips(){const r=recent();$("ex").innerHTML=(r.length?`<span class="lab">Recent</span>`+r.slice(0,4).map(x=>`<button type="button" class="chip" data-q="${esc(x)}">${esc(x)}</button>`).join(""):"")+`<span class="lab">Try</span>`+EX.filter(x=>!r.includes(x)).slice(0,r.length?4:6).map(x=>`<button type="button" class="chip" data-q="${esc(x)}">${esc(x)}</button>`).join("")}
+$("ex").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(!b)return;$("q").value=b.dataset.q;ask(b.dataset.q)});
+$("f").addEventListener("submit",e=>{e.preventDefault();const q=$("q").value.trim();if(q)ask(q)});
+$("q").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("f").requestSubmit()}});
+
+function srcCard(r,Q,i){const d=r.d;const ex=excerpt(d,Q,3);return`<article class="src" id="n${i}"><div class="kind"><i style="background:${UC[d.un||0]}"></i>${i?`<span class="cite">N${i}</span>`:""}${esc(d.s||KIND[d.k])}</div><h3><a href="${d.u}">${esc(d.t)}</a></h3><div class="ex">${ex.html}</div><a class="go2" href="${d.u}">${d.k==="o"||d.k==="v"?"Watch this part":"Read the full section"}</a></article>`}
+
+async function ask(q){
+ if(!KB){$("out").innerHTML=`<p class="wait"><span class="spin"></span>Loading the notes…</p>`;await ready;}
+ lastQ=q;const my=++runId;
+ const r=recent().filter(x=>x!==q);r.unshift(q);LS.set("pl-ask-recent",JSON.stringify(r.slice(0,8)));paintChips();
+ try{const u=new URL(location.href);u.searchParams.set("q",q);history.replaceState(null,"",u)}catch(e){}
+ const{Q,res}=search(q);
+ const sec=res.filter(x=>"gp".includes(x.d.k)).slice(0,4);
+ const cards=res.filter(x=>x.d.k==="c"&&x.cov>=.5).slice(0,2);
+ const blanks=res.filter(x=>x.d.k==="b"&&x.cov>=.5).slice(0,3);
+ const vids=res.filter(x=>"vo".includes(x.d.k)).slice(0,2);
+ const top=res[0];const weak=!top||top.cov<.5||(sec[0]?sec[0].cov<.5:true);
+ const notes=[];for(const x of sec.slice(0,weak?2:4))notes.push({d:x.d,label:x.d.s,ctx:context(x.d,Q,1100)});
+ for(const x of cards)notes.push({d:x.d,label:"Flashcard",ctx:x.d.t+" "+x.d.x});
+ const ai=prov();
+ let h=`<section class="blk" id="answer"><h2>Answer</h2><div class="ans" id="ans">`+(ai==="off"?`<p class="note" style="margin:0">AI answers are off. The matching notes are below.</p>`:`<p class="wait"><span class="spin"></span><span id="st">Writing the answer from your notes…</span></p>`)+`</div></section>`;
+ if(weak)h+=`<p class="weak"><b>Your notes don't cover this well.</b> ${res.length?"The closest notes are below. ":""}${ai==="off"?"":"The answer also uses Wikipedia. "}Further down: the Wikipedia summary and searches on Drishti IAS and other IAS sites.</p>`;
+ if(cards.length)h+=`<section class="blk"><h2>Quick answer from your flashcards</h2>`+cards.map((x,i)=>`<div class="quick" id="n${sec.length+i+1}"><div class="q"><span class="cite">N${sec.length+i+1}</span> ${esc(x.d.t)}</div><div class="a">${esc(x.d.x)}</div></div>`).join("")+`</section>`;
+ if(sec.length)h+=`<section class="blk"><h2>From your notes <span class="n">${sec.length} best match${sec.length>1?"es":""}</span></h2>`+sec.map((x,i)=>srcCard(x,Q,i+1)).join("")+`</section>`;
+ else h+=`<section class="blk"><h2>From your notes</h2><p class="empty">Nothing in the notes matches this question. Try other words, or use the internet links below.</p></section>`;
+ if(blanks.length)h+=`<section class="blk"><h2>Exam blanks on this</h2><div class="src">`+blanks.map(x=>`<div class="blank">${esc(x.d.t)} <b>${esc(x.d.x)}</b>${x.d.src&&/20\d\d/.test(x.d.src)?` <span class="pill">asked ${esc(x.d.src)}</span>`:""}</div>`).join("")+`</div></section>`;
+ if(vids.length)h+=`<section class="blk"><h2>Watch</h2>`+vids.map(x=>srcCard(x,Q,0)).join("")+`</section>`;
+ h+=`<section class="blk" id="web"><h2>From the internet</h2><div id="wiki"></div><div class="web">${webLinks(q)}</div><p class="note">Drishti IAS and the other sites open as a Google search limited to that site.</p></section>`;
+ $("hint")&&$("hint").remove();$("out").innerHTML=h;
+ if(innerWidth<700)$("answer").scrollIntoView({behavior:"smooth",block:"start"});
+ let w=null;
+ const wikiP=(weak||!sec.length)?wiki(q).catch(()=>null):Promise.resolve(null);
+ wikiP.then(x=>{if(my!==runId)return;w=x;paintWiki(x,weak)});
+ if(ai==="off")return;
+ w=await wikiP;if(my!==runId)return;
+ const P=prompts(q,mode,notes,w);
+ const used=`<p class="note">Sources: ${notes.length?notes.map((n,i)=>`<a class="cite" href="#n${i+1}">N${i+1}</a> ${esc(n.d.t)}`).join(" · "):"none from the notes"}${w?` · <a class="cite" href="#wiki">Web</a> Wikipedia: ${esc(w.title)}`:""}</p>`;
+ await runAI(P,my,used,0)}
+function paintWiki(x,weak){const el=$("wiki");if(!el)return;
+ if(x)el.innerHTML=`<div class="wiki" id="wikic">${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy">`:""}<div><div class="kind" style="font-size:13px;font-weight:600;color:var(--mute)">Wikipedia</div><b>${esc(x.title)}</b><p style="margin:4px 0 6px">${esc(x.extract)}</p><a href="${esc(x.url)}" target="_blank" rel="noopener">Read on Wikipedia</a></div></div>`;
+ else if(!weak)el.innerHTML=`<p><button type="button" class="btn" id="wbtn">Show the Wikipedia summary</button></p>`;
+ else el.innerHTML="";
+ const b=$("wbtn");if(b)b.onclick=async()=>{b.disabled=true;b.textContent="Looking it up…";const y=await wiki(lastQ).catch(()=>null);if(y)paintWiki(y,true);else el.innerHTML=`<p class="note">Wikipedia has no page for this. Try the links below.</p>`}}
+async function runAI(P,my,used,tries){
+ const el=$("ans");const ai=prov();const st=$("st");
+ const now=Date.now();if(ai==="free"&&cool>now){await countdown(Math.ceil((cool-now)/1000),my);if(my!==runId)return}
+ try{const t=ai==="gemini"?await aiGem(P.sys,P.user):await aiFree(P.sys,P.user);if(my!==runId)return;
+  const nn=(P.user.match(/^\[N\d+\]/gm)||[]).length;
+  el.innerHTML=`<div class="who"><b>${mode==="exam"?"10-mark answer":"Answer"}</b><span class="pill">${ai==="gemini"?"Gemini":"Free AI"}, from your notes</span></div><div class="md">${md(t,nn)}</div>${used}<div class="acts"><button type="button" class="btn" id="copy">Copy answer</button><button type="button" class="btn" id="again">Write it again</button></div>`;
+  el.dataset.text=t.replace(/\[(N\d+|W)\]/g,"").replace(/\*\*/g,"");
+  $("copy").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(el.dataset.text).then(()=>{$("copy").textContent="Copied"},()=>{})};
+  $("again").onclick=()=>{el.innerHTML=`<p class="wait"><span class="spin"></span><span id="st">Writing it again…</span></p>`;runAI(P,my,used,0)};
+ }catch(e){if(my!==runId)return;
+  if(e.wait&&tries<2){cool=Date.now()+e.wait*1000;await countdown(e.wait,my);if(my===runId)return runAI(P,my,used,tries+1);return}
+  const other=ai==="gemini"?"free":(LS.get("pl-gem-key","")?"gemini":"");
+  el.innerHTML=`<p><b>The AI answer didn't come through.</b> ${esc(e.message||"Network error.")}</p><p class="note">The notes below still answer most doubts.</p><div class="acts"><button type="button" class="btn dark" id="retry">Try again</button>${other?`<button type="button" class="btn" id="swap">Use ${other==="free"?"the free AI":"my Gemini key"}</button>`:""}</div>`;
+  $("retry").onclick=()=>{el.innerHTML=`<p class="wait"><span class="spin"></span><span id="st">Trying again…</span></p>`;runAI(P,my,used,0)};
+  if($("swap"))$("swap").onclick=()=>{LS.set("pl-ask-ai",other);paintSet();el.innerHTML=`<p class="wait"><span class="spin"></span><span id="st">Writing the answer…</span></p>`;runAI(P,my,used,0)}}}
+function countdown(s,my){return new Promise(res=>{let n=s;const tick=()=>{if(my!==runId)return res();const st=$("st");if(st)st.textContent=`The AI is busy. Trying again in ${n} s…`;if(n--<=0)return res();setTimeout(tick,1000)};tick()})}
+
+/* ---------- settings ---------- */
+function paintSet(){const p=prov();for(const r of document.querySelectorAll("input[name=ai]"))r.checked=r.value===p;$("gem").hidden=p!=="gemini";$("gkey").value=LS.get("pl-gem-key","")?"••••••••••••":""}
+document.querySelectorAll("input[name=ai]").forEach(r=>r.addEventListener("change",()=>{LS.set("pl-ask-ai",r.value);paintSet()}));
+$("gsave").onclick=async()=>{const v=$("gkey").value.trim();if(!v||/^•+$/.test(v))return;LS.set("pl-gem-key",v);LS.del("pl-gem-model");$("gmsg").textContent="Checking the key…";
+ try{const m=await gemModel(v);$("gmsg").textContent="Key saved. Answers will use "+m.replace("models/","")+".";$("gkey").value="••••••••••••"}catch(e){$("gmsg").textContent="Saved, but Google said: "+e.message}};
+$("gdel").onclick=()=>{LS.del("pl-gem-key");LS.del("pl-gem-model");LS.set("pl-ask-ai","free");paintSet();$("gmsg").textContent="Key removed. Answers use the free AI."};
+paintSet();paintChips();
+
+const ready=fetch("assets/kb.json").then(r=>r.json()).then(j=>{KB=j;build()}).catch(()=>{$("out").innerHTML=`<p>The notes could not load. Check your connection and reload the page.</p>`});
+const q0=new URLSearchParams(location.search).get("q");if(q0){$("q").value=q0;ready.then(()=>ask(q0))}
+})();
+</script>
+</body>
+</html>
