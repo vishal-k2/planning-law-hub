@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study hub · Planning for Regions</title><meta name="description" content="Free study hub for Planning for Regions (BPC 7.1, SPA Delhi): 10-day plan, notes for all 22 topics, solved 2024 paper, predicted 2026 questions, videos and a recall trainer."><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@600&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/site.css"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><meta name="theme-color" content="#ffd23f"><script src="../assets/hls.min.js"></script><script src="../assets/plv.js"></script>
+<style>
+/* VOICE: a calm study companion, plain and exact.
+   IDEA: the front desk of the subject: what to do today, then every resource and every topic one tap away.
+   COLOUR and TYPE: the videos' stone ground, ink and brick red, one colour per unit; system sans.
+   LAYOUT: today card and 10-day strip, then exam pattern and routine, then resources, then the 22-topic index. */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#151311);--card:light-dark(#fff,#211e1b);--ink:light-dark(#141210,#ece8e2);--mute:light-dark(#5b554e,#a59d93);--brick:light-dark(#c8371e,#ef6a4f);--soft:light-dark(#fff6f3,#33201b);--line:light-dark(#d4cfc7,#38332e);--ochre:#e0a43a;
+ --u1:#2f6f9f;--u2:#c8371e;--u3:#7a4fa3;--u4:#2f8a62;--u5:#b7791f;--u6:#0f7d86;--u7:#8a5a3c;--u0:#6b665f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Noto Sans','Segoe UI',system-ui,sans-serif;overflow-x:clip}
+a{color:var(--brick)}
+.band{padding:clamp(18px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.kick{font-size:14px;color:var(--mute)}.kick b{color:var(--brick)}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:6px 0 10px;letter-spacing:-.5px}
+h2{font-size:26px;line-height:1.15;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 16px;max-width:72ch}
+.btn,button{font:inherit;font-size:15px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover,button:hover{border-color:var(--brick)}
+button.on{background:var(--brick);border-color:var(--brick);color:#fff}
+:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.today{background:var(--card);border-radius:16px;padding:20px 22px;border-left:8px solid var(--brick);display:grid;gap:6px}
+.today .d{font-size:14px;color:var(--mute)}
+.today h3{margin:0;font-size:24px;line-height:1.2}
+.today ul{margin:6px 0 0;padding-left:20px}
+.strip{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-top:14px}
+.day{border:0;background:var(--card);border-radius:10px;padding:8px 6px;min-height:78px;display:grid;align-content:start;gap:2px;text-align:center;border-top:6px solid var(--c,var(--u0));cursor:pointer}
+.day b{font-size:15px}.day span{font-size:12px;color:var(--mute);line-height:1.25}
+.day.mock{outline:2px dashed var(--brick);outline-offset:-4px}
+.day.now{box-shadow:0 0 0 3px var(--brick)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{background:var(--card);border-radius:14px;padding:16px 20px}
+.box h3{margin:0 0 8px;font-size:18px}
+.box table{width:100%;border-collapse:collapse;font-size:15px}
+.box td{padding:6px 4px;border-top:1px solid var(--line);vertical-align:top}
+.box td:first-child{font-weight:600;white-space:nowrap;padding-right:12px}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.rc{background:var(--card);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);display:grid;gap:4px;border:1px solid transparent}
+.rc:hover{border-color:var(--brick)}
+.rc b{font-size:17px}.rc span{font-size:14px;color:var(--mute)}
+.rc i{font-style:normal;font-size:12px;color:var(--brick);font-weight:700;letter-spacing:.4px;text-transform:uppercase}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+.tools input{font:inherit;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card);color:var(--ink);flex:1 1 220px}
+.tools select{font:inherit;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--card);color:var(--ink)}
+.tp{background:var(--card);border-radius:12px;margin-bottom:8px;border-left:6px solid var(--c)}
+.tp .hd{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;padding:10px 14px}
+.tp .id{font-weight:700;color:var(--c)}
+.tp h3{margin:0;font-size:16.5px;line-height:1.3}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tag{font-size:12.5px;border:1px solid var(--line);border-radius:20px;padding:1px 9px;color:var(--mute)}
+.tag.hot{border-color:var(--brick);color:var(--brick);font-weight:600}
+.panel{display:none;padding:0 14px 14px;gap:12px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.tp.open .panel{display:grid}
+.panel video{width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;display:block}
+.ytf iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;margin-top:8px;display:block}
+.panel .cap{font-size:13px;color:var(--mute);margin:4px 0 0}
+.links{display:grid;gap:6px;align-content:start}
+.links a{display:block;border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:14px;color:var(--ink);text-decoration:none;line-height:1.3}
+.links a:hover{border-color:var(--brick)}
+.links a b{color:#c4302b}
+.links a small{display:block;color:var(--mute);font-size:12.5px}
+.lh{font-size:13px;color:var(--mute);font-weight:600;margin:4px 0 0}
+.ticks{display:flex;gap:6px;align-items:center;font-size:14px}
+.ticks input{width:20px;height:20px}
+.note{font-size:14px;color:var(--mute);margin-top:14px;max-width:80ch}
+@media(max-width:820px){.two,.panel{grid-template-columns:1fr}.strip{grid-template-columns:repeat(5,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<nav class="plbar" aria-label="Site"><a class="plbrand" href="./"><b>PR</b><span>Planning for Regions</span></a><div class="pllinks"><a href="./" aria-current="page">Hub</a><a href="guide.html">Study guide</a><a href="papers.html">Papers</a><a href="trainer.html">Trainer</a><a href="videos/">Videos</a><a href="ask.html">Ask a doubt</a><a href="../">Planning Law I</a></div></nav>
+<header class="band"><div class="wrap">
+  <div class="kick">Planning for Regions · <b>BPC 7.1</b> · SPA Delhi</div>
+  <h1>Study hub</h1>
+  <p class="sub">Everything for the Planning for Regions exam in one place: today's plan, every resource, and all 22 topics with their videos, model answers and past-paper questions.</p>
+  <div class="quick" id="quick"></div>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="today" id="today"></div>
+  <div class="strip" id="strip" aria-label="Ten-day plan"></div>
+  <p class="note">Dashed days have a mock. Tap a day to see its plan. Reminders: flashcards 9:00 pm every day, mini-mocks 4:00 pm on days 3 and 6, full mock 2:00 pm on day 9 (Indian time).</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div class="box"><h3>The paper (December 2024 pattern)</h3><table>
+    <tr><td>Time</td><td>3 hours, 100 marks</td></tr>
+    <tr><td>Questions</td><td>8 on the paper; answer <b>any 5</b>; no compulsory question</td></tr>
+    <tr><td>Marks</td><td>20 each; some split 10 + 10 as short notes</td></tr>
+    <tr><td>Per answer</td><td>about 34 minutes, with a diagram and an E-CER number</td></tr>
+    <tr><td>Every answer</td><td><b>DDEECC</b>: Define, Draw, Explain, Example, Critique, Conclude</td></tr>
+  </table></div>
+  <div class="box"><h3>Daily routine</h3><table>
+    <tr><td>Morning</td><td>Watch the day's topic explainers (Watch buttons below)</td></tr>
+    <tr><td>Day</td><td>Read the unit tab in the study guide; write one answer by hand</td></tr>
+    <tr><td>4:00 pm</td><td>Days 3 and 6: 70-minute mini-mock</td></tr>
+    <tr><td>9:00 pm</td><td>Recall Trainer: clear the due cards (20 min)</td></tr>
+    <tr><td>Day 9</td><td>2:00 pm full mock: any 5 of 8, 3 hours, by hand</td></tr>
+  </table></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Resources</h2>
+  <p class="sub">Each opens in a new tab.</p>
+  <div class="res" id="res"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>All 22 topics</h2>
+  <p class="sub">Tap a topic to watch its explainer and see where it lives in the study guide and the papers doc. Ticks are saved on this phone.</p>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search topics, e.g. hexagon, DPC, fringe" aria-label="Search topics">
+    <select id="fu" aria-label="Unit"><option value="">All units</option></select>
+    <button type="button" id="fh">Very high only</button>
+    <button type="button" id="fa">Asked in 2024</button>
+  </div>
+  <div id="list"></div>
+  <p class="note">Topics T18 and T19 are not in the topics report but were asked in 2024, so they are kept as back-up topics. Videos are our own narrated explainers (Indian-English voice); YouTube picks open on YouTube.</p>
+</div></section>
+
+<script>
+{
+const D = {"res": {"guide": "guide.html", "papers": "papers.html", "trainer": "trainer.html", "videos": "videos/", "notion": "https://app.notion.com/p/42f0074553f081febc1ccaf4e60813b6", "drive": "https://drive.google.com/drive/folders/1NeWhU7h1sOcyYTCmdi0XxbRM_Ph8Nk0W", "site": "../"}, "cards": [{"kind": "Read", "t": "Study guide", "d": "7 unit tabs, 22 topics, Draw-this diagrams, recall bank", "url": "guide.html"}, {"kind": "Practise", "t": "Solved 2024 paper and predicted 2026 questions", "d": "Likelihood table, S1-S8 solved, P1-P12 model answers, mock paper", "url": "papers.html"}, {"kind": "Recall", "t": "Recall Trainer", "d": "115 flashcards, quick-fire blanks, exam simulator (pick 5 of 8), maps", "url": "trainer.html"}, {"kind": "Watch", "t": "Videos", "d": "55-minute one-shot in 9 parts and 22 topic explainers, with YouTube picks", "url": "videos/"}, {"kind": "Track", "t": "Notion revision tracker", "d": "22 topics by plan day: watched, blurted, flashcards, answer written (private: opens only for the owner)", "url": "https://app.notion.com/p/42f0074553f081febc1ccaf4e60813b6"}, {"kind": "Remind", "t": "Phone reminders (.ics)", "d": "13 calendar reminders for the 10-day plan: tap to add them to your phone calendar", "url": "planning-for-regions-revision.ics"}, {"kind": "Ask", "t": "NotebookLM source pack", "d": "Google Docs for NotebookLM: report, guide, papers, scripts, video prompts (private: opens only for the owner)", "url": "https://drive.google.com/drive/folders/1NeWhU7h1sOcyYTCmdi0XxbRM_Ph8Nk0W"}, {"kind": "Next subject", "t": "Planning Law I hub", "d": "The Planning Legislation I study hub on this same website", "url": "../"}], "start": "2026-12-09", "days": [{"n": 1, "date": "Wed 9 Dec", "u": 1, "unit": "Unit 1 Regions (T01-T04)", "short": "Unit 1", "task": "Read Start here: exam pattern, topic map, predictions", "mock": ""}, {"n": 2, "date": "Thu 10 Dec", "u": 2, "unit": "Unit 2 Settlements (T05-T07)", "short": "Unit 2", "task": "Review Unit 1 cards; draw the scalogram staircase from memory", "mock": ""}, {"n": 3, "date": "Fri 11 Dec", "u": 3, "unit": "Unit 3 Spatial models (T08-T11)", "short": "Unit 3", "task": "Mini-mock: write S1 and S2 (70 min)", "mock": "4:00 pm mini-mock (70 min)"}, {"n": 4, "date": "Sat 12 Dec", "u": 4, "unit": "Unit 4 Regional economy (T12-T14)", "short": "Unit 4", "task": "Review Units 1-3 cards", "mock": ""}, {"n": 5, "date": "Sun 13 Dec", "u": 5, "unit": "Unit 5 Rural planning (T15-T17)", "short": "Unit 5", "task": "Write the GPDP and SAGY vs MPLADS short notes", "mock": ""}, {"n": 6, "date": "Mon 14 Dec", "u": 6, "unit": "Unit 6 Institutions (T20-T21)", "short": "Unit 6", "task": "Mini-mock: write P2 and P4 (70 min)", "mock": "4:00 pm mini-mock (70 min)"}, {"n": 7, "date": "Tue 15 Dec", "u": 7, "unit": "Unit 7 Land (T22)", "short": "Unit 7", "task": "Review Units 4-6 cards", "mock": ""}, {"n": 8, "date": "Wed 16 Dec", "u": 0, "unit": "Back-up topics T18 and T19; weak topics", "short": "Back-up", "task": "Read S3 and S8 once; redo missed cards", "mock": ""}, {"n": 9, "date": "Thu 17 Dec", "u": 0, "unit": "No new unit", "short": "Full mock", "task": "Full mock: Mock paper tab, any 5 of 8, 3 hours, by hand", "mock": "2:00 pm full mock (3 hours)"}, {"n": 10, "date": "Fri 18 Dec", "u": 0, "unit": "No new unit", "short": "Final", "task": "Predictions tab; redraw every Draw-this diagram; all due cards; sleep early", "mock": ""}], "units": [{"n": 1, "name": "Regions"}, {"n": 2, "name": "Settlements"}, {"n": 3, "name": "Spatial models"}, {"n": 4, "name": "Regional economy"}, {"n": 5, "name": "Rural planning"}, {"n": 6, "name": "Institutions"}, {"n": 7, "name": "Land"}], "topics": [{"id": "T01", "title": "Concept and types of region; planning regions of India", "short": "Region: meaning and types", "u": 1, "pri": "High", "asked": "Q7 (part)", "day": 1, "beyond": false, "tab": "1 Regions", "model": "P12", "modelTab": "Papers doc, tab \"Predicted 2026 answers\" (P)", "part": 1, "s": 5.3, "e": 113.1, "yt": [["BwS_8mNeQJg", "Formal, Functional, and Perceptual Regions: Examples included!", "Mr. Sinn", "4:56"], ["KOJ79ftP5Qo", "Concept of Region - Evolution and Types of Region", "TheGeoecologist", "17:48"]], "keys": "Formal, Functional, and Perceptual Regions: Examples included! Concept of Region - Evolution and Types of Region Region: meaning and types"}, {"id": "T02", "title": "Principles and methods of delineation; E-CER delineation", "short": "Principles and methods of delineation", "u": 1, "pri": "Very high", "asked": "Q7", "day": 1, "beyond": false, "tab": "1 Regions", "model": "S7, P12", "modelTab": "Papers doc, tab \"Dec 2024 solved\" (S) and \"Predicted 2026 answers\" (P)", "part": 1, "s": 113.1, "e": 260.1, "yt": [["lMr_OA257q4", "Delineation of Planning Region - Formal and Functional Region", "TheGeoecologist", "20:33"], ["2eTHk5u0Ycs", "Methods of Regionalisation | Thiessen polygon method | Index methods", "Smart Rankers IAS", "16:58"], ["c2SHgmCbi84", "Delineation of Functional Region by Breaking Point Analysis", "GEO FUNDA", "27:55"], ["bhlQLwszjfM", "Delineation of Functional region by Flow Analysis", "kdgeo", "15:51"], ["4ywmPT-OVHc", "Delineation of Functional region by Gravitational Analysis", "kdgeo", "13:42"]], "keys": "Delineation of Planning Region - Formal and Functional Region Methods of Regionalisation | Thiessen polygon method | Index methods Delineation of Functional Region by Breaking Point Analysis Delineation of Functional region by Flow Analysis Delineation of Functional region by Gravitational Analysis Principles and methods of delineation"}, {"id": "T03", "title": "Area of influence and area of dominance; breaking point", "short": "Area of influence and area of dominance", "u": 1, "pri": "Very high", "asked": "Q6(ii)", "day": 1, "beyond": false, "tab": "1 Regions", "model": "S6(ii)", "modelTab": "Papers doc, tab \"Dec 2024 solved\" (S)", "part": 1, "s": 260.1, "e": 348.8, "yt": [["hhqPtMdcu4o", "Sphere of Urban Influence - Umland - Types and Delimitation of Umland", "TheGeoecologist", "18:11"], ["XKICaSDR8Z8", "Urban Sphere Of Influence | Umland | Settlement Geography", "smarteduacademy", "21:38"]], "keys": "Sphere of Urban Influence - Umland - Types and Delimitation of Umland Urban Sphere Of Influence | Umland | Settlement Geography Area of influence and area of dominance"}, {"id": "T04", "title": "Rural-urban continuum", "short": "Rural–urban continuum", "u": 1, "pri": "High", "asked": "Q4(ii)", "day": 1, "beyond": false, "tab": "1 Regions", "model": "S4(ii)", "modelTab": "Papers doc, tab \"Dec 2024 solved\" (S)", "part": 1, "s": 348.8, "e": 413.5, "yt": [["Xrb-zCgCPgI", "Satellite Towns - Satellite City - Rural Urban Continuum", "TheGeoecologist", "14:07"], ["7GjhJHgqXB8", "Rural Urban Continuum | Robert Redfield", "Sociology Classes by Shibu", "20:47"]], "keys": "Satellite Towns - Satellite City - Rural Urban Continuum Rural Urban Continuum | Robert Redfield Rural–urban continuum"}, {"id": "T05", "title": "Settlement structure: pattern, morphology, structure", "short": "Settlement pattern, morphology and structure", "u": 2, "pri": "Medium", "asked": "", "day": 2, "beyond": false, "tab": "2 Settlements", "model": "P11", "modelTab": "Papers doc, tab \"Predicted 2026 answers\" (P)", "part": 2, "s": 8.4, "e": 66.7, "yt": [["16Da9bBBYvU", "Settlement Hierarchy", "Rob Humphreys", "1:52"], ["6cRdybHV4A4", "Settlement Hierarchy? Settlement Geography Made Easy!", "Closeup Education", "9:16"]], "keys": "Settlement Hierarchy Settlement Hierarchy? Settlement Geography Made Easy! Settlement pattern, morphology and structure"}, {"id": "T06", "title": "Settlement hierarchy: scalogram and CFI", "short": "Settlement hierarchy: scalogram and CFI", "u": 2, "pri": "Very high", "asked": "Q1", "day": 2, "beyond": false, "tab": "2 Settlements", "model": "S1", "modelTab": "Papers doc, tab \"Dec 2024 solved\" (S)", "part": 2, "s": 66.7, "e": 240.9, "yt": [["o6ypPbfu5IU", "Hierarchy of Urban Settlements - Urban Hierarchy", "TheGeoecologist", "18:24"], ["uvQSy5bKvpg", "Hierarchy of urban settlements - Geography Optional", "Smart Rankers IAS", "12:42"]], "keys": "Hierarchy of Urban Settlements - Urban Hierarchy Hierarchy of urban settlements - Geography Optional Settlement hierarchy: scalogram and CFI"}, {"id": "T07", "title": "Rank-size rule, Zipf, primate city", "short": "Rank-size rule and primate city", "u": 2, "pri": "Very high", "asked": "Q4(i)", "day": 2, "beyond": false, "tab": "2 Settlements", "model": "S4(i)", "modelTab": "Papers doc, tab \"Dec 2024 solved\" (S)", "part": 2, "s": 240.9, "e": 311.8, "yt": [["qsKAaf-P8Bs", "Rank Size Rule - Zipf's Law - Settlement Geography", "TheGeoecologist", "16:15"], ["9CeyqRKt--U", "Primate City - Law of Primacy - Mark Jefferson 1939", "TheGeoecologist", "17:19"], ["bO_sVHv4nqg", "Rank Size Rule | Geography Optional", "Edukemy IAS", "9:44"]], "keys": "Rank Size Rule - Zipf's Law - Settlement Geography Primate City - Law of Primacy - Mark Jefferson 1939 Rank Size Rule | Geography Optional Rank-size rule and primate city"}, {"id": "T08", "title": "Central Place Theory; use for regional infrastructure", "short": "Central Place Theory", "u": 3, "pri": "Very high", "asked": "Q2", "day": 3, "beyond": false, "tab": "3 Spatial models", "model": "S2, P1", "modelTab": "Papers doc, tab \"Dec 2024 solved\" (S) and \"Predicted 2026 answers\" (P)", "part": 3, "s": 9.4, "e": 227.0, "yt": [["Ha-Ga9WQDK0", "Central Place Theory | Christaller's Central Place Theory", "TheGeoecologist", "26:53"], ["AXPfncDqBIM", "Central Place Theory by Walter Christaller", "Planning Tank", "3:29"], ["fosDnmDkwU0", "Central Place theories of Christaller and Losch", "Smart Rankers IAS", "19:11"]], "keys": "Central Place Theory | Christaller's Central Place Theory Central Place Theory by Walter Christaller Central Place theories of Christaller and Losch Central Place Theory"}, {"id": "T09", "title": "Losch's economic landscape", "short": "Lösch's economic landscape", "u": 3, "pri": "Medium", "asked": "", "day": 3, "beyond": false, "tab": "3 Spatial models", "model": "P1", "modelTab": "Papers doc, tab \"Predicted 2026 answers\" (P)", "part": 3, "s": 227.0, "e": 260.3, "yt": [["cni7wsOeHAU", "August Losch Theory", "TheGeoecologist", "17:30"], ["ZZn8Sd1oXeE", "August Losch Economic Location Theory - 2 Key Aspects", "Examrace", "15:36"]], "keys": "August Losch Theory August Losch Economic Location Theory - 2 Key Aspects Lösch's economic landscape"}, {"id": "T10", "title": "Growth pole, growth centre, growth foci", "short": "Growth pole, growth centre, growth foci", "u": 3, "pri": "High", "asked": "", "day": 3, "beyond": false, "tab": "3 Spatial models", "model": "P2", "modelTab": "Papers doc, tab \"Predicted 2026 answers\" (P)", "part": 3, "s": 260.3, "e": 371.5, "yt": [["KtWR23avZZY", "Growth Pole Theory | Growth Pole Model of Perroux", "TheGeoecologist", "23:07"], ["WZh8hFnz3k4", "Growth Centre and Growth Pole - Perroux and Boudeville", "Smart Rankers IAS", "12:29"], ["UpZHaRhZ68o", "Growth Centre & Growth Foci | R.P. Mishra | Jacques Boudeville", "TheGeoecologist", "14:55"]], "keys": "Growth Pole Theory | Growth Pole Model of Perroux Growth Centre and Growth Pole - Perroux and Boudeville Growth Centre & Growth Foci | R.P. Mishra | Jacques Boudeville Growth pole, growth centre, growth foci"}, {"id": "T11", "title": "Thiessen polygon model", "short": "Thiessen polygons", "u": 3, "pri": "High", "asked": "", "day": 3, "beyond": false, "tab": "3 Spatial models", "model": "P7", "modelTab": "Papers doc, tab \"Predicted 2026 answers\" (P)", "part": 3, "s": 371.5, "e": 432.5, "yt": [["M_Gix_rOZmg", "Thiessen Polygon Method - Sphere of Urban Influence", "Edukemy IAS", "10:49"], ["YjuOfu_1rhs", "Thiessen Polygon Method (rainfall)", "Trevor Ray", "10:18"], ["TS2YYLtdQSo", "Analyzing the Areas of Influence with Thiessen Polygons using QGIS", "GeoDelta Labs", "26:15"]], "keys": "Thiessen Polygon Method - Sphere of Urban Influence Thiessen Polygon Method (rainfall) Analyzing the Areas of Influence with Thiessen Polygons using QGIS Thiessen polygons"}, {"id": "T12", "title": "Rural-urban fringe", "short": "Rural–urban fringe", "u": 4, "pri": "High", "asked": "", "day": 4, "beyond": false, "tab": "4 Regional economy", "model": "P3", "modelTab": "Papers doc, tab \"Predicted 2026 answers\" (P)", "part": 4, "s": 10.5, "e": 237.6, "yt": [["iurYt169aJs", "Rural Urban Fringe - Concept and Methods of Delineation", "TheGeoecologist", "16:51"], ["uSBdJdkvgMs", "Rural Urban Fringe | Settlement Geography", "Smart Rankers IAS", "9:55"]], "keys": "Rural Urban Fringe - Concept and Methods of Delineation Rural Urban Fringe | Settlement Geography Rural–urban fringe"}, {"id": "T13", "title": "Input-output model (Leontief)", "short": "Input–output model", "u": 4, "pri": "Medium", "asked": "", "day": 4, "beyond": false, "tab": "4 Regional economy", "model": "P8", "modelTab": "Papers doc, tab \"Predicted 2026 answers\" (P)", "part": 4, "s": 237.6, "e": 397.7, "yt": [["103Q9JwkxyQ", "Input Output Model | Leontief Model | Part 1", "Ecoholics", "14:09"], ["LF48MiJa0jA", "Leontief Model", "RSG Classes | Rahul Kanojia", "51:52"]], "keys": "Input Output Model | Leontief Model | Part 1 Leontief Model Input–output model"}, {"id": "T14", "title": "Core-periphery model (Friedmann)", "short": "Core–periphery model", "u": 4, "pri": "High", "asked": "", "day": 4, "beyond": false, "tab": "4 Regional economy", "model": "P6", "modelTab": "Papers doc, tab \"Predicted 2026 answers\" (P)", "part": 4, "s": 397.7, "e": 530.1, "yt": [["_lu8ifgrpos", "Friedman's Core Periphery Theory", "Examrace", "13:12"], ["wYQLzzHqL20", "Friedman's Core-Periphery model | Regional development theories", "The Exam Hacker (Geography)", "5:07"]], "keys": "Friedman's Core Periphery Theory Friedman's Core-Periphery model | Regional development theories Core–periphery model"}, {"id": "T15", "title": "ICAP and Rurban cluster planning", "short": "ICAP and Rurban clusters", "u": 5, "pri": "Medium", "asked": "", "day": 5, "beyond": false, "tab": "5 Rural planning", "model": "P9", "modelTab": "Papers doc, tab \"Predicted 2026 answers\" (P)", "part": 5, "s": 8.3, "e": 113.7, "yt": [["18qUa-hpHmk", "Short Film on Shyama Prasad Mukherji Rurban Mission (SPMRM)", "PIB India", "11:48"], ["i1HsygGfJNA", "Shyama Prasad Mukherji Rurban Mission", "NEXT IAS", "4:37"]], "keys": "Short Film on Shyama Prasad Mukherji Rurban Mission (SPMRM) Shyama Prasad Mukherji Rurban Mission ICAP and Rurban clusters"}, {"id": "T16", "title": "SAGY and MPLADS", "short": "SAGY and MPLADS", "u": 5, "pri": "High", "asked": "", "day": 5, "beyond": false, "tab": "5 Rural planning", "model": "P5", "modelTab": "Papers doc, tab \"Predicted 2026 answers\" (P)", "part": 5, "s": 113.7, "e": 194.3, "yt": [["9kKizNK38wM", "Saansad Adarsh Gram Yojana - Holistic Rural Development", "PIB India", "4:10"], ["iJfc1Z4HM-0", "MPLADS Scheme", "NEXT IAS", "4:50"], ["txg5zGMnuKQ", "Sarokaar - MPLAD Scheme: Application and Rationale", "Sansad TV", "55:44"]], "keys": "Saansad Adarsh Gram Yojana - Holistic Rural Development MPLADS Scheme Sarokaar - MPLAD Scheme: Application and Rationale SAGY and MPLADS"}, {"id": "T17", "title": "GPDP and VDP", "short": "GPDP and VDP", "u": 5, "pri": "Very high", "asked": "Q6(i)", "day": 5, "beyond": false, "tab": "5 Rural planning", "model": "S6(i)", "modelTab": "Papers doc, tab \"Dec 2024 solved\" (S)", "part": 5, "s": 194.3, "e": 335.7, "yt": [["wkSrBwUL88k", "Gram Panchayat Development Plan - An Introduction", "Ministry of Panchayati Raj", "7:03"], ["99PYNHUDfig", "Steps for GPDP", "Academy of Rural Transformation", "6:20"], ["_r5bXAiLzTg", "GPDP | Understanding the Intent and Practice of Decentralised Planning", "Samarthan", "25:02"]], "keys": "Gram Panchayat Development Plan - An Introduction Steps for GPDP GPDP | Understanding the Intent and Practice of Decentralised Planning GPDP and VDP"}, {"id": "T18", "title": "Rural reconstruction programmes after Independence", "short": "Rural reconstruction after Independence", "u": 5, "pri": "Medium", "asked": "Q3", "day": 8, "beyond": true, "tab": "5 Rural planning", "model": "S3", "modelTab": "Papers doc, tab \"Dec 2024 solved\" (S)", "part": 5, "s": 335.7, "e": 427.3, "yt": [["340QyVeeSqM", "Rural Development Programmes | Pre-Independence and Post-Independence", "Agri with Avant", "17:12"], ["3J0YgALRa3o", "Community Development Programme CDP", "Paul Ani Merly", "8:24"], ["SXSL5agL05k", "Community Development Programme (CDP) & National Extension Service (NES)", "Agriculture RS Rajput", "28:07"]], "keys": "Rural Development Programmes | Pre-Independence and Post-Independence Community Development Programme CDP Community Development Programme (CDP) & National Extension Service (NES) Rural reconstruction after Independence"}, {"id": "T19", "title": "Tribal area development programmes", "short": "Tribal area development", "u": 5, "pri": "Medium", "asked": "Q8", "day": 8, "beyond": true, "tab": "5 Rural planning", "model": "S8", "modelTab": "Papers doc, tab \"Dec 2024 solved\" (S)", "part": 5, "s": 427.3, "e": 518.5, "yt": [["wAz0ha3nuCg", "Integrated Tribal Development Agency (ITDA) | Tribal Sub Plan (TSP) explained", "Abhijeet Sahoo", "2:31"], ["ANlbs05P-d0", "PM JANMAN Scheme For PVTGs", "Drishti IAS : English", "13:49"]], "keys": "Integrated Tribal Development Agency (ITDA) | Tribal Sub Plan (TSP) explained PM JANMAN Scheme For PVTGs Tribal area development"}, {"id": "T20", "title": "Decentralised planning; DPC as integrator", "short": "Decentralised planning and the DPC", "u": 6, "pri": "Very high", "asked": "Q5", "day": 6, "beyond": false, "tab": "6 Institutions", "model": "S5, P4", "modelTab": "Papers doc, tab \"Dec 2024 solved\" (S) and \"Predicted 2026 answers\" (P)", "part": 6, "s": 9.4, "e": 188.4, "yt": [["5pjlcLEIvvU", "Decentralized Planning", "Lukmaan IAS", "36:06"], ["4WW9aMllHlg", "Multi-level planning | Regional Development and Planning", "The Exam Hacker (Geography)", "13:00"], ["rr0WaM2L8yA", "District Planning Committee | Metropolitan Planning Committee", "Magnet Brains Competition", "27:53"]], "keys": "Decentralized Planning Multi-level planning | Regional Development and Planning District Planning Committee | Metropolitan Planning Committee Decentralised planning and the DPC"}, {"id": "T21", "title": "Metropolitan Planning Committee", "short": "Metropolitan Planning Committee", "u": 6, "pri": "High", "asked": "", "day": 6, "beyond": false, "tab": "6 Institutions", "model": "P4", "modelTab": "Papers doc, tab \"Predicted 2026 answers\" (P)", "part": 6, "s": 188.4, "e": 305.7, "yt": [["6ZdvEF4_nS0", "Article 243ZD & ZE | District Planning Committee & Metropolitan Planning Committee", "Perfection IAS", "3:14"], ["rr0WaM2L8yA", "District Planning Committee | Metropolitan Planning Committee", "Magnet Brains Competition", "27:53"]], "keys": "Article 243ZD & ZE | District Planning Committee & Metropolitan Planning Committee District Planning Committee | Metropolitan Planning Committee Metropolitan Planning Committee"}, {"id": "T22", "title": "Land utilisation: nine-fold, URDPFI, RADPFI, theories", "short": "Land utilisation", "u": 7, "pri": "High", "asked": "", "day": 7, "beyond": false, "tab": "7 Land", "model": "P10", "modelTab": "Papers doc, tab \"Predicted 2026 answers\" (P)", "part": 7, "s": 8.7, "e": 232.9, "yt": [["wNj-d-0YjVQ", "Land use pattern - Nine fold categories of lands", "Dr Sajjad Wani", "13:16"], ["-HhC1emeUhY", "Von Thunen's Model of Land Use", "Mr. Sinn", "12:08"], ["ZLhVtRtsgbg", "Urban Morphology - Internal Structure of Cities - Burgess, Hoyt, Harris-Ullman", "TheGeoecologist", "18:37"]], "keys": "Land use pattern - Nine fold categories of lands Von Thunen's Model of Land Use Urban Morphology - Internal Structure of Cities - Burgess, Hoyt, Harris-Ullman Land utilisation"}], "hls": "videos/videos/part-{n}/index.m3u8", "poster": "videos/posters/", "embed": true};
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mmss = t => { t = Math.round(t); return Math.floor(t/60) + ':' + String(t%60).padStart(2,'0'); };
+const store = { get(k, d){ try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch(e) { return d; } }, set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} } };
+let done = store.get('prh-done', {});
+const R = D.res, ucol = u => `var(--u${u || 0})`;
+document.getElementById('quick').innerHTML = [['Study guide', R.guide], ['Videos', R.videos], ['Recall Trainer', R.trainer], ['Papers and predictions', R.papers]].map(([t, u]) => `<a class="btn" href="${u}" target="_blank" rel="noopener">${t}</a>`).join('');
+document.getElementById('res').innerHTML = D.cards.map(c => `<a class="rc" href="${esc(c.url)}" target="_blank" rel="noopener"><i>${esc(c.kind)}</i><b>${esc(c.t)}</b><span>${esc(c.d)}</span></a>`).join('');
+
+// plan
+const T0 = new Date(D.start + 'T00:00:00+05:30');
+const dayOf = () => Math.floor((Date.now() - T0.getTime()) / 864e5) + 1;
+let shown = Math.min(10, Math.max(1, dayOf()));
+function drawPlan(){
+  const now = dayOf();
+  document.getElementById('strip').innerHTML = D.days.map(d => `<button type="button" class="day${d.mock ? ' mock' : ''}${d.n === now ? ' now' : ''}" style="--c:${ucol(d.u)}" data-n="${d.n}" aria-pressed="${d.n === shown}"><b>Day ${d.n}</b><span>${esc(d.date)}</span><span>${esc(d.short)}</span></button>`).join('');
+  const d = D.days[shown - 1];
+  const lead = now < 1 ? `The plan starts ${esc(D.days[0].date)}. Here is day 1.` : now > 10 ? 'The 10-day plan is over. Keep clearing due cards and redo the mock paper until the exam.' : (shown === now ? 'Today' : 'Plan for');
+  const tl = D.topics.filter(t => t.day === d.n);
+  document.getElementById('today').innerHTML = `<div class="d">${lead} · Day ${d.n} of 10 · ${esc(d.date)}</div><h3>${esc(d.unit)}</h3>
+   <ul><li>${esc(d.task)}</li>${d.mock ? `<li><b>${esc(d.mock)}</b></li>` : ''}<li>9:00 pm: Recall Trainer due cards</li>
+   ${tl.length ? `<li>Topics: ${tl.map(t => `<a href="#${t.id.toLowerCase()}" data-open="${t.id}">${t.id} ${esc(t.short)}</a>`).join(', ')}</li>` : ''}</ul>`;
+}
+document.getElementById('strip').addEventListener('click', e => { const b = e.target.closest('.day'); if (b) { shown = +b.dataset.n; drawPlan(); } });
+document.getElementById('today').addEventListener('click', e => { const a = e.target.closest('[data-open]'); if (a) { e.preventDefault(); openTopic(a.dataset.open); } });
+
+// topics
+const fu = document.getElementById('fu');
+fu.innerHTML += D.units.map(u => `<option value="${u.n}">Unit ${u.n}: ${esc(u.name)}</option>`).join('');
+let fh = false, fa = false;
+function drawList(){
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  const out = D.topics.filter(t => (!fu.value || t.u === +fu.value) && (!fh || /very/i.test(t.pri)) && (!fa || t.asked) && (!q || (t.id + ' ' + t.title + ' ' + t.keys).toLowerCase().includes(q)));
+  document.getElementById('list').innerHTML = out.length ? out.map(t => `<article class="tp" id="${t.id.toLowerCase()}" style="--c:${ucol(t.u)}">
+    <div class="hd"><span class="id">${t.id}</span><div><h3>${esc(t.title)}</h3><div class="tags">
+      <span class="tag${/very/i.test(t.pri) ? ' hot' : ''}">${esc(t.pri)} priority</span>${t.asked ? `<span class="tag hot">2024: ${esc(t.asked)}</span>` : ''}<span class="tag">Day ${t.day}</span>${t.beyond ? '<span class="tag">Beyond report</span>' : ''}</div></div>
+      <button type="button" data-t="${t.id}" aria-expanded="false">Watch</button></div>
+    <div class="panel"><div><video preload="none" controls playsinline poster="${D.poster || 'p/'}${t.id.toLowerCase()}.jpg" data-part="${t.part}" data-s="${t.s}" data-e="${t.e}"></video><div class="ytf"></div><p class="cap">Our explainer · ${mmss(t.e - t.s)} · from the one-shot, part ${t.part}. <a href="${esc(R.videos)}" target="_blank" rel="noopener">Open the videos page</a></p>
+      <label class="ticks"><input type="checkbox" data-done="${t.id}"${done[t.id] ? ' checked' : ''}> Done: watched, read and written</label></div>
+      <div class="links"><div class="lh">Read and practise</div>
+        <a href="${esc(R.guide)}" target="_blank" rel="noopener">Study guide: tab <b style="color:var(--brick)">${esc(t.tab)}</b><small>${t.id} section, with its Draw-this diagram</small></a>
+        ${t.model ? `<a href="${esc(R.papers)}" target="_blank" rel="noopener">Model answer: <b style="color:var(--brick)">${esc(t.model)}</b><small>${esc(t.modelTab)}</small></a>` : ''}
+        <a href="${esc(R.trainer)}#cards" target="_blank" rel="noopener">Recall Trainer flashcards<small>Filter by unit ${t.u}</small></a>
+        ${t.yt.length ? '<div class="lh">YouTube picks' + (D.embed ? ' (play here)' : '') + '</div>' + t.yt.map(y => D.embed
+          ? `<a href="https://www.youtube.com/watch?v=${encodeURIComponent(y[0])}" data-y="${esc(y[0])}" target="_blank" rel="noopener"><b>YouTube</b> ${esc(y[1])}<small>${esc(y[2])} · ${esc(y[3])} · tap to play here</small></a>`
+          : `<a href="https://www.youtube.com/watch?v=${encodeURIComponent(y[0])}" target="_blank" rel="noopener"><b>YouTube</b> ${esc(y[1])}<small>${esc(y[2])} · ${esc(y[3])}</small></a>`).join('') : ''}
+      </div></div></article>`).join('') : '<p class="sub">No topic matches.</p>';
+}
+function openTopic(id){
+  if (!document.getElementById(id.toLowerCase())) { fu.value = ''; fh = fa = false; document.getElementById('q').value = ''; syncBtns(); drawList(); }
+  const el = document.getElementById(id.toLowerCase()); if (!el) return;
+  toggle(el, true); el.scrollIntoView({behavior:'smooth', block:'start'});
+}
+function toggle(el, force){
+  const open = force ?? !el.classList.contains('open');
+  el.classList.toggle('open', open);
+  el.querySelector('[data-t]').setAttribute('aria-expanded', open);
+  el.querySelector('[data-t]').textContent = open ? 'Close' : 'Watch';
+  const v = el.querySelector('video');
+  if (open && !v.dataset.on) {
+    v.dataset.on = 1;
+    if (D.hls && window.PLV) PLV.attach(v, D.hls.replace('{n}', v.dataset.part), +v.dataset.s, +v.dataset.e, false);
+    else v.src = `o/part-${v.dataset.part}.mp4#t=${v.dataset.s},${v.dataset.e}`;
+  }
+  if (!open) { v.pause(); const f = el.querySelector('.ytf'); if (f) f.innerHTML = ''; }
+}
+function syncBtns(){ document.getElementById('fh').classList.toggle('on', fh); document.getElementById('fa').classList.toggle('on', fa); }
+document.getElementById('list').addEventListener('click', e => {
+  const y = e.target.closest('[data-y]');
+  if (y && D.embed) { e.preventDefault(); const p = y.closest('.tp'); p.querySelector('video').pause();
+    p.querySelector('.ytf').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(y.dataset.y)}?autoplay=1&rel=0" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`; return; }
+  const b = e.target.closest('[data-t]'); if (b) toggle(b.closest('.tp')); });
+document.getElementById('list').addEventListener('change', e => { const c = e.target.closest('[data-done]'); if (c) { done[c.dataset.done] = c.checked ? 1 : 0; store.set('prh-done', done); } });
+document.getElementById('q').addEventListener('input', drawList);
+fu.addEventListener('change', drawList);
+document.getElementById('fh').addEventListener('click', () => { fh = !fh; syncBtns(); drawList(); });
+document.getElementById('fa').addEventListener('click', () => { fa = !fa; syncBtns(); drawList(); });
+drawPlan(); drawList();
+const h = /^#(t\d\d)$/i.exec(location.hash); if (h) openTopic(h[1].toUpperCase());
+}
+</script>
+</body>
+</html>

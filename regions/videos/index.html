@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Videos · Planning for Regions</title><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@600&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../assets/site.css"><link rel="icon" href="../../assets/icon.svg" type="image/svg+xml"><meta name="theme-color" content="#ffd23f"><script src="../../assets/hls.min.js"></script><script src="../../assets/plv.js"></script>
+<style>
+/* VOICE: a calm study companion, plain and exact, the same voice as the lecture slides.
+   IDEA: one projector for the whole subject: the one-shot reel and 22 short topic explainers cut from it.
+   PICTURE: the video itself, large at the top, with chapters and the spoken script beside it.
+   COLOUR and TYPE: the videos' own stone ground, ink, brick red accent and ochre; system sans throughout.
+   LAYOUT: player and script side by side, then topic explainers by unit with YouTube picks, then the nine parts. */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#151311);--card:light-dark(#fff,#211e1b);--ink:light-dark(#141210,#ece8e2);--mute:light-dark(#5b554e,#a59d93);--brick:light-dark(#c8371e,#ef6a4f);--soft:light-dark(#fff6f3,#33201b);--line:light-dark(#d4cfc7,#38332e);--ochre:#e0a43a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Noto Sans','Segoe UI',system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3.4vw,44px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.kick{font-size:14px;color:var(--mute)}
+.kick b{color:var(--brick);font-weight:600}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.05;margin:6px 0 10px;text-wrap:balance;letter-spacing:-.5px}
+.lede{max-width:72ch;margin:0}
+h2{font-size:28px;line-height:1.15;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 18px;max-width:72ch}
+.player{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;align-items:start}
+.screen{background:#000;border-radius:14px;overflow:hidden;aspect-ratio:16/9}
+.screen video{width:100%;height:100%;display:block;object-fit:contain}
+.now{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:14px 0 4px}
+.now h3{font-size:24px;margin:0;line-height:1.2}
+.now span{color:var(--mute);font-size:14px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button,.btn{font:inherit;font-size:15px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button:hover,.btn:hover{border-color:var(--brick)}
+button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+button.on{background:var(--brick);border-color:var(--brick);color:#fff}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--brick)}
+.prog{font-size:13px;color:var(--mute);margin:6px 0 0}
+.side{background:var(--card);border-radius:14px;display:flex;flex-direction:column;max-height:min(80vh,660px)}
+.side h4{margin:0;padding:14px 16px 6px;font-size:15px;color:var(--mute);font-weight:600}
+.chap{list-style:none;margin:0;padding:0 8px 8px;border-bottom:1px solid var(--line);max-height:230px;overflow-y:auto;flex:none}
+.chap button{width:100%;text-align:left;border:0;background:none;display:grid;grid-template-columns:52px 1fr;gap:6px;min-height:40px;padding:6px 8px}
+.chap button.on{background:var(--soft);color:var(--ink)}
+.chap time{color:var(--brick);font-weight:600;font-variant-numeric:tabular-nums}
+.script{overflow-y:auto;padding:4px 8px 12px;flex:1}
+.script p{margin:2px 0;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:15px;line-height:1.45}
+.script p:hover{background:var(--soft)}
+.script p.on{background:var(--soft);box-shadow:inset 4px 0 var(--brick)}
+.clipmsg{display:none;margin-top:10px;background:var(--soft);border-left:5px solid var(--brick);border-radius:8px;padding:10px 14px}
+.clipmsg.show{display:block}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.unit{margin:22px 0 8px;font-size:19px}
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.tc{background:var(--card);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.tc.on{box-shadow:0 0 0 3px var(--brick)}
+.tc .thumb{position:relative;padding:0;border:0;border-radius:0;display:block;width:100%;min-height:0;background:#000}
+.tc .thumb img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.tc .thumb span{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.78);color:#fff;font-size:13px;padding:2px 8px;border-radius:6px}
+.tc .body{padding:12px 14px 14px;display:grid;gap:8px;flex:1;align-content:start}
+.tc .id{font-size:13px;color:var(--brick);font-weight:700;letter-spacing:.3px}
+.tc h3{margin:0;font-size:17px;line-height:1.25}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12.5px;border:1px solid var(--line);border-radius:20px;padding:1px 9px;color:var(--mute)}
+.tag.hot{border-color:var(--brick);color:var(--brick);font-weight:600}
+.yt{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.yt a{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:start;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:14px;line-height:1.3}
+.yt a:hover{border-color:var(--brick)}
+.yt a b{grid-row:span 2;background:#c4302b;color:#fff;font-size:11px;border-radius:5px;padding:3px 6px;margin-top:2px}
+.yt a small{color:var(--mute);font-size:12.5px}
+.reel{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.part{display:flex;flex-direction:column;align-items:stretch;text-align:left;padding:0;border-radius:12px;overflow:hidden}
+.part img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000}
+.part div{padding:10px 12px 12px;display:grid;gap:2px}
+.part strong{font-size:16px;line-height:1.25}
+.part span{font-size:14px;color:var(--mute)}
+.part .pb{height:4px;background:var(--line);display:block;padding:0}
+.part .pb i{display:block;height:100%;background:var(--brick)}
+.part.on{background:var(--card);color:var(--ink);border-color:var(--brick);box-shadow:0 0 0 2px var(--brick)}
+.part.on strong{color:var(--brick)}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.tip{background:var(--card);border-left:6px solid var(--ochre);border-radius:10px;padding:14px 18px}
+.tip h3{margin:0 0 4px;font-size:17px}
+.tip p{margin:0}
+.note{font-size:14px;color:var(--mute);max-width:80ch;margin-top:18px}
+.note a{color:var(--brick);font-weight:600}
+@media(max-width:900px){.player{grid-template-columns:minmax(0,1fr)}.side{max-height:460px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav class="plbar" aria-label="Site"><a class="plbrand" href="../"><b>PR</b><span>Planning for Regions</span></a><div class="pllinks"><a href=".././">Hub</a><a href="../guide.html">Study guide</a><a href="../papers.html">Papers</a><a href="../trainer.html">Trainer</a><a href="../videos/" aria-current="page">Videos</a><a href="../ask.html">Ask a doubt</a><a href="../../">Planning Law I</a></div></nav>
+<header class="band"><div class="wrap">
+  <div class="kick">Planning for Regions · <b>BPC 7.1</b> · SPA Delhi</div>
+  <h1>Videos: one-shot revision and 22 topic explainers</h1>
+  <p class="lede">All 22 topics from the topics report, from zero, with a diagram on every slide and the E-CER case study as the running example. Watch the whole course in nine parts, or open one topic's explainer just before you revise it. Each unit ends with a blank drill: pause, say the answer, then check.</p>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="player">
+    <div>
+      <div class="screen"><video id="vid" controls preload="metadata" playsinline></video></div>
+      <div class="now"><h3 id="vt">Loading…</h3><span id="vm"></span></div>
+      <div class="ctl">
+        <button id="prev" type="button">Previous part</button>
+        <button id="next" type="button">Next part</button>
+        <button type="button" data-r="1">1x</button>
+        <button type="button" data-r="1.25">1.25x</button>
+        <button type="button" data-r="1.5">1.5x</button>
+        <button type="button" id="back10">Back 10 s</button>
+      </div>
+      <div class="clipmsg" id="clipmsg" role="status"></div>
+      <div class="bar" aria-hidden="true"><i id="allbar"></i></div>
+      <p class="prog" id="allprog">Your progress through the whole course shows here.</p>
+    </div>
+    <aside class="side" aria-label="Chapters and script">
+      <h4>Chapters in this part</h4>
+      <ul class="chap" id="chap"></ul>
+      <h4>What is said (tap a line to jump)</h4>
+      <div class="script" id="script"></div>
+    </aside>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:8px" id="topics-sec"><div class="wrap">
+  <h2>Topic explainers</h2>
+  <p class="sub">Each card plays just that topic's chapter, then stops. The YouTube picks open on YouTube for a second teacher's view.</p>
+  <div class="filters" role="group" aria-label="Filter topics">
+    <button type="button" data-f="all" class="on">All 22 topics</button>
+    <button type="button" data-f="hot">Very high priority</button>
+    <button type="button" data-f="asked">Asked in 2024</button>
+  </div>
+  <div id="tlist"></div>
+</div></section>
+
+<section class="band" style="padding-top:8px"><div class="wrap">
+  <h2>The nine parts</h2>
+  <p class="sub">Play straight through, or pick a unit. The page remembers where you stopped in each part, on this device.</p>
+  <div class="reel" id="reel"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>How to study with it</h2>
+  <p class="sub">Watching is not enough. These three habits turn the video into marks.</p>
+  <div class="tips">
+    <div class="tip"><h3>Beat the blank</h3><p>In each drill the blank stays on screen for a few seconds. Say the answer out loud before it appears. If you miss one, tap that line in the script and replay it.</p></div>
+    <div class="tip"><h3>Explainer before the topic</h3><p>On each plan day, watch that day's topic explainers first, then write the answer from the study guide. Units 2 and 3 carry the most marks, so give them a second full watch.</p></div>
+    <div class="tip"><h3>Draw it back</h3><p>After each chapter, pause and redraw its diagram from memory: the hexagons, the scalogram staircase, the influence circles, the DPC funnel. Every 20-mark answer needs one.</p></div>
+  </div>
+  <p class="note">Narrated free by Microsoft's Neerja voice (Indian English). The slides carry the same words as captions. Every topic also plays inside the <a href="../#topics">hub</a>, next to its notes and YouTube picks.</p>
+</div></section>
+
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mmss = t => { t = Math.round(t); const h = Math.floor(t/3600), m = Math.floor(t%3600/60), s = t%60; return (h ? h + ':' + String(m).padStart(2,'0') : m) + ':' + String(s).padStart(2,'0'); };
+const vid = document.getElementById('vid');
+const chapEl = document.getElementById('chap'), scriptEl = document.getElementById('script'), reelEl = document.getElementById('reel'), tlist = document.getElementById('tlist'), msg = document.getElementById('clipmsg');
+let D = null, cur = 0, rate = 1, lastK = -1, lines = [], pendingSeek = null, clip = null, filt = 'all';
+const store = { get(k, d){ try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch(e) { return d; } }, set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} } };
+let pos = store.get('pr-pos', {}), seen = store.get('pr-seen', {}), tdone = store.get('pr-tdone', {});
+
+function drawReel(){
+  reelEl.innerHTML = D.parts.map((p,i) => {
+    const pct = Math.min(100, Math.round(100 * (seen[i] || 0) / p.dur));
+    return `<button type="button" class="part${i === cur ? ' on' : ''}" data-i="${i}"><img src="posters/part-${p.n}.jpg" alt="" loading="lazy"><span class="pb"><i style="width:${pct}%"></i></span><div><strong>${esc(p.name)}</strong><span>${mmss(p.dur)} · ${p.ch.length} chapter${p.ch.length > 1 ? 's' : ''}${pct >= 95 ? ' · watched' : pct > 0 ? ' · ' + pct + '% watched' : ''}</span></div></button>`;
+  }).join('');
+}
+function drawTopics(){
+  let html = '', lastU = '';
+  D.topics.forEach(t => {
+    const hot = /very high/i.test(t.pri), asked = t.asked && !/^no/i.test(t.asked);
+    if ((filt === 'hot' && !hot) || (filt === 'asked' && !asked)) return;
+    if (t.unit !== lastU) { if (lastU) html += '</div>'; html += `<h3 class="unit">Unit ${esc(t.unit)}</h3><div class="topics">`; lastU = t.unit; }
+    const yt = t.yt.map(y => `<li><a href="https://www.youtube.com/watch?v=${encodeURIComponent(y.id)}" target="_blank" rel="noopener"><b>YouTube</b><span>${esc(y.t)}</span><small>${esc(y.ch)} · ${esc(y.len)}</small></a></li>`).join('');
+    html += `<article class="tc${clip && clip.id === t.id ? ' on' : ''}" id="card-${t.id.toLowerCase()}">
+      <button type="button" class="thumb" data-t="${t.id}" aria-label="Play the ${esc(t.title)} explainer"><img src="posters/${t.id.toLowerCase()}.jpg" alt="" loading="lazy"><span>${mmss(t.dur)}</span></button>
+      <div class="body"><div class="id">${t.id}${tdone[t.id] ? ' · watched' : ''}</div><h3>${esc(t.title)}</h3>
+      <div class="tags">${t.pri ? `<span class="tag${hot ? ' hot' : ''}">${esc(t.pri)} priority</span>` : ''}${asked ? `<span class="tag hot">2024: ${esc(t.asked)}</span>` : ''}</div>
+      <div><button type="button" data-t="${t.id}">Play explainer · ${mmss(t.dur)}</button></div>
+      ${yt ? `<ul class="yt">${yt}</ul>` : '<p class="tag" style="margin:0">No YouTube pick: the explainer covers it.</p>'}</div></article>`;
+  });
+  tlist.innerHTML = html ? html + '</div>' : '<p class="sub">No topics match this filter.</p>';
+}
+function drawAll(){
+  const done = D.parts.reduce((a,p,i) => a + Math.min(p.dur, seen[i] || 0), 0);
+  document.getElementById('allbar').style.width = (100 * done / D.total).toFixed(1) + '%';
+  document.getElementById('allprog').textContent = done < 5 ? 'Your progress through the whole course shows here.' : `Watched ${mmss(done)} of ${mmss(D.total)} (${Math.round(100 * done / D.total)}%) on this device.`;
+}
+function setHash(h){ try { if (location.hash !== h) history.replaceState(null, '', h); } catch(e) {} }
+function load(i, autoplay, at, keepClip){
+  cur = (i + D.parts.length) % D.parts.length;
+  const p = D.parts[cur];
+  if (!keepClip) { clip = null; msg.classList.remove('show'); }
+  lastK = -1;
+  lines = D.lines.filter(l => l[0] === p.n);
+  const startAt = at != null ? at : (pos[cur] || 0);
+  let attached = false;
+  if (vid._part !== p.n) {
+    vid._part = p.n; vid.poster = 'posters/part-' + p.n + '.jpg';
+    if (D.hls && window.PLV) { pendingSeek = null; attached = true; PLV.attach(vid, 'videos/part-' + p.n + '/index.m3u8', startAt, 0, autoplay); }
+    else { vid.src = 'videos/part-' + p.n + '.mp4'; pendingSeek = startAt; }
+  } else { vid.currentTime = startAt; }
+  vid.playbackRate = rate;
+  document.getElementById('vt').textContent = clip ? clip.id + ' · ' + clip.title : p.name;
+  document.getElementById('vm').textContent = clip ? 'Topic explainer · ' + mmss(clip.dur) + ' · from ' + p.name : mmss(p.dur) + ' · ' + p.ch.length + ' chapter' + (p.ch.length > 1 ? 's' : '') + ((at == null && pos[cur] > 5) ? ' · resumes at ' + mmss(pos[cur]) : '');
+  chapEl.innerHTML = p.ch.map(c => `<li><button type="button" data-t="${c[0]}"><time>${mmss(c[0])}</time><span>${esc(c[1])}</span></button></li>`).join('');
+  scriptEl.innerHTML = lines.map((l,k) => `<p data-t="${l[1]}" data-k="${k}">${esc(l[2])}</p>`).join('');
+  scriptEl.scrollTop = 0;
+  reelEl.querySelectorAll('.part').forEach((b,k) => b.classList.toggle('on', k === cur));
+  setHash(clip ? '#' + clip.id.toLowerCase() : '#part-' + p.n);
+  store.set('pr-last', cur);
+  if (autoplay && !attached) vid.play().catch(() => {});
+}
+function playTopic(id, autoplay){
+  const t = D.topics.find(x => x.id === id); if (!t) return;
+  clip = t; msg.classList.remove('show');
+  load(D.parts.findIndex(p => p.n === t.part), autoplay, t.s + 0.05, true);
+  drawTopics();
+}
+vid.addEventListener('loadedmetadata', () => {
+  vid.playbackRate = rate;
+  if (pendingSeek && pendingSeek < vid.duration - 3) vid.currentTime = pendingSeek;
+  pendingSeek = null;
+});
+function seek(t){ vid.currentTime = Number(t) + 0.02; vid.play().catch(() => {}); }
+chapEl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) seek(b.dataset.t); });
+scriptEl.addEventListener('click', e => { const p = e.target.closest('p'); if (p) seek(p.dataset.t); });
+reelEl.addEventListener('click', e => { const b = e.target.closest('.part'); if (b) { load(+b.dataset.i, true); window.scrollTo({top:0, behavior:'smooth'}); } });
+tlist.addEventListener('click', e => { const b = e.target.closest('button[data-t]'); if (b) { playTopic(b.dataset.t, true); window.scrollTo({top:0, behavior:'smooth'}); } });
+document.querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => { filt = b.dataset.f; document.querySelectorAll('[data-f]').forEach(x => x.classList.toggle('on', x === b)); drawTopics(); }));
+document.getElementById('prev').addEventListener('click', () => load(cur - 1, true, 0));
+document.getElementById('next').addEventListener('click', () => load(cur + 1, true, 0));
+document.getElementById('back10').addEventListener('click', () => { vid.currentTime = Math.max(0, vid.currentTime - 10); });
+const rateBtns = document.querySelectorAll('[data-r]');
+function setRate(r){ rate = r; vid.playbackRate = r; rateBtns.forEach(b => b.classList.toggle('on', +b.dataset.r === r)); store.set('pr-rate', r); }
+rateBtns.forEach(b => b.addEventListener('click', () => setRate(+b.dataset.r)));
+vid.addEventListener('ratechange', () => { if (vid.playbackRate !== rate) setRate(vid.playbackRate); });
+
+let lastSave = 0;
+vid.addEventListener('timeupdate', () => {
+  if (!D) return;
+  const t = vid.currentTime, p = D.parts[cur];
+  if (clip && !vid.seeking) {
+    if (t >= clip.e - 0.15) {
+      vid.pause();
+      tdone[clip.id] = 1; store.set('pr-tdone', tdone);
+      const i = D.topics.findIndex(x => x.id === clip.id), nx = D.topics[i + 1];
+      msg.innerHTML = `End of the <b>${esc(clip.id)}</b> explainer. Press play to carry on with ${esc(p.name)}` + (nx ? `, or <button type="button" id="nxt">Play ${esc(nx.id)}: ${esc(nx.title)}</button>` : '.');
+      msg.classList.add('show');
+      const nb = document.getElementById('nxt'); if (nb) nb.addEventListener('click', () => playTopic(nx.id, true));
+      clip = null; drawTopics(); setHash('#part-' + p.n);
+      document.getElementById('vt').textContent = p.name;
+    } else if (t < clip.s - 1 || t > clip.e + 1) { clip = null; msg.classList.remove('show'); drawTopics(); document.getElementById('vt').textContent = p.name; }
+  }
+  let k = -1;
+  for (let j = lines.length - 1; j >= 0; j--) if (t >= lines[j][1] - 0.05) { k = j; break; }
+  if (k !== lastK) {
+    lastK = k;
+    scriptEl.querySelectorAll('p').forEach((el,j) => el.classList.toggle('on', j === k));
+    const el = scriptEl.querySelector('p.on');
+    if (el) scriptEl.scrollTop = Math.max(0, el.offsetTop - scriptEl.offsetTop - 60);
+  }
+  let ci = 0; p.ch.forEach((c,j) => { if (t >= c[0] - 0.05) ci = j; });
+  chapEl.querySelectorAll('button').forEach((b,j) => b.classList.toggle('on', j === ci));
+  if (Date.now() - lastSave > 4000 && !vid.seeking) {
+    lastSave = Date.now();
+    pos[cur] = t > p.dur - 4 ? 0 : t;
+    if (!vid.paused) seen[cur] = Math.max(seen[cur] || 0, t);
+    store.set('pr-pos', pos); store.set('pr-seen', seen);
+    drawAll();
+  }
+});
+vid.addEventListener('play', () => { if (!clip) msg.classList.remove('show'); });
+vid.addEventListener('ended', () => {
+  seen[cur] = D.parts[cur].dur; pos[cur] = 0;
+  store.set('pr-seen', seen); store.set('pr-pos', pos);
+  drawAll(); drawReel();
+  if (cur < D.parts.length - 1) load(cur + 1, true, 0);
+});
+vid.addEventListener('pause', () => drawReel());
+
+function route(){
+  let m = /^#part-(\d)$/.exec(location.hash);
+  if (m) { const i = D.parts.findIndex(p => p.n === +m[1]); if (i >= 0) { load(i, false); return true; } }
+  m = /^#t(\d\d)$/i.exec(location.hash);
+  if (m && D.topics.some(t => t.id === 'T' + m[1])) { playTopic('T' + m[1], false); return true; }
+  if (location.hash === '#topics') { setTimeout(() => document.getElementById('topics-sec').scrollIntoView(), 50); }
+  return false;
+}
+window.addEventListener('hashchange', () => { route(); });
+
+fetch('videos.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+  D = d;
+  drawReel(); drawAll(); drawTopics();
+  setRate(store.get('pr-rate', 1));
+  if (!route()) { let s = store.get('pr-last', 0); if (!(s >= 0 && s < D.parts.length)) s = 0; load(s, false); }
+}).catch(() => { document.getElementById('vt').textContent = 'The video list could not load. Reload the page.'; });
+}
+</script>
+</body>
+</html>

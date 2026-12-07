@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recall Trainer · Planning for Regions</title><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@600&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/site.css"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><meta name="theme-color" content="#ffd23f">
+<meta name="claude:search" content="A daily revision tool for a regional planning exam. Flip flashcards filed in a five-drawer spaced-repetition box, answer quick-fire fact questions, sit a timed five-of-eight mock paper with self-marking checklists, and study visual maps of central place hexagons, the scalogram staircase and rank-size bars. Also called a Leitner box or exam simulator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool, calm and exact, made for daily drilling
+   IDEA a planning office index-card box: white cards filed in five numbered drawers (Leitner box)
+   PICTURE the live card, large, beside the drawer stack that fills as you learn
+   COLOUR stone ground, black ink, white card panels, brick red for misses and the illegal, ochre for the unauthorised
+   TYPE Schibsted Grotesk 800 display + Schibsted Grotesk text
+   LAYOUT laptop: card 2/3, drawers 1/3 beside it; 720px: same, tighter; phone: title, card, drawers, controls stacked */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#24211e);--ink:light-dark(#141210,#eeeae4);--soft:light-dark(#5b554e,#b3aca3);--rule:light-dark(#cfc9c0,#3a3530);--brick:light-dark(#c8371e,#ef6a4f);--ochre:light-dark(#b9770e,#e0a43a);--tint:light-dark(#f3efe9,#2d2925)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px)}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800;text-wrap:balance}
+h2{font-size:22px;line-height:1.2;margin:0 0 12px;letter-spacing:-.01em}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:18px}
+.sub{color:var(--soft);margin:6px 0 0;max-width:60ch}
+.tabs,.chips{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:10px;min-height:44px;padding:8px 16px;border:1.5px solid var(--ink);background:transparent}
+button:focus-visible,input:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.tab[aria-selected=true],.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chip{min-height:40px;padding:6px 12px;border-color:var(--rule);font-size:15px}
+.solid{background:var(--ink);color:var(--bg)}
+.miss{border-color:var(--brick);color:var(--brick)}
+.ghost{border-color:var(--rule)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.stage{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px;margin-top:16px}
+.card{background:var(--panel);border-radius:14px;padding:clamp(20px,3vw,36px);min-height:340px;display:flex;flex-direction:column;gap:16px;border:1px solid var(--rule);background-image:linear-gradient(var(--panel) 46px,transparent 46px),repeating-linear-gradient(transparent 0 31px,var(--tint) 31px 32px)}
+.meta{display:flex;justify-content:space-between;gap:12px;color:var(--soft);font-size:14px}
+.meta b{color:var(--brick);font-weight:700}
+.q{font-size:clamp(22px,2.6vw,30px);line-height:1.25;font-weight:700;letter-spacing:-.01em}
+.a{font-size:18px;line-height:1.55;border-top:2px solid var(--brick);padding-top:14px}
+.grow{flex:1}
+.box{background:var(--panel);border-radius:14px;padding:20px;border:1px solid var(--rule)}
+.drawer{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2.5em;gap:10px;align-items:center;margin:10px 0;font-size:14px}
+.bar{height:22px;background:var(--tint);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink);border-radius:6px;transition:width .4s}
+.drawer:first-of-type .bar i{background:var(--brick)}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big{font-size:40px;font-weight:800;line-height:1}
+.note{font-size:14px;color:var(--soft)}
+input[type=text]{font:inherit;font-size:17px;width:100%;min-height:48px;padding:10px 14px;border-radius:10px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink)}
+.ok{color:var(--ink);font-weight:700}.bad{color:var(--brick);font-weight:700}
+.paper{background:var(--panel);border-radius:14px;padding:clamp(18px,3vw,32px);border:1px solid var(--rule);margin-top:16px}
+.paper ol{padding-left:1.4em;margin:0}.paper li{margin:0 0 18px}
+.score{font-size:clamp(40px,6vw,64px);font-weight:800;line-height:1}
+.maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:20px;margin-top:16px}
+.map{background:var(--panel);border-radius:14px;padding:22px;border:1px solid var(--rule)}
+.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--ink);margin-left:6px}
+.tl li{position:relative;padding:0 0 12px 18px}
+.tl li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--panel);border:3px solid var(--ink)}
+.tl li.key::before{background:var(--brick);border-color:var(--brick)}
+.tl b{display:inline-block;min-width:3.2em;font-variant-numeric:tabular-nums}
+.tl span{color:var(--soft);display:block;font-size:15px}
+.bldg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:end}
+.fl{height:44px;border:2px solid var(--ink);border-bottom:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.fl.ill{background:var(--brick);color:#fff;border-style:dashed}
+.fl.una{background:var(--ochre);color:#1a1206}
+.fl.ok2{background:var(--tint)}
+.ground{height:10px;background:var(--ink)}
+.legend p{margin:0 0 10px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px;counter-reset:s}
+.step{background:var(--tint);border-radius:10px;padding:12px;font-size:15px}
+.step b{display:block;font-size:22px;color:var(--brick)}
+.meter{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:10px 0}
+.writs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px}
+.writ{border:1.5px solid var(--ink);border-radius:10px;padding:12px;font-size:15px}
+.writ b{display:block;font-size:17px}
+.writ i{color:var(--brick);font-style:normal;font-weight:700}
+[hidden]{display:none!important}
+footer{margin-top:28px;font-size:14px;color:var(--soft)}
+/* regions additions */
+.hexwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+.hexwrap svg{width:100%;height:auto;max-width:340px}
+svg text{font-family:inherit}
+.stair td,.stair th{border:1px solid var(--rule);padding:6px 10px;text-align:center;font-variant-numeric:tabular-nums}
+.stair{border-collapse:collapse;width:100%;font-size:15px}
+.stair td.on{background:var(--ink);color:var(--bg);font-weight:700}
+.qlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.qitem{border:1.5px solid var(--rule);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:8px 12px;align-items:start}
+.qitem.pick{border-color:var(--ink);background:var(--tint)}
+.qitem input{width:22px;height:22px;margin-top:4px;accent-color:var(--brick)}
+.qitem .kp{grid-column:2;font-size:15px;color:var(--soft)}
+.qitem .kp label{display:block;margin:4px 0}
+.timer{font-size:clamp(36px,6vw,56px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.pill{display:inline-block;border:1.5px solid var(--rule);border-radius:999px;padding:2px 10px;font-size:13px;color:var(--soft)}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}.hexwrap{grid-template-columns:minmax(0,1fr)}.bldg{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<nav class="plbar" aria-label="Site"><a class="plbrand" href="./"><b>PR</b><span>Planning for Regions</span></a><div class="pllinks"><a href="./">Hub</a><a href="guide.html">Study guide</a><a href="papers.html">Papers</a><a href="trainer.html" aria-current="page">Trainer</a><a href="videos/">Videos</a><a href="ask.html">Ask a doubt</a><a href="../">Planning Law I</a></div></nav>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Planning for Regions Recall Trainer</h1>
+      <p class="sub">BPC 7.1 Planning for Regions. Cards built from the course report and the Dec 2024 paper. Say the answer aloud before you reveal it.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Mode">
+      <button class="tab" role="tab" id="t-cards" aria-selected="true">Flashcards</button>
+      <button class="tab" role="tab" id="t-blanks" aria-selected="false">Quick-fire</button>
+      <button class="tab" role="tab" id="t-mock" aria-selected="false">Mock exam</button>
+      <button class="tab" role="tab" id="t-maps" aria-selected="false">Visual maps</button>
+    </div>
+  </div>
+  <div class="chips" id="units" aria-label="Unit filter"></div>
+
+  <section id="v-cards">
+    <div class="stage">
+      <article class="card" aria-live="polite">
+        <div class="meta"><span id="c-unit"></span><span>Drawer <b id="c-box"></b></span></div>
+        <div class="q" id="c-q"></div>
+        <div class="a" id="c-a" hidden></div>
+        <div class="grow"></div>
+        <div class="row" id="c-front"><button class="solid" id="c-show">Show answer</button><button class="ghost" id="c-say" hidden>Listen</button></div>
+        <div class="row" id="c-back" hidden><button class="solid" id="c-got">Got it</button><button class="miss" id="c-miss">Missed</button><button class="ghost" id="c-say2" hidden>Listen</button></div>
+        <div class="row" id="c-done" hidden><span class="note">Nothing due in this unit. Come back tomorrow, or</span><button class="ghost" id="c-more">practise anyway</button></div>
+      </article>
+      <aside class="box">
+        <h2>Your card box</h2>
+        <div><span class="big" id="due">0</span> <span class="note">due now in this view</span></div>
+        <div id="drawers"></div>
+        <p class="note">Got it moves a card one drawer up. Missed sends it back to drawer 1. Drawer 1 repeats every session, drawer 2 after 1 day, 3 after 2, 4 after 4, 5 after 8.</p>
+        <div class="row"><button class="ghost" id="read" hidden>Read this unit aloud</button><button class="ghost" id="reset">Reset progress</button></div>
+        <p class="note" id="reset-ask" hidden>Clear all drawers? <button class="miss" id="reset-yes">Yes, clear</button> <button class="ghost" id="reset-no">Keep</button></p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="v-blanks" hidden>
+    <div class="stage">
+      <article class="card">
+        <div class="meta"><span id="b-unit"></span><span id="b-src"></span></div>
+        <div class="q" id="b-q"></div>
+        <form id="b-form" class="row"><input type="text" id="b-in" autocomplete="off" placeholder="Type the missing word(s)" aria-label="Your answer"><button class="solid" type="submit">Check</button></form>
+        <div class="a" id="b-a" hidden></div>
+        <div class="grow"></div>
+        <div class="row" id="b-mark" hidden><button class="solid" id="b-right">I was right</button><button class="miss" id="b-wrong">I was wrong</button></div>
+      </article>
+      <aside class="box">
+        <h2>This round</h2>
+        <div><span class="big" id="b-score">0/0</span></div>
+        <p class="note">Names, years, numbers and formulas: the facts that lift a long answer. Misses come back at the end of the round and are saved for tomorrow.</p>
+        <div id="b-misses"></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="v-mock" hidden>
+    <div class="paper">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <h2 style="margin:0">Exam simulator: attempt any FIVE (20 marks each)</h2>
+        <div class="row"><button class="chip" id="p-pred" aria-pressed="true">Predicted 2026 paper</button><button class="chip" id="p-2024" aria-pressed="false">Dec 2024 paper</button></div>
+      </div>
+      <p class="note">Tick five questions, start the clock and write on paper. About 34 minutes per answer. When you finish an answer, open its checklist and tick what you wrote; each tick is worth the marks shown. Model answers are in the Solved Papers doc under the number in brackets.</p>
+      <div class="stage" style="margin-top:8px">
+        <ol class="qlist" id="m-list"></ol>
+        <aside class="box">
+          <div class="timer" id="m-time">3:00:00</div>
+          <p class="note" id="m-hint">Pick 5 questions to start.</p>
+          <div class="row"><button class="solid" id="m-go" disabled>Start 3-hour clock</button><button class="ghost" id="m-stop" hidden>Stop</button></div>
+          <h2 style="margin-top:18px">Self-marked score</h2>
+          <div class="score" id="m-score">0/100</div>
+          <p class="note">Every answer: Define, Draw, Explain, Example, Critique, Conclude.</p>
+        </aside>
+      </div>
+    </div>
+    <div class="paper">
+      <div class="row" style="justify-content:space-between"><h2>Quick-fire test: 10 facts</h2><button class="ghost" id="q-new">New test</button></div>
+      <form id="q-form"><ol id="q-list"></ol><div class="row"><button class="solid" type="submit">Mark my test</button><span class="score" id="q-score"></span></div></form>
+    </div>
+  </section>
+
+  <section id="v-maps" hidden>
+    <div class="maps">
+      <div class="map">
+        <h2>Central place hexagons: K = 3, 4, 7</h2>
+        <div class="row" role="group" aria-label="Principle"><button class="chip" data-k="3" aria-pressed="true">K = 3 marketing</button><button class="chip" data-k="4" aria-pressed="false">K = 4 transport</button><button class="chip" data-k="7" aria-pressed="false">K = 7 administrative</button></div>
+        <div class="hexwrap"><svg id="hex" viewBox="0 0 300 300" role="img" aria-label="Hexagon diagram"></svg><div class="legend" id="hexnote"></div></div>
+      </div>
+      <div class="map">
+        <h2>Scalogram staircase (W = 100 ÷ N)</h2>
+        <table class="stair"><thead><tr><th>Settlement</th><th>School</th><th>Clinic</th><th>College</th><th>Score</th></tr></thead>
+        <tbody><tr><td>Village C</td><td class="on">1</td><td class="on">1</td><td class="on">1</td><td><b>183.3</b></td></tr>
+        <tr><td>Village B</td><td class="on">1</td><td class="on">1</td><td>0</td><td><b>83.3</b></td></tr>
+        <tr><td>Village A</td><td class="on">1</td><td>0</td><td>0</td><td><b>33.3</b></td></tr>
+        <tr><td><i>Weight</i></td><td>33.3</td><td>50</td><td>100</td><td></td></tr></tbody></table>
+        <p class="note">Scalogram = variety (is the facility there?). CFI = volume: each unit earns 100 ÷ T. Degree colleges: 44 units, so Mohali's 6 earn 13.64 and Panchkula's 1 earns 2.27; the scalogram gives both 14.29.</p>
+      </div>
+      <div class="map">
+        <h2>Rank-size test: E-CER 2011</h2>
+        <div id="rank"></div>
+        <p class="note">Dark bar = actual, light bar = rule (P1 ÷ n). Two-city index 5.02 (rule 2). Chandigarh is primate; the middle is missing.</p>
+      </div>
+      <div class="map">
+        <h2>Influence vs dominance</h2>
+        <svg viewBox="0 0 320 185" role="img" aria-label="Two overlapping circles" style="width:100%;max-width:420px">
+          <circle cx="110" cy="85" r="78" fill="none" stroke="currentColor" stroke-width="2"/>
+          <circle cx="215" cy="85" r="50" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M190 43 Q178 85 190 127" fill="none" stroke="var(--brick)" stroke-width="3" stroke-dasharray="6 4"/>
+          <circle cx="110" cy="85" r="7" fill="currentColor"/><circle cx="215" cy="85" r="5" fill="currentColor"/>
+          <text x="80" y="180" font-size="12" fill="currentColor">Chandigarh</text><text x="196" y="160" font-size="12" fill="currentColor">Mohali</text>
+          <text x="150" y="20" font-size="11" fill="var(--brick)">breaking point</text>
+        </svg>
+        <p class="note"><b>Influence</b>: share ≥ 10%, circles overlap. <b>Dominance</b>: highest share, no overlap (split at the breaking point). Chandigarh dominates 73% of the E-CER. D<sub>B</sub> = D ÷ (1 + √(P<sub>A</sub> ÷ P<sub>B</sub>)).</p>
+      </div>
+      <div class="map">
+        <h2>Growth pole: Please Let All People Dance</h2>
+        <div class="steps">
+          <div class="step"><b>P</b>Propulsive industry set up (Bhilai steel)</div>
+          <div class="step"><b>L</b>Linkages: backward, forward</div>
+          <div class="step"><b>A</b>Agglomeration: labour, infrastructure</div>
+          <div class="step"><b>P</b>Polarisation: backwash (Myrdal 1957)</div>
+          <div class="step"><b>D</b>Diffusion: spread (Hirschman 1958)</div>
+        </div>
+        <p class="note">Pole = economic space (Perroux 1955). Centre = geographic town (Boudeville 1966). Foci = small service centres (Misra et al. 1974).</p>
+      </div>
+      <div class="map">
+        <h2>Friedmann's four stages and CURD</h2>
+        <div class="steps">
+          <div class="step"><b>1</b>Pre-industrial: scattered equal centres</div>
+          <div class="step"><b>2</b>Transitional: one strong core</div>
+          <div class="step"><b>3</b>Industrial: sub-cores appear (E-CER today)</div>
+          <div class="step"><b>4</b>Post-industrial: integrated system</div>
+        </div>
+        <p class="note">Regions: Core, Upward transition, Resource frontier, Downward transition.</p>
+      </div>
+      <div class="map">
+        <h2>DPC funnel (Art 243ZD) vs MPC (Art 243ZE)</h2>
+        <div class="steps">
+          <div class="step"><b>In</b>GPDPs, block plans, ULB plans</div>
+          <div class="step"><b>DPC</b>≥ 4/5 elected, rural–urban ratio</div>
+          <div class="step"><b>Adds</b>Spatial plan, water, infrastructure, environment</div>
+          <div class="step"><b>Out</b>Draft district plan to State</div>
+        </div>
+        <p class="note">MPC: metropolitan area of 10 lakh+, ≥ 2/3 elected, also weighs Centre/State priorities and agency investment. CAG 2024: MPCs formed in only 3 of 9 States. Kolkata 2001 works best.</p>
+      </div>
+      <div class="map">
+        <h2>Rural reconstruction: C-I-J-N-R</h2>
+        <ul class="tl" id="tl"></ul>
+      </div>
+    </div>
+  </section>
+  <footer>Progress is saved in this browser only. Each card names its unit; the full notes are in the study guide.</footer>
+</div>
+<script>
+{
+const CARDS=[{"u": 1, "f": "Define a region (Chand and Puri).", "b": "A geographical area identified by selected characteristics that set it apart from surrounding areas; its places share similarities or are linked by functional relationships."}, {"u": 1, "f": "Three types of region (hook)?", "b": "Same, Linked, Ruled: Formal (homogeneity), Functional/nodal (interdependence, flows), Administrative/planning (boundaries, drawn for a plan)."}, {"u": 1, "f": "Three parts of a functional region?", "b": "Node (centre), hinterland (area of influence), linkages (commuting, trade, migration, communication, services)."}, {"u": 1, "f": "Planning regions of India: three schemes?", "b": "P. Sen Gupta 7 macro-regions; TCPO 13 macro + 35 meso-regions; V. Nath 15 resource-development regions + 61 divisions."}, {"u": 1, "f": "Seven principles of delineation (hook)?", "b": "Hungry Ninjas Ate Cold Ice-cream Every Odd-day: Homogeneity, Nodality, Administrative convenience, Contiguity, Internal cohesion, Economic viability, Operational flexibility."}, {"u": 1, "f": "Methods for formal regions?", "b": "Wi-Fi: Weighted index (fixed: arbitrary weights; variable: weights by importance) and Factor analysis."}, {"u": 1, "f": "Methods for functional regions?", "b": "Flow analysis (boundary where flows are minimum) and gravity analysis (Reilly; breaking point, equipotential lines)."}, {"u": 1, "f": "Quantitative methods for planning regions (hook)?", "b": "Don't Go Driving Tired: Distance minimisation, Graph theory (dominant/sub-dominant/affiliated nodes), Discriminant analysis, Thiessen polygons."}, {"u": 1, "f": "Six steps of flow analysis?", "b": "Pick centre; pick flow (bus trips, commuters); collect volumes; map as lines by thickness; find where flow is minimum or turns to another centre; join points as boundary."}, {"u": 1, "f": "E-CER delineation thresholds?", "b": "Density above 1,500 per sq km (core); commuting above 15% (functional ring); LQ 1.25 or more in education and health; growth vectors NH5, NH152; snapped to tehsils."}, {"u": 1, "f": "E-CER in numbers?", "b": "About 990 sq km; 22,29,462 people (2011); 84.6% urban; 10 urban settlements; 313 villages (96 urban villages); 1 UT + 2 States."}, {"u": 1, "f": "Periphery Control Act: year and belt?", "b": "Punjab New Capital (Periphery) Control Act 1952: 8 km belt, widened to 16 km in 1962."}, {"u": 1, "f": "Area of influence vs area of dominance?", "b": "Influence: places where a centre has at least 10% share of pull; overlap. Dominance: places where it has the highest share; no overlap."}, {"u": 1, "f": "Godlund's (1956) names for influence and dominance?", "b": "Field (influence) and umland (dominance). Taaffe (1962) gave the 10% share rule."}, {"u": 1, "f": "Gravity share formula for influence?", "b": "Pull A = P / d^2; share s = A / sum of all pulls; influence if s >= 10%; dominance if s is the highest."}, {"u": 1, "f": "Village 3 km from Mohali, 9 km from Chandigarh: who dominates?", "b": "Mohali pull 18,540 (58.8%) vs Chandigarh 12,987 (41.2%). In both influences; Mohali dominates."}, {"u": 1, "f": "Converse breaking point formula?", "b": "D_B = D_AB / (1 + sqrt(P_A / P_B)), measured from the smaller town B. Chandigarh-Panchkula 8.4 km: 2.6 km from Panchkula."}, {"u": 1, "f": "Chandigarh's reach in the E-CER?", "b": "Reaches 96% of the region with >= 10% share; dominates 73% (about 720 sq km, 264 places). Only 17% of the region is reached by one centre."}, {"u": 1, "f": "Eight stages of the rural-urban continuum (hook)?", "b": "Very Lazy Rats Sleep, Pigs Sing Carols Merrily: rural village, large village, rural service centre, small town, peri-urban, suburban, city, metropolitan."}, {"u": 1, "f": "Who gave the folk-urban continuum?", "b": "Robert Redfield (1947); also Sorokin and Zimmerman (1929). [Beyond report]"}, {"u": 2, "f": "Pattern vs morphology vs structure?", "b": "Pattern: arrangement across a region (where). Morphology: physical form of a settlement (looks). Structure: how parts relate as a system (works)."}, {"u": 2, "f": "Nuissl's three dimensions of settlement structure?", "b": "MFS: Morphological (built form), Functional (activities and links), Socio-spatial (who lives where). Shown for Berlin."}, {"u": 2, "f": "Four uses of settlement structure in planning?", "b": "Sets service hierarchy; reveals access gaps; guides where growth goes; connects rural and urban planning."}, {"u": 2, "f": "Census town criteria?", "b": "Population >= 5,000; >= 75% of male main workers non-agricultural; density >= 400 per sq km."}, {"u": 2, "f": "Census 2011 urban facts?", "b": "7,933 towns (4,041 statutory + 3,892 census towns); 31.16% urban; 53 million-plus cities."}, {"u": 2, "f": "Scalogram weight and score?", "b": "W = 100 / N (N = settlements with the facility); S = sum of (1 or 0) x W. Rare facility = high weight."}, {"u": 2, "f": "Scalogram example: school in 3, clinic in 2, college in 1 village?", "b": "Weights 33.3, 50, 100. Village C 183.3; B 83.3; A 33.3. The 1s form a staircase."}, {"u": 2, "f": "Coefficient of reproducibility?", "b": "CR = 1 - e / (n x k). CR >= 0.9 means a valid Guttman hierarchy."}, {"u": 2, "f": "CFI formula?", "b": "CFI = sum of (units in settlement x 100 / T), T = total units of that facility in the region (Rondinelli 1985)."}, {"u": 2, "f": "Degree colleges: scalogram vs CFI?", "b": "44 colleges in 7 towns. Scalogram: 100/7 = 14.29 per town. CFI: 100/44 = 2.27 per college; Mohali (6) 13.64, Panchkula (1) 2.27."}, {"u": 2, "f": "Scalogram vs CFI in one line?", "b": "Scalogram measures diversity (range of types); CFI measures capacity (number of units)."}, {"u": 2, "f": "Why does Zirakpur rise under CFI?", "b": "Only 19 facility types but 451 units (304 private medical): scalogram 142.32 -> CFI 261.11."}, {"u": 2, "f": "E-CER hierarchy stability?", "b": "16 of 21 towns same class under both methods; 94% of villages (294 of 312) same class."}, {"u": 2, "f": "Proximity effect (urban shadow) in E-CER?", "b": "Villages within 5 km of a city average score 10, vs 15 for villages 10-15 km away."}, {"u": 2, "f": "Base of the E-CER hierarchy?", "b": "114 hamlets, 65,906 people (about 37% of villages)."}, {"u": 2, "f": "Rank-size rule?", "b": "Pn = P1 / n (Zipf 1949); log-log straight line with slope -1."}, {"u": 2, "f": "Two-city and four-city index (rule values)?", "b": "P1/P2 = 2; P1/(P2+P3+P4) = about 0.92."}, {"u": 2, "f": "E-CER rank-size result?", "b": "Two-city 5.02; four-city 2.19; slope -1.74. Chandigarh 1.58 times the next eight towns combined: primate, missing middle."}, {"u": 2, "f": "Is India primate?", "b": "No. Mumbai 1.84 cr; Delhi 1.63 cr (1.77x expected); Mumbai/Delhi = 1.13."}, {"u": 2, "f": "Who coined primate city?", "b": "Mark Jefferson, 1939."}, {"u": 3, "f": "Centrality, threshold, range?", "b": "Centrality: services provided / local needs. Threshold: minimum population or sales to sustain a service. Range: maximum distance people travel for it."}, {"u": 3, "f": "Six assumptions of CPT (hook)?", "b": "Flat, Even, Equal, Cheap, Free, Near: isotropic plain, even population, equal purchasing power, transport cost proportional to distance, perfect competition, nearest centre."}, {"u": 3, "f": "Why hexagons?", "b": "Closest to a circle among shapes that tile without gaps; least travel. A square's far corner is about 41% farther."}, {"u": 3, "f": "K = 3, 4, 7?", "b": "3 Marketing: lower centres at corners (1+6x1/3). 4 Transport: on edges (1+6x1/2). 7 Administrative: inside (1+6)."}, {"u": 3, "f": "Centres per order for K = 3?", "b": "1, 2, 6, 18, 54."}, {"u": 3, "f": "E-CER overall K?", "b": "K = (223/4)^(1/4) = 2.73, close to K = 3; step of 4.5 along NH5, NH7, NH152 shows K = 4; K = 7 fits nowhere."}, {"u": 3, "f": "Why E-CER hexagons overlap?", "b": "Uneven mandi spacing; linear corridors; shared service areas; Chandigarh's pull. Mandis sited by APMC regulation."}, {"u": 3, "f": "Five ways CPT guides infrastructure?", "b": "Tier settlements; match facility to tier by threshold and range; space by K=3; put services on corridors (K=4); nest admin HQs (K=7); find gaps and overlaps; phase upgrades."}, {"u": 3, "f": "IPHS health norms (plains / hilly)?", "b": "Sub-centre 5,000 / 3,000; PHC 30,000 / 20,000; CHC 1,20,000 / 80,000."}, {"u": 3, "f": "Lösch vs Christaller?", "b": "Lösch (1940): variable K, bottom-up, nets rotated, six city-rich and six city-poor 30-degree sectors. Christaller: fixed K, top-down, uniform."}, {"u": 3, "f": "Perroux's growth pole quote?", "b": "Growth does not appear everywhere at the same time; it appears in points or growth poles with variable intensities (1955)."}, {"u": 3, "f": "Pole vs centre vs foci?", "b": "Pole: economic node, propulsive industry (Perroux). Centre: designated town in geographic space (Boudeville 1966). Foci: small towns and rural service nodes."}, {"u": 3, "f": "Spread vs backwash?", "b": "Spread/trickle-down: Hirschman 1958 (optimistic). Backwash/polarisation: Myrdal 1957, cumulative causation (pessimistic)."}, {"u": 3, "f": "Five stages of a growth pole (hook)?", "b": "Please Let All People Dance: Propulsive industry, Linkages, Agglomeration, Polarisation, Diffusion (Bhilai)."}, {"u": 3, "f": "Four channels of spread (hook)?", "b": "Don't Trust Free Money: Direct investment, Trade, Financial flows, Migration."}, {"u": 3, "f": "India's growth-centre hierarchy?", "b": "Misra, Sundaram and Prakasa Rao (1974): five tiers from national growth poles to service centres."}, {"u": 3, "f": "E-CER growth concentration?", "b": "22.28 -> 32.09 lakh (2011-2026). Five units take 50%: Kharar 25%, Chandigarh 24%, Mohali 20%, Dera Bassi 15%, Panchkula 12%."}, {"u": 3, "f": "E-CER backwash evidence?", "b": "92% of villages lack a senior secondary school; 83% lack a PHC/sub-centre/dispensary; 68% lack a bus."}, {"u": 3, "f": "Thiessen polygon definition?", "b": "Every point in a polygon is nearer its own centre than any other. Thiessen 1911 (rainfall). Also Voronoi/Dirichlet."}, {"u": 3, "f": "Constructing Thiessen polygons?", "b": "Plot centres; join neighbours (Delaunay triangles); draw perpendicular bisectors; bisectors form polygons. Vertex = circumcentre."}, {"u": 3, "f": "Weighted Thiessen, towns 20 km apart?", "b": "Unweighted 10 km; additive (6,2) 12 km; multiplicative (3,1) 15 km from the bigger town."}, {"u": 3, "f": "Thiessen vs simple average rainfall example?", "b": "Arithmetic 1,037.5 mm vs Thiessen 1,140.8 mm."}, {"u": 4, "f": "Three definitions of the rural-urban fringe?", "b": "Wehrwein 1942: transition between urban uses and agriculture. R.L. Singh: rural land with urban phenomena. M.M.P. Sinha: narrow zone outside the town's political boundary, neither urban nor rural."}, {"u": 4, "f": "Bryant's three fringe zones?", "b": "Inner (urban/primary) fringe, outer (rural/secondary) fringe, urban shadow."}, {"u": 4, "f": "Five characteristics of the fringe?", "b": "Mixed land use, changing land use, variable density, transitional occupation, rising land values."}, {"u": 4, "f": "Six fringe delineation methods (hook)?", "b": "My Friend Drew Lines To Administer: Morphological, Functional, Density gradient, Land-use zoning, Technological, Administrative."}, {"u": 4, "f": "Urbanity Index?", "b": "UI = (F - V) / (T - V) x 100; CUI = sum of UIs (Uluberia, Howrah: suburb fringe, urban fringe, rural fringe, urban shadow)."}, {"u": 4, "f": "I-O table: rows vs columns?", "b": "Rows = sales/distribution of a sector's output. Columns = purchases/inputs of a sector."}, {"u": 4, "f": "Leontief solution?", "b": "X = AX + Y; (I - A)X = Y; X = (I - A)^-1 Y. (I - A)^-1 is the Leontief inverse."}, {"u": 4, "f": "Hawkins-Simon condition (example)?", "b": "1 - a11 > 0; 1 - a22 > 0; (1 - a11)(1 - a22) - a12 a21 > 0. Example: 0.9 x 0.833 - 1.458 x 0.16 = 0.517."}, {"u": 4, "f": "I-O assumptions?", "b": "Fixed coefficients; linear; no substitution; constant technology; one product per sector; exogenous final demand."}, {"u": 4, "f": "Indian regional I-O studies?", "b": "G.S. Bhalla Punjab 17-sector (1959); Alagh and Kashyap Gujarat 20/24-sector; Dhar-Venning-Berry 3-region 18-sector (1953-54)."}, {"u": 4, "f": "E-CER crop I-O result?", "b": "Output Rs 1,694.78 cr; inputs 36%; net 64%. Wheat + paddy = 87% of net returns."}, {"u": 4, "f": "Friedmann's four stages?", "b": "Pre-industrial; transitional (one core); industrial (sub-cores); post-industrial (integrated system)."}, {"u": 4, "f": "Friedmann's four region types (hook)?", "b": "CURD: Core, Upward transition, Resource frontier, Downward transition."}, {"u": 4, "f": "Core-periphery timeline?", "b": "Von Thünen 1826, Prebisch 1949-50, Perroux 1955, Myrdal 1957, Hirschman 1958, Friedmann 1966 (Venezuela), Wallerstein 1974, Krugman 1991."}, {"u": 4, "f": "E-CER core-periphery stage?", "b": "Stage 3 (industrial): core hub (tricity), suburban ring (Zirakpur, Kharar, New Chandigarh), outer perimeter (Dera Bassi, Lalru, Kurali, Pinjore, Kalka)."}, {"u": 5, "f": "Hub-and-spoke cluster?", "b": "One hub village gets bigger services (senior school, bank, market, bus); spoke villages get basics and links to the hub."}, {"u": 5, "f": "SPMRM key facts?", "b": "Launched 21 Feb 2016, Kurubhata (Rajnandgaon); 300 clusters; 25,000-50,000 plains, 5,000-15,000 hilly/tribal; Critical Gap Funding up to 30%."}, {"u": 5, "f": "Gobindgarh cluster C1?", "b": "20 villages, 21,192 people, 5,257 ha; gaps: 13 no middle school, no sub-centre, 3 covered drains, 8 no bus, no bank/market; score 4.9/12 -> 10."}, {"u": 5, "f": "MPLADS vs SAGY in one line?", "b": "MPLADS is money without a plan; SAGY is a plan without money."}, {"u": 5, "f": "MPLADS facts?", "b": "1993, MoSPI; Rs 5 cr per MP per year; non-lapsable; 15% SC, 7.5% ST; suspended 6 Apr 2020, restored 10 Nov 2021; eSAKSHI from 1 Apr 2023."}, {"u": 5, "f": "SAGY facts?", "b": "11 Oct 2014, MoRD; GP of 3,000-5,000 (plains) or 1,000-3,000 (hilly/tribal); 8 GPs per MP by 2024; no new funds; saanjhi portal."}, {"u": 5, "f": "GPDP basis and trigger?", "b": "Art 243G (11th Schedule, 29 subjects); made compulsory by the 14th Finance Commission grants (2015)."}, {"u": 5, "f": "Ten steps of GPDP?", "b": "GPPFT; awareness; mobilise/PRA; data (Census, SECC, Mission Antyodaya); situation analysis/DSR; vision; resource envelope; draft plan; Gram Sabha approval; implement and monitor (social audit)."}, {"u": 5, "f": "People's Plan Campaign?", "b": "Sabki Yojana Sabka Vikas: 2 Oct to 31 Dec each year (from 2018)."}, {"u": 5, "f": "Finance Commission grants to GPs?", "b": "14th Rs 2,00,292 cr; 15th Rs 2,36,805 cr; 16th Rs 4,35,236 cr (2026-31)."}, {"u": 5, "f": "GPDP vs VDP?", "b": "GPDP: whole GP, Art 243G, compulsory, annual, FC grants. VDP: one village, voluntary/bank or SAGY, Village Development Committee, 3-5 years."}, {"u": 5, "f": "Rural reconstruction big five (hook)?", "b": "C-I-J-N-R: CDP 1952, IRDP 1978, JRY 1989, NREGA 2005, Rurban 2016."}, {"u": 5, "f": "CDP facts?", "b": "2 Oct 1952; block as unit; BDO and VLW; pilots Etawah (Albert Mayer, 1948) and Nilokheri (S.K. Dey)."}, {"u": 5, "f": "Balwantrai Mehta Committee?", "b": "1957; three-tier Panchayati Raj; first at Nagaur, Rajasthan, 2 Oct 1959."}, {"u": 5, "f": "Tribal Sub-Plan?", "b": "5th Plan (1974-79); ITDPs in blocks with over 50% ST; funds in proportion to ST population."}, {"u": 5, "f": "MADA and clusters?", "b": "MADA (6th Plan): pockets of 10,000+ with 50% ST. Clusters (7th Plan): 5,000 with 50% ST."}, {"u": 5, "f": "Fifth vs Sixth Schedule?", "b": "Fifth: Art 244(1), Scheduled Areas, Tribes Advisory Council. Sixth: Art 244(2), autonomous district councils in Assam, Meghalaya, Tripura, Mizoram."}, {"u": 5, "f": "DAJGUA?", "b": "Dharti Aaba Janjatiya Gram Utkarsh Abhiyan, launched 2 Oct 2024: 63,843 villages, 25 interventions by 17 ministries, 5 years."}, {"u": 5, "f": "PM-JANMAN?", "b": "15 Nov 2023; for 75 PVTGs; about Rs 24,104 crore."}, {"u": 6, "f": "Three forms of decentralisation?", "b": "Deconcentration, delegation, devolution (3 Fs: funds, functions, functionaries)."}, {"u": 6, "f": "Committees on decentralised planning?", "b": "Balwantrai Mehta 1957; Ashok Mehta 1977-78; Dantwala 1978 (block); Hanumantha Rao 1984 (district); GVK Rao 1985; LM Singhvi 1986."}, {"u": 6, "f": "DPC: Article and composition?", "b": "Art 243ZD (74th Amendment); at least 4/5 elected from district panchayat and municipalities in proportion to rural-urban population."}, {"u": 6, "f": "DPC must consider which common matters?", "b": "Spatial planning, sharing of water and natural resources, integrated infrastructure, environmental conservation; plus available resources."}, {"u": 6, "f": "Five integrations by the DPC?", "b": "Rural with urban; sector with sector; spatial with economic; bottom-up with top-down; schemes with funds."}, {"u": 6, "f": "DPC weaknesses with evidence?", "b": "Not formed or weak; minister/officer chairs; meets once or twice a year; no staff; plans unused. CAG 2024: formed in 10 of 18 States, plans in 3."}, {"u": 6, "f": "MPC: Article, area, composition?", "b": "Art 243ZE; metropolitan area of 10 lakh+ (243P(c)); at least 2/3 elected from municipal members and panchayat chairpersons."}, {"u": 6, "f": "Best-working MPC?", "b": "Kolkata KMPC, 19 Oct 2001 (WB MPC Act 1994); 60 members, 40 elected; KMDA as secretariat; Vision 2025."}, {"u": 6, "f": "Tricity MPC route recommended?", "b": "Inter-State MPC under Art 252 (precedent NCR Planning Board Act 1985)."}, {"u": 6, "f": "Tricity metro cost escalation?", "b": "Rs 10,570 cr (Sept 2023) -> Rs 25,631 cr; MoU 2015, shelved 2017, revived 2022."}, {"u": 7, "f": "Land cover vs use vs utilisation?", "b": "Cover: what is on the ground. Use: purpose of a parcel. Utilisation: extent, intensity and change of the region's land."}, {"u": 7, "f": "Chapin's three factors?", "b": "Economic (rent, accessibility), social (customs, invasion-succession), public interest (health, safety, convenience, amenity)."}, {"u": 7, "f": "Nine-fold classes (hook)?", "b": "Funny Neighbours Bring Pakoras, My Cousin Fries Crispy Nachos: Forests, Non-agri uses, Barren, Pastures, Misc tree crops, Culturable waste, other Fallow, Current fallow, Net sown."}, {"u": 7, "f": "URDPFI 2014 regional zones?", "b": "U Urbanisable, I Industrial, T Transport, PA Primary activity, O Open, E Eco-sensitive, S Special."}, {"u": 7, "f": "RADPFI 2021 classes?", "b": "Built-up (residential, commercial, industry, education/health, utilities, special/recreation, transport) and non-built-up (agriculture, fallow, pasture, tree crops, barren)."}, {"u": 7, "f": "Von Thünen rent formula?", "b": "LR = Y(m - c) - Ytd: rent falls with distance d."}, {"u": 7, "f": "Urban land-use models with years?", "b": "Burgess concentric 1925; Hoyt sector 1939; Harris-Ullman multiple nuclei 1945; Alonso bid rent 1964."}, {"u": 7, "f": "E-CER land change 2005-2025?", "b": "Built-up 209.45 -> 328.26 sq km (21.2% -> 33.8%); barren + fallow 31% -> under 5%; Kharar built-up +108%."}, {"u": 7, "f": "E-CER groundwater stress?", "b": "Extraction: Dera Bassi 134%, SAS Nagar 103%, Kharar 101%; Mohali subsidence up to 18 cm/yr."}];
+const BLANKS=[{"u": 1, "q": "A formal region is based on ___; a functional region on ___.", "a": "homogeneity; interdependence (nodality)", "s": "report"}, {"u": 1, "q": "A functional region is also called a nodal or ___ region.", "a": "polarised", "s": "report"}, {"u": 1, "q": "TCPO divided India into 13 macro-regions and ___ meso-regions.", "a": "35", "s": "report"}, {"u": 1, "q": "V. Nath proposed ___ resource-development regions and 61 divisions.", "a": "15", "s": "report"}, {"u": 1, "q": "P. Sen Gupta proposed ___ macro-regions.", "a": "7", "s": "report"}, {"u": 1, "q": "In flow analysis the boundary is drawn where flows reach a ___.", "a": "minimum", "s": "report"}, {"u": 1, "q": "Gravity analysis is based on ___'s law of retail gravitation (1931).", "a": "Reilly", "s": "report"}, {"u": 1, "q": "The E-CER core was defined by density above ___ persons per sq km.", "a": "1,500", "s": "report"}, {"u": 1, "q": "The E-CER functional ring used commuting above ___% of workers.", "a": "15", "s": "report"}, {"u": 1, "q": "Godlund (1956) called the area of influence the ___ and the area of dominance the ___.", "a": "field; umland", "s": "report"}, {"u": 1, "q": "A place is in a centre's area of influence if the centre's share is at least ___%.", "a": "10", "s": "report"}, {"u": 1, "q": "The breaking-point formula was given by ___ in 1949.", "a": "Converse", "s": "report"}, {"u": 1, "q": "Chandigarh dominates ___% of the E-CER.", "a": "73", "s": "report"}, {"u": 1, "q": "The folk-urban continuum is credited to Robert ___.", "a": "Redfield", "s": "beyond"}, {"u": 2, "q": "Nuissl's three dimensions: morphological, functional and ___.", "a": "socio-spatial", "s": "report"}, {"u": 2, "q": "A census town needs ___% of male main workers in non-farm work.", "a": "75", "s": "census"}, {"u": 2, "q": "A census town needs a density of at least ___ per sq km.", "a": "400", "s": "census"}, {"u": 2, "q": "In the scalogram the weight of a facility is ___ divided by the number of settlements having it.", "a": "100", "s": "report"}, {"u": 2, "q": "The scalogram is also called a ___ scale (1944).", "a": "Guttman", "s": "report"}, {"u": 2, "q": "A coefficient of reproducibility of ___ or more shows a valid hierarchy.", "a": "0.9", "s": "report"}, {"u": 2, "q": "The CFI measures functional ___; the scalogram measures functional ___.", "a": "capacity; diversity", "s": "report"}, {"u": 2, "q": "Classes are usually drawn with ___ natural breaks (1967).", "a": "Jenks", "s": "report"}, {"u": 2, "q": "___ of 21 E-CER towns keep the same class under both methods.", "a": "16", "s": "report"}, {"u": 2, "q": "The E-CER has ___ hamlets with 65,906 people.", "a": "114", "s": "report"}, {"u": 2, "q": "Rank-size rule: Pn = P1 / ___.", "a": "n", "s": "report"}, {"u": 2, "q": "Under the rank-size rule the two-city index equals ___.", "a": "2", "s": "report"}, {"u": 2, "q": "The E-CER two-city index is ___.", "a": "5.02", "s": "report"}, {"u": 2, "q": "The primate city concept was given by Mark Jefferson in ___.", "a": "1939", "s": "report"}, {"u": 2, "q": "Zipf explained the rank-size rule by the principle of ___ effort.", "a": "least", "s": "report"}, {"u": 3, "q": "Christaller published Central Place Theory in ___ for southern Germany.", "a": "1933", "s": "report"}, {"u": 3, "q": "The minimum population needed to support a service is its ___.", "a": "threshold", "s": "report"}, {"u": 3, "q": "The maximum distance people travel for a good is its ___.", "a": "range", "s": "report"}, {"u": 3, "q": "K = 3 is the ___ principle.", "a": "marketing", "s": "report"}, {"u": 3, "q": "K = 4 is the ___ principle.", "a": "transport (traffic)", "s": "report"}, {"u": 3, "q": "K = 7 is the ___ principle.", "a": "administrative", "s": "report"}, {"u": 3, "q": "The E-CER overall K value is about ___.", "a": "2.73", "s": "report"}, {"u": 3, "q": "Lösch produced six city-rich and six city-___ sectors.", "a": "poor", "s": "report"}, {"u": 3, "q": "Growth pole theory was given by François ___ (1955).", "a": "Perroux", "s": "report"}, {"u": 3, "q": "___ (1966) translated growth poles into geographic space.", "a": "Boudeville", "s": "report"}, {"u": 3, "q": "Backwash effects were described by ___ (1957).", "a": "Myrdal", "s": "report"}, {"u": 3, "q": "Trickle-down effects were described by ___ (1958).", "a": "Hirschman", "s": "report"}, {"u": 3, "q": "Thiessen first used his polygons in 1911 to average ___.", "a": "rainfall", "s": "report"}, {"u": 3, "q": "A Voronoi vertex is the ___ of a Delaunay triangle.", "a": "circumcentre", "s": "report"}, {"u": 4, "q": "Wehrwein defined the rural-urban fringe in ___.", "a": "1942", "s": "report"}, {"u": 4, "q": "Bryant's zone beyond the outer fringe is the urban ___.", "a": "shadow", "s": "report"}, {"u": 4, "q": "Urbanity Index = (F - V) / (T - V) x ___.", "a": "100", "s": "report"}, {"u": 4, "q": "The input-output model was developed by Wassily ___.", "a": "Leontief", "s": "report"}, {"u": 4, "q": "In an I-O table, ___ show sales and ___ show purchases.", "a": "rows; columns", "s": "report"}, {"u": 4, "q": "(I - A)^-1 is called the ___ inverse.", "a": "Leontief", "s": "report"}, {"u": 4, "q": "The test that an I-O system is workable is the ___ condition.", "a": "Hawkins-Simon", "s": "report"}, {"u": 4, "q": "Friedmann's core-periphery model (1966) was based on ___.", "a": "Venezuela", "s": "report"}, {"u": 4, "q": "Friedmann's four region types: core, upward transition, resource frontier and ___.", "a": "downward transition", "s": "report"}, {"u": 5, "q": "SPMRM was launched on 21 Feb 2016 at ___ in Rajnandgaon.", "a": "Kurubhata", "s": "beyond"}, {"u": 5, "q": "Critical Gap Funding under SPMRM is up to ___% of project cost.", "a": "30", "s": "beyond"}, {"u": 5, "q": "MPLADS gives Rs ___ crore per MP per year.", "a": "5", "s": "report"}, {"u": 5, "q": "SAGY was launched on ___ 2014.", "a": "11 October", "s": "report"}, {"u": 5, "q": "MPLADS works are tracked on the ___ portal (from 2023).", "a": "eSAKSHI", "s": "report"}, {"u": 5, "q": "GPDP derives from Article ___.", "a": "243G", "s": "report"}, {"u": 5, "q": "The People's Plan Campaign is called Sabki Yojana ___.", "a": "Sabka Vikas", "s": "report"}, {"u": 5, "q": "GPDPs are uploaded on the ___ portal (2020).", "a": "eGramSwaraj", "s": "report"}, {"u": 5, "q": "The Community Development Programme began on ___.", "a": "2 October 1952", "s": "beyond"}, {"u": 5, "q": "IRDP was extended to all blocks on ___.", "a": "2 October 1980", "s": "beyond"}, {"u": 5, "q": "The Tribal Sub-Plan began in the ___ Five Year Plan.", "a": "Fifth", "s": "beyond"}, {"u": 5, "q": "PESA was passed in ___.", "a": "1996", "s": "beyond"}, {"u": 6, "q": "The DPC is provided by Article ___.", "a": "243ZD", "s": "report"}, {"u": 6, "q": "At least ___ of DPC members are elected.", "a": "four-fifths", "s": "report"}, {"u": 6, "q": "The MPC is provided by Article ___.", "a": "243ZE", "s": "report"}, {"u": 6, "q": "At least ___ of MPC members are elected.", "a": "two-thirds", "s": "report"}, {"u": 6, "q": "A metropolitan area has a population of ___ or more.", "a": "10 lakh", "s": "report"}, {"u": 6, "q": "Kolkata's MPC was formed on 19 October ___.", "a": "2001", "s": "report"}, {"u": 6, "q": "An inter-State MPC for the tricity can use Article ___.", "a": "252", "s": "report"}, {"u": 7, "q": "Land cover, use and utilisation were distinguished by ___ et al. (1976).", "a": "Anderson", "s": "report"}, {"u": 7, "q": "The nine-fold record replaced the colonial ___-fold classification.", "a": "five", "s": "report"}, {"u": 7, "q": "URDPFI Guidelines were issued in ___; RADPFI in ___.", "a": "2014; 2021", "s": "report"}, {"u": 7, "q": "Hoyt's sector model dates from ___.", "a": "1939", "s": "report"}, {"u": 7, "q": "Alonso's bid-rent theory dates from ___.", "a": "1964", "s": "report"}, {"u": 7, "q": "E-CER built-up area rose from 21.2% to ___% (2005-2025).", "a": "33.8", "s": "report"}];
+const PAPERS={"y2024": [{"q": "Discuss the hierarchy of settlement with the help of CFI and scalogram, with a diagram and suitable example.", "ref": "S1", "kp": [["Definition of hierarchy; functions not population", 2], ["Scalogram: matrix, W = 100/N, score, staircase table", 4], ["CFI: 100/T per unit, formula, college example", 4], ["Scalogram vs CFI table (diversity vs capacity)", 2], ["Pyramid diagram with tiers", 3], ["E-CER example: classes, 16 of 21 towns, Zirakpur/Kalka", 3], ["Critique and planning use", 2]]}, {"q": "Explain how Central Place Theory can be applied for regional infrastructure development. Elaborate with figures and suitable example.", "ref": "S2", "kp": [["Christaller 1933; centrality, threshold, range", 3], ["Assumptions and why hexagons", 2], ["K = 3, 4, 7 with diagram", 4], ["Seven-step application to infrastructure", 5], ["Norms (IPHS / schools) by tier", 2], ["Example: NCR hierarchy or E-CER K = 2.73", 2], ["Limits and conclusion", 2]]}, {"q": "Give an overview of the rural reconstruction programme in the post-Independence era.", "ref": "S3", "kp": [["Meaning; pre-Independence roots", 2], ["Phase 1: CDP 1952, NES, Balwantrai Mehta", 3], ["Phase 2: IADP, HYVP (Green Revolution)", 3], ["Phase 3: SFDA, DPAP, MNP, IRDP, JRY", 4], ["Phase 4: 73rd Amendment, PMGSY, MGNREGA, NRLM, SAGY, Rurban", 4], ["Timeline diagram", 2], ["Appraisal and lesson for planners", 2]]}, {"q": "Write short notes on (i) Rank size rule (ii) Rural urban continuum, with diagram/example.", "ref": "S4", "kp": [["Rank-size: Zipf, Pn = P1/n, slope -1", 3], ["Log-log graph with primate deviation", 2], ["Indices and E-CER/India example", 3], ["Critique of rank-size", 2], ["Continuum: definition, Redfield", 3], ["Eight stages diagram", 3], ["Planning use + E-CER example", 4]]}, {"q": "Explain the concept of decentralisation of planning. Critically appraise the role of the DPC as an integrator.", "ref": "S5", "kp": [["Definition, subsidiarity, 3 Fs", 3], ["History: Mehta to Singhvi, 73rd/74th", 3], ["Art 243ZD: composition and functions", 4], ["Five integrations with funnel diagram", 4], ["Critique with CAG/Lok Sabha evidence", 4], ["Way forward", 2]]}, {"q": "Write short notes on (i) GPDP (ii) Area of influence and area of dominance.", "ref": "S6", "kp": [["GPDP: Art 243G, 14th FC, 2018 campaign", 3], ["Ten steps / eGramSwaraj", 4], ["GPDP problems", 3], ["Influence vs dominance definitions and table", 4], ["Formula / breaking point with diagram", 3], ["E-CER 73% example", 3]]}, {"q": "Define functional region. Explain different methods for delineating a functional region with an Indian example.", "ref": "S7", "kp": [["Definition: node, hinterland, linkages", 3], ["Contrast with formal region", 2], ["Flow analysis steps with diagram", 4], ["Gravity analysis / breaking point", 4], ["Other: graph theory, Thiessen", 2], ["Indian example (NCR / E-CER thresholds)", 3], ["Limits", 2]]}, {"q": "Critically appraise the tribal area development programme.", "ref": "S8", "kp": [["Context and constitutional base", 3], ["SMPT, TDB", 2], ["TSP and ITDP (5th Plan)", 4], ["MADA, clusters, PESA, FRA", 4], ["PM-JANMAN, DAJGUA", 2], ["Gains and problems", 3], ["Way forward", 2]]}], "pred": [{"q": "What is a hierarchy of settlements? Explain how it is determined using the scalogram and the Composite Functionality Index, with a diagram and an example from the Chandigarh region.", "ref": "S1", "kp": [["Definition; functions not population", 2], ["Scalogram formula and staircase", 4], ["CFI formula and college example", 4], ["Comparison table", 2], ["Pyramid diagram", 3], ["E-CER findings", 3], ["Critique", 2]]}, {"q": "Explain Central Place Theory with its assumptions and K = 3, 4 and 7 principles. How did Lösch modify it? Test it for the Chandigarh region.", "ref": "P1 + S2", "kp": [["Terms: centrality, threshold, range", 3], ["Assumptions, hexagons", 3], ["K = 3, 4, 7 with diagram", 4], ["Lösch: variable K, city-rich sectors", 3], ["E-CER test: K = 2.73, K = 4 corridors", 4], ["Critique and planning use", 3]]}, {"q": "Explain growth pole theory. Distinguish growth pole, growth centre and growth foci, and discuss spread and backwash effects with an Indian example.", "ref": "P2", "kp": [["Perroux quote and definition", 2], ["Pole vs centre vs foci table", 4], ["Five stages (PLAPD) with diagram", 4], ["Spread vs backwash (Hirschman, Myrdal)", 3], ["Indian example: Bhilai / E-CER numbers", 4], ["Critique", 3]]}, {"q": "Write short notes on (i) Area of influence and area of dominance (ii) Rank-size rule and primate city.", "ref": "S6(ii) + S4(i)", "kp": [["Influence vs dominance table", 4], ["Formula and breaking point", 3], ["E-CER 73% example", 3], ["Rank-size formula and graph", 4], ["Primacy indices", 3], ["E-CER 5.02 / India", 3]]}, {"q": "Define a region. Explain the types of region and the principles and methods of delineating a planning region, with an Indian example.", "ref": "P12 + S7", "kp": [["Definition and features", 2], ["Three types table", 3], ["Seven principles", 3], ["Methods by type (weighted index, flow, gravity, quantitative)", 5], ["Planning regions of India (7, 13, 15)", 3], ["E-CER delineation steps", 4]]}, {"q": "Compare the District Planning Committee and the Metropolitan Planning Committee. Why does a multi-jurisdiction region like the Chandigarh tricity need an MPC?", "ref": "P4", "kp": [["Art 243ZD and 243ZE basics", 3], ["Comparison table", 5], ["Working cases: Kolkata, Mumbai, Bengaluru", 3], ["CAG 2024 evidence", 2], ["Tricity problems: no single plan, metro cost", 4], ["Route B: Art 252 inter-State MPC", 3]]}, {"q": "Write short notes on (i) Gram Panchayat Development Plan (ii) SAGY vs MPLADS.", "ref": "S6(i) + P5", "kp": [["GPDP basis and steps", 4], ["GPDP problems", 3], ["Hook: money without plan / plan without money", 2], ["SAGY vs MPLADS table", 5], ["Cases and E-CER", 3], ["Pairing recommendation", 3]]}, {"q": "Explain Friedmann's core–periphery model with its stages and types of regions. Apply it to the Chandigarh region.", "ref": "P6", "kp": [["Definition and roots (Myrdal, Hirschman)", 3], ["Four stages with diagram", 5], ["CURD region types", 4], ["E-CER at Stage 3: hub, ring, perimeter", 4], ["Critique and policy", 4]]}]};
+const UNITS=["All","1 Regions","2 Settlements","3 Spatial models","4 Regional economy","5 Rural planning","6 Institutions","7 Land"];
+const TL=[["1952","Community Development Programme (2 Oct); NES 1953",1],["1957","Balwantrai Mehta: three-tier Panchayati Raj (Nagaur 1959)",0],["1966","Green Revolution (HYVP)",0],["1974","Tribal Sub-Plan with ITDPs; Minimum Needs Programme",0],["1978","IRDP (all blocks 2 Oct 1980), TRYSEM, DWCRA",1],["1989","Jawahar Rozgar Yojana",1],["1992","73rd and 74th Amendments",0],["2000","PMGSY (25 Dec)",0],["2005","NREGA (in force 2 Feb 2006)",1],["2014","SAGY (11 Oct)",0],["2016","Rurban Mission (21 Feb); PMAY-G",1]];
+const RANK=[["Chandigarh",1055450],["Panchkula",210175],["Mohali",176152],["Zirakpur",95553],["Kharar",74460],["Kalka",34314]];
+const GAP=[0,0,1,2,4,8].map(d=>d*864e5);
+const KEY="pr-recall-v1";
+let store={};
+try{store=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){store={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let unit=0,mode="cards",tts=null;
+const box=id=>(store[id]&&store[id].b)||1;
+const isDue=id=>{const s=store[id];return !s||Date.now()-s.t>=GAP[s.b]};
+const inUnit=u=>unit===0||u===unit;
+function mark(id,ok){const b=box(id);store[id]={b:ok?Math.min(5,(store[id]?b+1:2)):1,t:Date.now()};save()}
+
+$("units").innerHTML=UNITS.map((u,i)=>`<button class="chip" data-u="${i}" aria-pressed="${i===0}">${esc(u)}</button>`).join("");
+$("units").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;unit=+b.dataset.u;for(const c of $("units").children)c.setAttribute("aria-pressed",c===b);startCards(false);startBlanks();newQuick()});
+for(const m of ["cards","blanks","mock","maps"])$("t-"+m).addEventListener("click",()=>{mode=m;for(const x of ["cards","blanks","mock","maps"]){$("t-"+x).setAttribute("aria-selected",x===m);$("v-"+x).hidden=x!==m}$("units").hidden=m==="maps"||m==="mock";try{if(location.hash!=="#"+m)history.replaceState(null,"","#"+m)}catch(e){}});
+function fromHash(){const m=/^#(cards|blanks|mock|maps)$/.exec(location.hash);if(m&&m[1]!==mode)$("t-"+m[1]).click()}
+window.addEventListener("hashchange",fromHash);
+
+let q=[],cur=null;
+function startCards(all){q=CARDS.map((c,i)=>({...c,id:"c"+i})).filter(c=>inUnit(c.u)&&(all||isDue(c.id)));q=shuffle(q).sort((a,b)=>box(a.id)-box(b.id));showCard();drawBox()}
+function showCard(){cur=q.shift()||null;$("c-a").hidden=true;$("c-back").hidden=true;$("c-done").hidden=!!cur;$("c-front").hidden=!cur;
+ if(!cur){$("c-q").textContent="All caught up.";$("c-unit").textContent=UNITS[unit];$("c-box").textContent="";return}
+ $("c-q").textContent=cur.f;$("c-a").textContent=cur.b;$("c-unit").textContent="Unit "+UNITS[cur.u];$("c-box").textContent=box(cur.id)}
+$("c-show").addEventListener("click",()=>{$("c-a").hidden=false;$("c-front").hidden=true;$("c-back").hidden=false;$("c-got").focus()});
+$("c-got").addEventListener("click",()=>{mark(cur.id,true);showCard();drawBox()});
+$("c-miss").addEventListener("click",()=>{mark(cur.id,false);q.splice(Math.min(3,q.length),0,cur);showCard();drawBox()});
+$("c-more").addEventListener("click",()=>startCards(true));
+function drawBox(){const ids=CARDS.map((c,i)=>({u:c.u,id:"c"+i})).filter(c=>inUnit(c.u));const n=[0,0,0,0,0,0];let due=0;for(const c of ids){n[box(c.id)]++;if(isDue(c.id))due++}
+ $("due").textContent=due;const mx=Math.max(1,...n);$("drawers").innerHTML=[1,2,3,4,5].map(b=>`<div class="drawer"><span>Drawer ${b}${b===5?" (known)":""}</span><div class="bar"><i style="width:${n[b]/mx*100}%"></i></div><span class="num">${n[b]}</span></div>`).join("")}
+$("reset").addEventListener("click",()=>{$("reset-ask").hidden=false});
+$("reset-no").addEventListener("click",()=>{$("reset-ask").hidden=true});
+$("reset-yes").addEventListener("click",()=>{store={};save();$("reset-ask").hidden=true;startCards(false);startBlanks()});
+
+const norm=s=>String(s).toLowerCase().replace(/\([^)]*\)/g," ").replace(/[^a-z0-9.%]+/g," ").trim();
+const STOP=new Set(["the","and","of","by","or","a","an","to","in","on","for","its"]);
+function judge(inp,ans){const have=new Set(norm(inp).split(" "));return ans.split(";").every(part=>part.split("/").some(alt=>{const t=norm(alt).split(" ").filter(w=>w&&!STOP.has(w));if(!t.length)return true;const hit=t.filter(w=>have.has(w)||[...have].some(h=>h.length>3&&(h.startsWith(w.slice(0,5))||w.startsWith(h.slice(0,5))))).length;return hit/t.length>=0.6}))}
+let bq=[],bcur=null,right=0,done=0,misses=[];
+function startBlanks(){bq=shuffle(BLANKS.map((b,i)=>({...b,id:"b"+i})).filter(b=>inUnit(b.u)));bq.sort((a,b)=>(isDue(b.id)?1:0)-(isDue(a.id)?1:0));right=0;done=0;misses=[];showBlank()}
+function showBlank(){bcur=bq.shift()||null;$("b-a").hidden=true;$("b-mark").hidden=true;$("b-in").value="";$("b-score").textContent=right+"/"+done;
+ $("b-misses").innerHTML=misses.length?"<p class='note'>Missed this round:</p>"+misses.map(m=>`<p class="note"><b>${esc(m.a)}</b> for: ${esc(m.q)}</p>`).join(""):"";
+ if(!bcur){$("b-q").textContent=done?"Round finished. Change unit or reload for a new round.":"No questions in this unit.";$("b-form").hidden=true;$("b-unit").textContent="";$("b-src").textContent="";return}
+ $("b-form").hidden=false;$("b-q").textContent=bcur.q;$("b-unit").textContent="Unit "+UNITS[bcur.u];$("b-src").textContent=bcur.s==="beyond"?"beyond the report":bcur.s}
+$("b-form").addEventListener("submit",e=>{e.preventDefault();if(!bcur)return;const ok=judge($("b-in").value,bcur.a);$("b-a").hidden=false;$("b-a").innerHTML=`<span class="${ok?"ok":"bad"}">${ok?"Looks right.":"Not quite."}</span> Answer: <b>${esc(bcur.a)}</b>`;$("b-mark").hidden=false;$("b-form").hidden=true;(ok?$("b-right"):$("b-wrong")).focus()});
+$("b-right").addEventListener("click",()=>{mark(bcur.id,true);right++;done++;showBlank()});
+$("b-wrong").addEventListener("click",()=>{mark(bcur.id,false);done++;misses.push(bcur);bq.push(bcur);showBlank()});
+
+let quiz=[];
+function newQuick(){const pool=BLANKS.filter(b=>inUnit(b.u));quiz=shuffle(pool.slice()).slice(0,10);$("q-score").textContent="";
+ $("q-list").innerHTML=quiz.map((b,i)=>`<li><div>${esc(b.q)}</div><input type="text" id="q-${i}" autocomplete="off" aria-label="Answer ${i+1}"><div class="note" id="q-r${i}"></div></li>`).join("")}
+$("q-new").addEventListener("click",newQuick);
+$("q-form").addEventListener("submit",e=>{e.preventDefault();let s=0;quiz.forEach((b,i)=>{const ok=judge($("q-"+i).value,b.a);if(ok)s++;$("q-r"+i).innerHTML=`<span class="${ok?"ok":"bad"}">${ok?"Right":"Answer"}:</span> ${esc(b.a)}`});$("q-score").textContent=s+"/"+quiz.length});
+
+/* exam simulator */
+let pk="pred",picked=new Set(),ticks={},timer=null,end=0;
+function drawPaper(){const P=PAPERS[pk];$("m-list").innerHTML=P.map((x,i)=>{const on=picked.has(i);return `<li class="qitem${on?" pick":""}"><input type="checkbox" data-i="${i}" ${on?"checked":""} aria-label="Pick question ${i+1}"><div><b>Q${i+1}.</b> ${esc(x.q)} <span class="pill">${esc(x.ref)}</span></div>${on?`<details class="kp"><summary>Checklist (tick what you wrote)</summary>${x.kp.map((k,j)=>`<label><input type="checkbox" data-t="${i}-${j}" ${ticks[i+"-"+j]?"checked":""}> ${esc(k[0])} <b>(${k[1]})</b></label>`).join("")}</details>`:""}</li>`}).join("");
+ $("m-go").disabled=picked.size!==5||!!timer;$("m-hint").textContent=picked.size===5?"Ready. About 34 minutes per answer.":"Picked "+picked.size+" of 5.";score()}
+function score(){const P=PAPERS[pk];let s=0;for(const k in ticks){if(!ticks[k])continue;const [i,j]=k.split("-").map(Number);if(picked.has(i)&&P[i])s+=P[i].kp[j][1]}$("m-score").textContent=s+"/100"}
+$("m-list").addEventListener("change",e=>{const t=e.target;if(t.dataset.i!==undefined){const i=+t.dataset.i;if(t.checked){if(picked.size>=5){t.checked=false;return}picked.add(i)}else picked.delete(i);drawPaper()}else if(t.dataset.t){ticks[t.dataset.t]=t.checked;score()}});
+function setPaper(k){pk=k;picked=new Set();ticks={};$("p-pred").setAttribute("aria-pressed",k==="pred");$("p-2024").setAttribute("aria-pressed",k==="y2024");drawPaper()}
+$("p-pred").addEventListener("click",()=>setPaper("pred"));$("p-2024").addEventListener("click",()=>setPaper("y2024"));
+function fmt(ms){ms=Math.max(0,ms);const s=Math.floor(ms/1000);return Math.floor(s/3600)+":"+String(Math.floor(s/60)%60).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function tick(){const left=end-Date.now();$("m-time").textContent=fmt(left);const usedQ=Math.floor((3*3600e3-left)/(34*60e3));$("m-hint").textContent=left<=0?"Time is up. Put your pen down and mark your answers.":"You should be on answer "+Math.min(5,usedQ+1)+" of 5.";if(left<=0){clearInterval(timer);timer=null;$("m-stop").hidden=true}}
+$("m-go").addEventListener("click",()=>{end=Date.now()+3*3600e3;timer=setInterval(tick,1000);tick();$("m-go").disabled=true;$("m-stop").hidden=false});
+$("m-stop").addEventListener("click",()=>{clearInterval(timer);timer=null;$("m-stop").hidden=true;$("m-go").disabled=picked.size!==5;$("m-hint").textContent="Clock stopped at "+$("m-time").textContent+" left."});
+
+/* maps */
+$("tl").innerHTML=TL.map(t=>`<li class="${t[2]?"key":""}"><b>${esc(t[0])}</b><span>${esc(t[1])}</span></li>`).join("");
+const mx=RANK[0][1];$("rank").innerHTML=RANK.map((r,i)=>{const exp=mx/(i+1);return `<div class="meter"><span>${i+1}. ${esc(r[0])}</span><div><div class="bar" style="height:12px;margin-bottom:3px"><i style="width:${r[1]/mx*100}%"></i></div><div class="bar" style="height:8px"><i style="width:${exp/mx*100}%;background:var(--rule)"></i></div></div><span class="num">${i?(r[1]/exp).toFixed(2)+"×":"P1"}</span></div>`}).join("");
+function hexPts(cx,cy,r,rot){let p=[];for(let k=0;k<6;k++){const a=Math.PI/3*k+(rot||0);p.push([cx+r*Math.cos(a),cy+r*Math.sin(a)])}return p}
+const poly=(pts,cls)=>`<polygon points="${pts.map(p=>p.map(v=>v.toFixed(1)).join(",")).join(" ")}" ${cls}/>`;
+const KN={3:["Marketing principle","Lower centres sit on the six corners. Each corner is shared by 3 higher centres, so each counts 1/3.","K = 1 + 6 × 1/3 = 3","Centres per order: 1, 2, 6, 18, 54. E-CER overall K = 2.73."],4:["Transport principle","Lower centres sit at the middle of each side, on the straight roads between higher centres. Each is shared by 2.","K = 1 + 6 × 1/2 = 4","Centres per order: 1, 3, 12, 48. E-CER: K = 4.5 step along NH5, NH7, NH152."],7:["Administrative principle","Lower centres sit fully inside the higher centre's hexagon, so none is shared and control is clean.","K = 1 + 6 × 1 = 7","Centres per order: 1, 6, 42, 294. E-CER: K = 7 fits nowhere."]};
+function drawHex(k){const R=110,c=150;let s=poly(hexPts(c,c,R,Math.PI/6),'fill="none" stroke="currentColor" stroke-width="2.5"');let pts;
+ if(k===3)pts=hexPts(c,c,R,Math.PI/6);else if(k===4)pts=hexPts(c,c,R*Math.cos(Math.PI/6),0);else pts=hexPts(c,c,R*0.55,Math.PI/6);
+ const r2=k===3?R/Math.sqrt(3):k===4?R/2:R*0.3;
+ s+=poly(hexPts(c,c,r2,k===3?0:Math.PI/6),'fill="var(--tint)" stroke="var(--soft)" stroke-width="1.2"');
+ for(const p of pts){s+=poly(hexPts(p[0],p[1],r2,k===3?0:Math.PI/6),'fill="none" stroke="var(--soft)" stroke-width="1.2" stroke-dasharray="4 3"');}
+ for(const p of pts)s+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="7" fill="var(--brick)"/>`;
+ s+=`<circle cx="${c}" cy="${c}" r="11" fill="currentColor"/>`;$("hex").innerHTML=s;const n=KN[k];$("hexnote").innerHTML=`<p><b>${n[0]}</b></p><p>${n[1]}</p><p><b>${n[2]}</b></p><p class="note">${n[3]}</p><p class="note">Black dot = higher-order centre. Red dots = lower-order centres. Dashed = their market areas.</p>`}
+document.querySelectorAll("[data-k]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-k]").forEach(x=>x.setAttribute("aria-pressed",x===b));drawHex(+b.dataset.k)}));
+drawHex(3);
+
+function speakCard(){if(!tts||!cur)return;const show=!$("c-a").hidden;tts.speak(show?cur.f+". "+cur.b:cur.f,{language:"en"}).catch(()=>{})}
+$("c-say").addEventListener("click",speakCard);$("c-say2").addEventListener("click",speakCard);
+$("read").addEventListener("click",()=>{if(!tts)return;const lines=CARDS.filter(c=>inUnit(c.u)).slice(0,40).map(c=>({text:c.f+" ... "+c.b,language:"en"}));tts.speak(lines).catch(()=>{})});
+if(!(window.claude&&window.claude.use)&&"speechSynthesis" in window){const pick=()=>{const vs=speechSynthesis.getVoices();return vs.find(v=>/en[-_]IN/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null};tts={speak(x,o){return new Promise(res=>{speechSynthesis.cancel();const arr=Array.isArray(x)?x.map(l=>l.text):[x];const v=pick();arr.forEach((s,i)=>{const u=new SpeechSynthesisUtterance(s);u.lang=v?v.lang:"en-IN";if(v)u.voice=v;u.rate=1;if(i===arr.length-1){u.onend=res;u.onerror=res}speechSynthesis.speak(u)})})}};for(const id of ["c-say","c-say2","read"])$(id).hidden=false}
+if(window.claude&&window.claude.use){window.claude.use("tts").then(t=>{if(!t)return;tts=t;for(const id of ["c-say","c-say2","read"])$(id).hidden=false}).catch(()=>{})}
+
+startCards(false);startBlanks();newQuick();drawPaper();fromHash();
+}
+</script>
+</body>
+</html>
