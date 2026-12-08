@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study hub · Impact Assessment</title><meta name="description" content="Free study hub for Impact Assessment Techniques (BPE 7.5, SPA Delhi): 10-day plan, notes for all 28 topics, solved 2024 paper, predicted 2026 questions, videos and a recall trainer."><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@600&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/site.css"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><meta name="theme-color" content="#ffd23f"><script src="../assets/hls.min.js"></script><script src="../assets/plv.js"></script>
+<style>
+/* VOICE: a calm study companion, plain and exact.
+   IDEA: the front desk of the subject: what to do today, then every resource and every topic one tap away.
+   COLOUR and TYPE: the videos' stone ground, ink and brick red, one colour per unit; system sans.
+   LAYOUT: today card and 10-day strip, then exam pattern and routine, then resources, then the 28-topic index. */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#151311);--card:light-dark(#fff,#211e1b);--ink:light-dark(#141210,#ece8e2);--mute:light-dark(#5b554e,#a59d93);--brick:light-dark(#c8371e,#ef6a4f);--soft:light-dark(#fff6f3,#33201b);--line:light-dark(#d4cfc7,#38332e);--ochre:#e0a43a;
+ --u1:#2f6f9f;--u2:#c8371e;--u3:#7a4fa3;--u4:#2f8a62;--u5:#b7791f;--u6:#0f7d86;--u7:#8a5a3c;--u0:#6b665f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Noto Sans','Segoe UI',system-ui,sans-serif;overflow-x:clip}
+a{color:var(--brick)}
+.band{padding:clamp(18px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.kick{font-size:14px;color:var(--mute)}.kick b{color:var(--brick)}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:6px 0 10px;letter-spacing:-.5px}
+h2{font-size:26px;line-height:1.15;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 16px;max-width:72ch}
+.btn,button{font:inherit;font-size:15px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover,button:hover{border-color:var(--brick)}
+button.on{background:var(--brick);border-color:var(--brick);color:#fff}
+:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.today{background:var(--card);border-radius:16px;padding:20px 22px;border-left:8px solid var(--brick);display:grid;gap:6px}
+.today .d{font-size:14px;color:var(--mute)}
+.today h3{margin:0;font-size:24px;line-height:1.2}
+.today ul{margin:6px 0 0;padding-left:20px}
+.strip{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-top:14px}
+.day{border:0;background:var(--card);border-radius:10px;padding:8px 6px;min-height:78px;display:grid;align-content:start;gap:2px;text-align:center;border-top:6px solid var(--c,var(--u0));cursor:pointer}
+.day b{font-size:15px}.day span{font-size:12px;color:var(--mute);line-height:1.25}
+.day.mock{outline:2px dashed var(--brick);outline-offset:-4px}
+.day.now{box-shadow:0 0 0 3px var(--brick)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{background:var(--card);border-radius:14px;padding:16px 20px}
+.box h3{margin:0 0 8px;font-size:18px}
+.box table{width:100%;border-collapse:collapse;font-size:15px}
+.box td{padding:6px 4px;border-top:1px solid var(--line);vertical-align:top}
+.box td:first-child{font-weight:600;white-space:nowrap;padding-right:12px}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.rc{background:var(--card);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);display:grid;gap:4px;border:1px solid transparent}
+.rc:hover{border-color:var(--brick)}
+.rc b{font-size:17px}.rc span{font-size:14px;color:var(--mute)}
+.rc i{font-style:normal;font-size:12px;color:var(--brick);font-weight:700;letter-spacing:.4px;text-transform:uppercase}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+.tools input{font:inherit;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card);color:var(--ink);flex:1 1 220px}
+.tools select{font:inherit;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--card);color:var(--ink)}
+.tp{background:var(--card);border-radius:12px;margin-bottom:8px;border-left:6px solid var(--c)}
+.tp .hd{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;padding:10px 14px}
+.tp .id{font-weight:700;color:var(--c)}
+.tp h3{margin:0;font-size:16.5px;line-height:1.3}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tag{font-size:12.5px;border:1px solid var(--line);border-radius:20px;padding:1px 9px;color:var(--mute)}
+.tag.hot{border-color:var(--brick);color:var(--brick);font-weight:600}
+.panel{display:none;padding:0 14px 14px;gap:12px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.tp.open .panel{display:grid}
+.panel video{width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;display:block}
+.ytf iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;margin-top:8px;display:block}
+.panel .cap{font-size:13px;color:var(--mute);margin:4px 0 0}
+.links{display:grid;gap:6px;align-content:start}
+.links a{display:block;border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:14px;color:var(--ink);text-decoration:none;line-height:1.3}
+.links a:hover{border-color:var(--brick)}
+.links a b{color:#c4302b}
+.links a small{display:block;color:var(--mute);font-size:12.5px}
+.lh{font-size:13px;color:var(--mute);font-weight:600;margin:4px 0 0}
+.ticks{display:flex;gap:6px;align-items:center;font-size:14px}
+.ticks input{width:20px;height:20px}
+.note{font-size:14px;color:var(--mute);margin-top:14px;max-width:80ch}
+@media(max-width:820px){.two,.panel{grid-template-columns:1fr}.strip{grid-template-columns:repeat(5,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<nav class="plbar" aria-label="Site"><a class="plbrand" href="./"><b>IA</b><span>Impact Assessment</span></a><div class="pllinks"><a href="./" aria-current="page">Hub</a><a href="guide.html">Study guide</a><a href="papers.html">Papers</a><a href="trainer.html">Trainer</a><a href="videos/">Videos</a><a href="ask.html">Ask a doubt</a><a href="../">Planning Law I</a><a href="../regions/">Planning for Regions</a></div></nav>
+<header class="band"><div class="wrap">
+  <div class="kick">Impact Assessment Techniques · <b>BPE 7.5</b> · SPA Delhi</div>
+  <h1>Study hub</h1>
+  <p class="sub">Everything for the Impact Assessment Techniques exam in one place: today's plan, every resource, and all 28 topics with their videos, model answers and past-paper questions.</p>
+  <div class="quick" id="quick"></div>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="today" id="today"></div>
+  <div class="strip" id="strip" aria-label="Ten-day plan"></div>
+  <p class="note">Dashed days have a mock. Tap a day to see its plan. Reminders: flashcards 1:30 pm every day, mini-mocks 11:00 am on days 3 and 6, full mock 10:00 am on day 10 (Indian time).</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div class="box"><h3>The paper (December 2024 pattern)</h3><table>
+    <tr><td>Time</td><td>2 hours, 50 marks</td></tr>
+    <tr><td>Questions</td><td>6 on the paper; answer <b>any 4</b>; no compulsory question</td></tr>
+    <tr><td>Marks</td><td>12.5 each; Q6 is short notes, any two of four</td></tr>
+    <tr><td>Per answer</td><td>about 25 minutes, with a diagram and an Indian example</td></tr>
+    <tr><td>Every answer</td><td><b>DDPEC</b>: Define, Draw, Points, Example, Conclude</td></tr>
+  </table></div>
+  <div class="box"><h3>Daily routine</h3><table>
+    <tr><td>Morning</td><td>Watch the day's topic explainers (Watch buttons below)</td></tr>
+    <tr><td>Day</td><td>Read the unit tab in the study guide; write one answer by hand</td></tr>
+    <tr><td>11:00 am</td><td>Days 3 and 6: 55-minute mini-mock</td></tr>
+    <tr><td>1:30 pm</td><td>Recall Trainer: clear the due cards (20 min)</td></tr>
+    <tr><td>Day 10</td><td>10:00 am full mock: any 4 of 6, 2 hours, by hand</td></tr>
+  </table></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Resources</h2>
+  <p class="sub">Each opens in a new tab.</p>
+  <div class="res" id="res"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>All 28 topics</h2>
+  <p class="sub">Tap a topic to watch its explainer and see where it lives in the study guide and the papers doc. Ticks are saved on this phone.</p>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search topics, e.g. scoping, heat map, audit" aria-label="Search topics">
+    <select id="fu" aria-label="Unit"><option value="">All units</option></select>
+    <button type="button" id="fh">Very high only</button>
+    <button type="button" id="fa">Asked in 2024</button>
+  </div>
+  <div id="list"></div>
+  <p class="note">Topic T28 (Social Impact Assessment under the 2013 land acquisition law) is not in the class modules, but the 2024 paper asked it, so it is kept and marked Beyond modules. Videos are our own narrated explainers (Indian-English voice); YouTube picks open on YouTube.</p>
+</div></section>
+
+<script>
+{
+const D = {"res": {"guide": "guide.html", "papers": "papers.html", "trainer": "trainer.html", "videos": "videos/", "notion": "https://app.notion.com/p/4300074553f0818f9f93d8e698b8bc1c", "drive": "https://drive.google.com/drive/folders/1c0Ea99DTCvijzaC7ITN6YJB4A5kL3-t1", "site": "../"}, "cards": [{"kind": "Read", "t": "Study guide", "d": "7 unit tabs, 28 topics, Draw-this diagrams, recall bank", "url": "guide.html"}, {"kind": "Practise", "t": "Solved 2024 paper and predicted 2026 questions", "d": "Likelihood table, S1-S6 solved, P1-P12 model answers, mock paper", "url": "papers.html"}, {"kind": "Recall", "t": "Recall Trainer", "d": "157 flashcards, 87 quick-fire blanks, exam simulator (pick 4 of 6), maps", "url": "trainer.html"}, {"kind": "Watch", "t": "Videos", "d": "41-minute one-shot in 9 parts and 28 topic explainers, with YouTube picks", "url": "videos/"}, {"kind": "Track", "t": "Notion revision tracker", "d": "28 topics by plan day: watched, blurted, flashcards, answer written (private: opens only for the owner)", "url": "https://app.notion.com/p/4300074553f0818f9f93d8e698b8bc1c"}, {"kind": "Remind", "t": "Phone reminders (.ics)", "d": "13 calendar reminders for the 10-day plan: tap to add them to your phone calendar", "url": "impact-assessment-revision.ics"}, {"kind": "Ask", "t": "NotebookLM source pack", "d": "Google Docs for NotebookLM: modules, guide, papers, scripts, video prompts (private: opens only for the owner)", "url": "https://drive.google.com/drive/folders/1c0Ea99DTCvijzaC7ITN6YJB4A5kL3-t1"}, {"kind": "Other subjects", "t": "Planning Law I hub", "d": "Planning Legislation I and Planning for Regions on this same website", "url": "../"}], "start": "2026-12-09", "days": [{"n": 1, "date": "Wed 9 Dec", "u": 1, "unit": "Unit 1 Foundations (T01-T04)", "short": "Unit 1", "task": "Read Start here: exam pattern, topic map, predictions", "mock": ""}, {"n": 2, "date": "Thu 10 Dec", "u": 2, "unit": "Unit 2 Law and process, part 1 (T05-T07)", "short": "Unit 2", "task": "Review Unit 1 cards; draw the A/B1/B2 tree from memory", "mock": ""}, {"n": 3, "date": "Fri 11 Dec", "u": 2, "unit": "Unit 2 Law and process, part 2 (T08-T10)", "short": "Unit 2", "task": "Mini-mock: write S3 and P1 (55 min)", "mock": "11:00 am mini-mock (55 min)"}, {"n": 4, "date": "Sat 12 Dec", "u": 3, "unit": "Unit 3 Data and GIS (T11-T14)", "short": "Unit 3", "task": "Review Unit 2 cards; draw the asymmetric buffer from memory", "mock": ""}, {"n": 5, "date": "Sun 13 Dec", "u": 4, "unit": "Unit 4 Methods, part 1 (T15-T17)", "short": "Unit 4", "task": "Review Unit 3 cards; draw a checklist and a matrix cell", "mock": ""}, {"n": 6, "date": "Mon 14 Dec", "u": 4, "unit": "Unit 4 Methods, part 2 (T18-T19) and Unit 7 SIA (T28)", "short": "Unit 4", "task": "Mini-mock: write P2 and the S6(b) + S6(c) short notes (55 min)", "mock": "11:00 am mini-mock (55 min)"}, {"n": 7, "date": "Tue 15 Dec", "u": 5, "unit": "Unit 5 Risk and EMP (T20-T23)", "short": "Unit 5", "task": "Review Units 3-4 cards; draw the heat map and the mitigation pyramid", "mock": ""}, {"n": 8, "date": "Wed 16 Dec", "u": 6, "unit": "Unit 6 Monitoring and audit (T24-T27)", "short": "Unit 6", "task": "Review Unit 5 cards; write the P11 short notes (a) to (f) once", "mock": ""}, {"n": 9, "date": "Thu 17 Dec", "u": 0, "unit": "No new unit: weak topics", "short": "Weak topics", "task": "Watch the one-shot video; redo missed cards; read P11 (g) to (l)", "mock": ""}, {"n": 10, "date": "Fri 18 Dec", "u": 0, "unit": "No new unit", "short": "Full mock", "task": "Full mock: Mock paper tab, any 4 of 6, 2 hours, by hand; then the Predictions tab", "mock": "10:00 am full mock (2 hours)"}], "units": [{"n": 1, "name": "Foundations"}, {"n": 2, "name": "Law and process"}, {"n": 3, "name": "Data and GIS"}, {"n": 4, "name": "Methods"}, {"n": 5, "name": "Risk and EMP"}, {"n": 6, "name": "Monitoring and audit"}, {"n": 7, "name": "SIA"}], "topics": [{"id": "T01", "title": "Impact assessment: meaning and the development paradigm", "short": "Impact assessment: meaning", "u": 1, "pri": "Medium", "asked": "", "day": 1, "beyond": false, "tab": "1 Foundations", "model": "Guide T01", "modelTab": "Study guide, tab 1 Foundations", "part": 1, "s": 7.2, "e": 81.0, "yt": [["RWtT0EfhNsE", "Environmental impact assessments: identifying relevant issues and concerns", "Inter-American Development Bank", "4:16"], ["aznhAlo8rJo", "Environmental Impact Assessment (EIA): The Key to Sustainable Development", "Civilex", "3:08"]], "keys": "Environmental impact assessments: identifying relevant issues and concerns Environmental Impact Assessment (EIA): The Key to Sustainable Development Impact assessment: meaning"}, {"id": "T02", "title": "The IA family: EIA, SIA, HIA, GIA, CIA, SEA and ESG", "short": "The IA family", "u": 1, "pri": "High", "asked": "", "day": 1, "beyond": false, "tab": "1 Foundations", "model": "S2, P11(l)", "modelTab": "Papers doc, tab \"Dec 2024 solved\" (S) and \"Predicted 2026\" (P)", "part": 1, "s": 81.0, "e": 142.8, "yt": [["UDWRJxc2_II", "What is Social Impact Assessment?", "iaiachannel", "2:26"], ["t9THc9-5CeM", "Cumulative Impact Assessment", "iaiachannel", "14:47"], ["uis2x71CSe8", "Strategic Environmental Assessment for planning", "Netherlands Commission for Environmental Assessment (NCEA)", "1:33"]], "keys": "What is Social Impact Assessment? Cumulative Impact Assessment Strategic Environmental Assessment for planning The IA family"}, {"id": "T03", "title": "EIA: definition, objectives and how it became mandatory (world and India)", "short": "EIA and its evolution", "u": 1, "pri": "Very high", "asked": "Q1", "day": 1, "beyond": false, "tab": "1 Foundations", "model": "S1, P8", "modelTab": "Papers doc, tab \"Dec 2024 solved\" (S) and \"Predicted 2026\" (P)", "part": 1, "s": 142.8, "e": 247.5, "yt": [["RGU7Tr6gGe0", "Evolution of EIA & Environmental Clearance in India: A Comprehensive Guide", "Engineering with Mindfulness", "19:49"], ["E5YQ0ZvA-rQ", "What is the National Environmental Policy Act (NEPA)?", "E&E News by POLITICO", "2:54"], ["GyyyKMH-NhI", "Lecture 9: EIA Origin in USA and World-Wide Development", "IIT Roorkee July 2018", "33:04"]], "keys": "Evolution of EIA & Environmental Clearance in India: A Comprehensive Guide What is the National Environmental Policy Act (NEPA)? Lecture 9: EIA Origin in USA and World-Wide Development EIA and its evolution"}, {"id": "T04", "title": "Role of EIA and SIA in planning and decision-making; current debates", "short": "Role of EIA and SIA; current debates", "u": 1, "pri": "High", "asked": "Q2", "day": 1, "beyond": false, "tab": "1 Foundations", "model": "S2, P9, P12", "modelTab": "Papers doc, tab \"Dec 2024 solved\" (S) and \"Predicted 2026\" (P)", "part": 1, "s": 247.5, "e": 331.6, "yt": [["RFplsBRmUAY", "Environmental Impact Assessment - MINDMAP", "Drishti IAS : English", "8:34"], ["Uxh3MxOvDIs", "What is EIA and why is India's new EIA draft problematic?", "The Hindu", "3:08"]], "keys": "Environmental Impact Assessment - MINDMAP What is EIA and why is India's new EIA draft problematic? Role of EIA and SIA; current debates"}, {"id": "T05", "title": "Legal framework: EP Act 1986 to the 2026 amendment", "short": "Legal framework", "u": 2, "pri": "High", "asked": "(part of Q1)", "day": 2, "beyond": false, "tab": "2 Law and process", "model": "S1, P8", "modelTab": "Papers doc, tab \"Dec 2024 solved\" (S) and \"Predicted 2026\" (P)", "part": 2, "s": 11.0, "e": 65.4, "yt": [["t9l4AcipWWs", "EIA Notification 2006 (Amendments till 2025): Background, Objectives", "ENVT NEWS", "20:17"], ["N996KaG9BYc", "Let's Know About the Environment Protection Act, 1986 in 10 Minutes", "Sleepy Classes - Govt. Jobs & CUET", "6:33"]], "keys": "EIA Notification 2006 (Amendments till 2025): Background, Objectives Let's Know About the Environment Protection Act, 1986 in 10 Minutes Legal framework"}, {"id": "T06", "title": "Screening and categories A, B1 and B2; projects needing prior EC", "short": "Categories A, B1 and B2", "u": 2, "pri": "Very high", "asked": "Q3", "day": 2, "beyond": false, "tab": "2 Law and process", "model": "S3, P1", "modelTab": "Papers doc, tab \"Dec 2024 solved\" (S) and \"Predicted 2026\" (P)", "part": 2, "s": 65.4, "e": 142.5, "yt": [["zjZHsAE0D0M", "Environmental Impact Assessment (EIA) for UPSC IAS", "Sleepy Classes IAS", "29:50"], ["SGrxtXIzn5E", "EIA Notification 2006: categorization and Schedules", "EIA PRACTITIONER", "8:37"]], "keys": "Environmental Impact Assessment (EIA) for UPSC IAS EIA Notification 2006: categorization and Schedules Categories A, B1 and B2"}, {"id": "T07", "title": "Regulatory authorities: MoEFCC, EAC, SEIAA, SEAC, SAEIA, SCEIA", "short": "Authorities: SEIAA, SAEIA, SCEIA", "u": 2, "pri": "Very high", "asked": "Q6(d)", "day": 2, "beyond": false, "tab": "2 Law and process", "model": "S6(d), P11(a)", "modelTab": "Papers doc, tab \"Dec 2024 solved\" (S) and \"Predicted 2026\" (P)", "part": 2, "s": 142.5, "e": 199.4, "yt": [["ihSXo-PVF4k", "EIA Approval Process: SEIAA, SEAC & EAC Explained", "SWMG UGC NET EVS", "37:01"], ["bcvbC4NHKXs", "Lec 15: EIA Process in India", "IIT Roorkee July 2018", "44:57"]], "keys": "EIA Approval Process: SEIAA, SEAC & EAC Explained Lec 15: EIA Process in India Authorities: SEIAA, SAEIA, SCEIA"}, {"id": "T08", "title": "The four stages: screening, scoping, public consultation, appraisal", "short": "The four stages", "u": 2, "pri": "Very high", "asked": "(part of Q3)", "day": 3, "beyond": false, "tab": "2 Law and process", "model": "P1, P11(c), P11(d)", "modelTab": "Papers doc, tab \"Predicted 2026\" (P)", "part": 2, "s": 199.4, "e": 249.4, "yt": [["qwY9ISRqGYc", "Environmental Impact Assessment | Public Hearing", "OOkul - UPSC & SSC Exams", "31:12"], ["r9pImohbrRA", "Stages in the Prior Environmental Clearance (EC) process", "EnviroEdu-Learn, Educate & Explore", "32:55"]], "keys": "Environmental Impact Assessment | Public Hearing Stages in the Prior Environmental Clearance (EC) process The four stages"}, {"id": "T09", "title": "EC validity, compliance, PARIVESH and recent amendments", "short": "EC validity, compliance, PARIVESH", "u": 2, "pri": "Very high", "asked": "Q6(a)", "day": 3, "beyond": false, "tab": "2 Law and process", "model": "S6(a), P11(b), P11(e)", "modelTab": "Papers doc, tab \"Dec 2024 solved\" (S) and \"Predicted 2026\" (P)", "part": 2, "s": 249.4, "e": 308.9, "yt": [["E8mWoWKXlFM", "Introduction to PARIVESH 2.0 Portal", "EnviroEdu-Learn, Educate & Explore", "9:53"], ["Ev9HIUbvTZE", "PARIVESH Scope will Expand | Single Window Portal for Environmental Clearance", "Pathfinder by Unacademy", "12:36"]], "keys": "Introduction to PARIVESH 2.0 Portal PARIVESH Scope will Expand | Single Window Portal for Environmental Clearance EC validity, compliance, PARIVESH"}, {"id": "T10", "title": "Gender Impact Assessment (GIA)", "short": "Gender Impact Assessment", "u": 2, "pri": "High", "asked": "", "day": 3, "beyond": false, "tab": "2 Law and process", "model": "P7", "modelTab": "Papers doc, tab \"Predicted 2026\" (P)", "part": 2, "s": 308.9, "e": 372.5, "yt": [["rdxWzJSGbS0", "Why are gender impact assessments important?", "Commission for Gender Equality Public Sector", "3:17"], ["nwKuyojj0cc", "How to do a gender impact assessment: case study", "Commission for Gender Equality Public Sector", "5:41"], ["uNgBpE9ayGk", "GBA+: Step by Step", "Women and Gender Equality Canada", "5:11"]], "keys": "Why are gender impact assessments important? How to do a gender impact assessment: case study GBA+: Step by Step Gender Impact Assessment"}, {"id": "T11", "title": "Baseline data: what to collect, from where, and how to keep it honest", "short": "Baseline data", "u": 3, "pri": "Very high", "asked": "Q4", "day": 4, "beyond": false, "tab": "3 Data and GIS", "model": "S4, P3", "modelTab": "Papers doc, tab \"Dec 2024 solved\" (S) and \"Predicted 2026\" (P)", "part": 3, "s": 7.5, "e": 132.5, "yt": [["rXJG2Fp2Nv0", "Importance of Baseline Study in the EIA process", "Corpbiz", "4:58"], ["2gjpNlvRTDg", "EIA Lecture 4 (Part 3/3) | Baseline Study", "Penn Carnice", "12:41"]], "keys": "Importance of Baseline Study in the EIA process EIA Lecture 4 (Part 3/3) | Baseline Study Baseline data"}, {"id": "T12", "title": "LULC mapping, change detection and why classifiers fail", "short": "LULC mapping", "u": 3, "pri": "High", "asked": "", "day": 4, "beyond": false, "tab": "3 Data and GIS", "model": "P3, P11(g)", "modelTab": "Papers doc, tab \"Predicted 2026\" (P)", "part": 3, "s": 132.5, "e": 194.0, "yt": [["2GwP0gggwsM", "Land Use & Land Cover Map using Supervised Classification in QGIS", "Dawn Of Geospatial World", "10:17"], ["sD_Og0-1FlE", "How to prepare Land Use & Land Cover using Unsupervised Classification", "Dawn Of Geospatial World", "4:29"], ["ymFvX9dDaLA", "Change Detection Analysis of Land use Land cover (LULC) Classification", "RS and GIS with Dr. Manoj", "36:03"]], "keys": "Land Use & Land Cover Map using Supervised Classification in QGIS How to prepare Land Use & Land Cover using Unsupervised Classification Change Detection Analysis of Land use Land cover (LULC) Classification LULC mapping"}, {"id": "T13", "title": "GIS overlay analysis: raster, vector, McHarg and WLC", "short": "GIS overlays and WLC", "u": 3, "pri": "Very high", "asked": "Q5", "day": 4, "beyond": false, "tab": "3 Data and GIS", "model": "S5, P3, P11(h)", "modelTab": "Papers doc, tab \"Dec 2024 solved\" (S) and \"Predicted 2026\" (P)", "part": 3, "s": 194.0, "e": 261.3, "yt": [["FDYQiWwZcUQ", "Ian McHarg's ecological approach to landscape planning", "Landscape Architecture", "6:10"], ["WN8--cCv8C8", "Land Suitability Analysis using ArcGIS Weighted Overlay", "GeoViz Plus", "13:47"], ["JAYptjSLdjE", "Landfill Site Selection by Weighted Overlay Technique in ArcGIS", "GIS & RS Solution", "21:18"]], "keys": "Ian McHarg's ecological approach to landscape planning Land Suitability Analysis using ArcGIS Weighted Overlay Landfill Site Selection by Weighted Overlay Technique in ArcGIS GIS overlays and WLC"}, {"id": "T14", "title": "Sensitivity analysis, risk zoning and asymmetric buffers", "short": "Risk zoning and buffers", "u": 3, "pri": "High", "asked": "", "day": 4, "beyond": false, "tab": "3 Data and GIS", "model": "P11(f)", "modelTab": "Papers doc, tab \"Predicted 2026\" (P)", "part": 3, "s": 261.3, "e": 312.2, "yt": [["rtDMxMq0lJc", "How to Create Buffer Zones Around Points, Lines, and Polygons in QGIS", "Madhuraj PK", "8:52"], ["t9THc9-5CeM", "Cumulative Impact Assessment", "iaiachannel", "14:47"]], "keys": "How to Create Buffer Zones Around Points, Lines, and Polygons in QGIS Cumulative Impact Assessment Risk zoning and buffers"}, {"id": "T15", "title": "Screening and scoping methods, rapid EIA and the three tool families", "short": "Screening methods and tool families", "u": 4, "pri": "High", "asked": "", "day": 5, "beyond": false, "tab": "4 Methods", "model": "P2", "modelTab": "Papers doc, tab \"Predicted 2026\" (P)", "part": 4, "s": 8.6, "e": 51.5, "yt": [["Pj9dtcZ7hZw", "ESIA process - step 1 - Screening", "Netherlands Commission for Environmental Assessment (NCEA)", "1:46"], ["YsEIvjLZ250", "EIA Screening Explained | Methods, Criteria & Common Errors", "Environeer", "12:32"], ["D9ndU56fAKo", "Screening & Scoping (EIA)", "FUNONOMICS", "21:40"]], "keys": "ESIA process - step 1 - Screening EIA Screening Explained | Methods, Criteria & Common Errors Screening & Scoping (EIA) Screening methods and tool families"}, {"id": "T16", "title": "Life Cycle Assessment (LCA)", "short": "Life Cycle Assessment", "u": 4, "pri": "High", "asked": "", "day": 5, "beyond": false, "tab": "4 Methods", "model": "P10", "modelTab": "Papers doc, tab \"Predicted 2026\" (P)", "part": 4, "s": 51.5, "e": 91.7, "yt": [["2s8wqa_lvoQ", "Life Cycle Assessment (LCA) For Beginners", "Ecochain LCA", "9:07"], ["FCtpHY5et2g", "The four steps of a life cycle assessment (LCA)", "SGS", "3:10"]], "keys": "Life Cycle Assessment (LCA) For Beginners The four steps of a life cycle assessment (LCA) Life Cycle Assessment"}, {"id": "T17", "title": "Checklists and matrices", "short": "Checklists and matrices", "u": 4, "pri": "Very high", "asked": "Q5", "day": 5, "beyond": false, "tab": "4 Methods", "model": "S5, P2", "modelTab": "Papers doc, tab \"Dec 2024 solved\" (S) and \"Predicted 2026\" (P)", "part": 4, "s": 91.7, "e": 159.2, "yt": [["0CUOSnb47dA", "Leopold Matrix: Environmental Impact Assessment - Magnitude & Importance", "Examrace", "8:17"], ["OcR1VDHAptw", "EIA Matrix Method & Leopold Matrix", "EVS Classroom", "10:54"], ["K9BbioSuLVk", "EIA Methods Explained | Ad-hoc, Checklist, Matrix, Network & More", "EVS Classroom", "42:35"]], "keys": "Leopold Matrix: Environmental Impact Assessment - Magnitude & Importance EIA Matrix Method & Leopold Matrix EIA Methods Explained | Ad-hoc, Checklist, Matrix, Network & More Checklists and matrices"}, {"id": "T18", "title": "Networks and map overlays", "short": "Networks and map overlays", "u": 4, "pri": "Very high", "asked": "Q5", "day": 6, "beyond": false, "tab": "4 Methods", "model": "S5, P2", "modelTab": "Papers doc, tab \"Dec 2024 solved\" (S) and \"Predicted 2026\" (P)", "part": 4, "s": 159.2, "e": 217.8, "yt": [["CCs458O2Yrs", "EIA Methodologies: Network Method", "EnviroEdu-Learn, Educate & Explore", "14:28"], ["6nuYDNjKZuQ", "EIA Methodologies: Overlay Method", "EnviroEdu-Learn, Educate & Explore", "6:17"]], "keys": "EIA Methodologies: Network Method EIA Methodologies: Overlay Method Networks and map overlays"}, {"id": "T19", "title": "Consultations, surveys, Delphi and other methods", "short": "Surveys and Delphi", "u": 4, "pri": "High", "asked": "", "day": 6, "beyond": false, "tab": "4 Methods", "model": "P10", "modelTab": "Papers doc, tab \"Predicted 2026\" (P)", "part": 4, "s": 217.8, "e": 269.0, "yt": [["FFfKOSTftcs", "Delphi Method Explained", "Dr. Mike Travis", "4:17"], ["ESxuo1CePZI", "What is Delphi Method | Explained in 2 min", "Productivity Guy", "2:36"]], "keys": "Delphi Method Explained What is Delphi Method | Explained in 2 min Surveys and Delphi"}, {"id": "T28", "title": "SIA under the 2013 land acquisition law: SIMP and the public hearing", "short": "SIA, SIMP and the public hearing", "u": 7, "pri": "High", "asked": "Q2, Q6(b), Q6(c)", "day": 6, "beyond": true, "tab": "7 SIA", "model": "S6(b), S6(c), P9", "modelTab": "Papers doc, tab \"Dec 2024 solved\" (S) and \"Predicted 2026\" (P)", "part": 7, "s": 12.5, "e": 116.7, "yt": [["9-OX0-bHE28", "Social Impact Assessment Made Easy | Land Acquisition Act, 2013 | Sections 4, 5", "ekta speaks (law)", "14:30"], ["_xGBKFTHFXc", "Land Acquisition Act 2013 | Procedure for land acquisition | Social Impact Assessment", "Know the law", "16:41"], ["GDLMsrH_D1Y", "Basic Primer on Social Impact Assessment (SIA)", "Assessments Tools", "5:53"]], "keys": "Social Impact Assessment Made Easy | Land Acquisition Act, 2013 | Sections 4, 5 Land Acquisition Act 2013 | Procedure for land acquisition | Social Impact Assessment Basic Primer on Social Impact Assessment (SIA) SIA, SIMP and the public hearing"}, {"id": "T20", "title": "Impact vs risk; direct, indirect and cumulative effects; ERA methodology", "short": "Impact vs risk; ERA method", "u": 5, "pri": "High", "asked": "", "day": 7, "beyond": false, "tab": "5 Risk and EMP", "model": "P5", "modelTab": "Papers doc, tab \"Predicted 2026\" (P)", "part": 5, "s": 12.9, "e": 106.8, "yt": [["kEinQtKEzwc", "What is environmental risk assessment?", "EFSA", "3:41"], ["NCPIgAcR2SI", "Environmental Risk Assessment and Management", "Graham Ashford", "41:40"]], "keys": "What is environmental risk assessment? Environmental Risk Assessment and Management Impact vs risk; ERA method"}, {"id": "T21", "title": "ERA tools: heat map, risk ranking, Monte Carlo", "short": "Heat map, risk ranking, Monte Carlo", "u": 5, "pri": "High", "asked": "", "day": 7, "beyond": false, "tab": "5 Risk and EMP", "model": "P5, P11(i)", "modelTab": "Papers doc, tab \"Predicted 2026\" (P)", "part": 5, "s": 106.8, "e": 193.9, "yt": [["-E-jfcoR2W0", "Risk and How to use a Risk Matrix", "Let's Learn Public Health", "5:29"], ["fXbm6wsmqQs", "Understanding the Risk Heat Map", "OneMinuteRiskManager", "2:12"], ["7TqhmX92P6U", "What is Monte Carlo Simulation?", "IBM Technology", "4:35"]], "keys": "Risk and How to use a Risk Matrix Understanding the Risk Heat Map What is Monte Carlo Simulation? Heat map, risk ranking, Monte Carlo"}, {"id": "T22", "title": "Environmental Management Plan (EMP)", "short": "Environmental Management Plan", "u": 5, "pri": "Very high", "asked": "", "day": 7, "beyond": false, "tab": "5 Risk and EMP", "model": "P4", "modelTab": "Papers doc, tab \"Predicted 2026\" (P)", "part": 5, "s": 193.9, "e": 267.3, "yt": [["Pk8GuAKZRHE", "Environmental Management Plan (EMP) and elements of EMP", "APIMM ENVIRONMENTAL WORLD", "8:00"], ["EQwKZY_CK8Q", "Environment Management Plan (EMP)", "Enterclimate", "7:37"]], "keys": "Environmental Management Plan (EMP) and elements of EMP Environment Management Plan (EMP) Environmental Management Plan"}, {"id": "T23", "title": "The mitigation hierarchy and mitigation objectives", "short": "Mitigation hierarchy", "u": 5, "pri": "Very high", "asked": "", "day": 7, "beyond": false, "tab": "5 Risk and EMP", "model": "P4, P11(j)", "modelTab": "Papers doc, tab \"Predicted 2026\" (P)", "part": 5, "s": 267.3, "e": 348.4, "yt": [["q2fkTa4g0oU", "What is the mitigation hierarchy?", "ICMM", "1:20"], ["3i84uu1JMBE", "The Mitigation Hierarchy Session 1", "Endangered Wildlife Trust", "18:17"]], "keys": "What is the mitigation hierarchy? The Mitigation Hierarchy Session 1 Mitigation hierarchy"}, {"id": "T24", "title": "EIA monitoring: types, goals, tools and indicators", "short": "EIA monitoring", "u": 6, "pri": "High", "asked": "", "day": 8, "beyond": false, "tab": "6 Monitoring and audit", "model": "P6", "modelTab": "Papers doc, tab \"Predicted 2026\" (P)", "part": 6, "s": 8.5, "e": 89.8, "yt": [["OEPf1Wewais", "EIA Lecture 9 | Environmental Monitoring and Audit", "Penn Carnice", "10:14"], ["AnpbGZllaaE", "Environmental Monitoring (EM)", "BioNetwork", "26:14"]], "keys": "EIA Lecture 9 | Environmental Monitoring and Audit Environmental Monitoring (EM) EIA monitoring"}, {"id": "T25", "title": "Baseline, compliance and impact monitoring (hydropower case)", "short": "Baseline, compliance, impact monitoring", "u": 6, "pri": "High", "asked": "", "day": 8, "beyond": false, "tab": "6 Monitoring and audit", "model": "P6", "modelTab": "Papers doc, tab \"Predicted 2026\" (P)", "part": 6, "s": 89.8, "e": 142.6, "yt": [["AphGTFJm2-M", "Environmental Clearance Post Project Monitoring", "Being Dharsh", "6:23"], ["6NrzThAObpM", "Monitoring and Auditing in Environmental Impact Assessment: Interview", "Observatorio de Politica Ambiental", "19:26"]], "keys": "Environmental Clearance Post Project Monitoring Monitoring and Auditing in Environmental Impact Assessment: Interview Baseline, compliance, impact monitoring"}, {"id": "T26", "title": "Environmental KPIs, ISO 14001 and reporting", "short": "KPIs and reporting", "u": 6, "pri": "Medium", "asked": "", "day": 8, "beyond": false, "tab": "6 Monitoring and audit", "model": "P6", "modelTab": "Papers doc, tab \"Predicted 2026\" (P)", "part": 6, "s": 142.6, "e": 178.9, "yt": [["jERk13d_v74", "Mastering ISO 14001: Environmental Management", "ISO", "6:32"], ["8qyqHtc4cOM", "ISO 14001 Aspects & Impacts Simplified", "AGF Consulting Group", "5:39"]], "keys": "Mastering ISO 14001: Environmental Management ISO 14001 Aspects & Impacts Simplified KPIs and reporting"}, {"id": "T27", "title": "Environmental auditing, reporting essentials and the EIA report", "short": "Auditing and the EIA report", "u": 6, "pri": "High", "asked": "", "day": 8, "beyond": false, "tab": "6 Monitoring and audit", "model": "P6, P11(k)", "modelTab": "Papers doc, tab \"Predicted 2026\" (P)", "part": 6, "s": 178.9, "e": 238.9, "yt": [["Ipsf6wXR7BI", "Environmental Audit", "EnviroVerse", "13:21"], ["MiZ9LdQo2h0", "Environmental Auditing 101: How Environmental Compliance Audits Work", "Bracewell LLP", "29:47"]], "keys": "Environmental Audit Environmental Auditing 101: How Environmental Compliance Audits Work Auditing and the EIA report"}], "hls": "videos/videos/part-{n}/index.m3u8", "poster": "videos/posters/", "embed": true};
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mmss = t => { t = Math.round(t); return Math.floor(t/60) + ':' + String(t%60).padStart(2,'0'); };
+const store = { get(k, d){ try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch(e) { return d; } }, set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} } };
+let done = store.get('iah-done', {});
+const R = D.res, ucol = u => `var(--u${u || 0})`;
+document.getElementById('quick').innerHTML = [['Study guide', R.guide], ['Videos', R.videos], ['Recall Trainer', R.trainer], ['Papers and predictions', R.papers]].map(([t, u]) => `<a class="btn" href="${u}" target="_blank" rel="noopener">${t}</a>`).join('');
+document.getElementById('res').innerHTML = D.cards.map(c => `<a class="rc" href="${esc(c.url)}" target="_blank" rel="noopener"><i>${esc(c.kind)}</i><b>${esc(c.t)}</b><span>${esc(c.d)}</span></a>`).join('');
+
+// plan
+const T0 = new Date(D.start + 'T00:00:00+05:30');
+const dayOf = () => Math.floor((Date.now() - T0.getTime()) / 864e5) + 1;
+let shown = Math.min(10, Math.max(1, dayOf()));
+function drawPlan(){
+  const now = dayOf();
+  document.getElementById('strip').innerHTML = D.days.map(d => `<button type="button" class="day${d.mock ? ' mock' : ''}${d.n === now ? ' now' : ''}" style="--c:${ucol(d.u)}" data-n="${d.n}" aria-pressed="${d.n === shown}"><b>Day ${d.n}</b><span>${esc(d.date)}</span><span>${esc(d.short)}</span></button>`).join('');
+  const d = D.days[shown - 1];
+  const lead = now < 1 ? `The plan starts ${esc(D.days[0].date)}. Here is day 1.` : now > 10 ? 'The 10-day plan is over. Keep clearing due cards and redo the mock paper until the exam.' : (shown === now ? 'Today' : 'Plan for');
+  const tl = D.topics.filter(t => t.day === d.n);
+  document.getElementById('today').innerHTML = `<div class="d">${lead} · Day ${d.n} of 10 · ${esc(d.date)}</div><h3>${esc(d.unit)}</h3>
+   <ul><li>${esc(d.task)}</li>${d.mock ? `<li><b>${esc(d.mock)}</b></li>` : ''}<li>1:30 pm: Recall Trainer due cards</li>
+   ${tl.length ? `<li>Topics: ${tl.map(t => `<a href="#${t.id.toLowerCase()}" data-open="${t.id}">${t.id} ${esc(t.short)}</a>`).join(', ')}</li>` : ''}</ul>`;
+}
+document.getElementById('strip').addEventListener('click', e => { const b = e.target.closest('.day'); if (b) { shown = +b.dataset.n; drawPlan(); } });
+document.getElementById('today').addEventListener('click', e => { const a = e.target.closest('[data-open]'); if (a) { e.preventDefault(); openTopic(a.dataset.open); } });
+
+// topics
+const fu = document.getElementById('fu');
+fu.innerHTML += D.units.map(u => `<option value="${u.n}">Unit ${u.n}: ${esc(u.name)}</option>`).join('');
+let fh = false, fa = false;
+function drawList(){
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  const out = D.topics.filter(t => (!fu.value || t.u === +fu.value) && (!fh || /very/i.test(t.pri)) && (!fa || t.asked) && (!q || (t.id + ' ' + t.title + ' ' + t.keys).toLowerCase().includes(q)));
+  document.getElementById('list').innerHTML = out.length ? out.map(t => `<article class="tp" id="${t.id.toLowerCase()}" style="--c:${ucol(t.u)}">
+    <div class="hd"><span class="id">${t.id}</span><div><h3>${esc(t.title)}</h3><div class="tags">
+      <span class="tag${/very/i.test(t.pri) ? ' hot' : ''}">${esc(t.pri)} priority</span>${t.asked ? `<span class="tag hot">2024: ${esc(t.asked)}</span>` : ''}<span class="tag">Day ${t.day}</span>${t.beyond ? '<span class="tag">Beyond modules</span>' : ''}</div></div>
+      <button type="button" data-t="${t.id}" aria-expanded="false">Watch</button></div>
+    <div class="panel"><div><video preload="none" controls playsinline poster="${D.poster || 'p/'}${t.id.toLowerCase()}.jpg" data-part="${t.part}" data-s="${t.s}" data-e="${t.e}"></video><div class="ytf"></div><p class="cap">Our explainer · ${mmss(t.e - t.s)} · from the one-shot, part ${t.part}. <a href="${esc(R.videos)}" target="_blank" rel="noopener">Open the videos page</a></p>
+      <label class="ticks"><input type="checkbox" data-done="${t.id}"${done[t.id] ? ' checked' : ''}> Done: watched, read and written</label></div>
+      <div class="links"><div class="lh">Read and practise</div>
+        <a href="${esc(R.guide)}" target="_blank" rel="noopener">Study guide: tab <b style="color:var(--brick)">${esc(t.tab)}</b><small>${t.id} section, with its Draw-this diagram</small></a>
+        ${t.model ? `<a href="${esc(/^Guide/.test(t.model) ? R.guide : R.papers)}" target="_blank" rel="noopener">Model answer: <b style="color:var(--brick)">${esc(t.model)}</b><small>${esc(t.modelTab)}</small></a>` : ''}
+        <a href="${esc(R.trainer)}#cards" target="_blank" rel="noopener">Recall Trainer flashcards<small>Filter by unit ${t.u}</small></a>
+        ${t.yt.length ? '<div class="lh">YouTube picks' + (D.embed ? ' (play here)' : '') + '</div>' + t.yt.map(y => D.embed
+          ? `<a href="https://www.youtube.com/watch?v=${encodeURIComponent(y[0])}" data-y="${esc(y[0])}" target="_blank" rel="noopener"><b>YouTube</b> ${esc(y[1])}<small>${esc(y[2])} · ${esc(y[3])} · tap to play here</small></a>`
+          : `<a href="https://www.youtube.com/watch?v=${encodeURIComponent(y[0])}" target="_blank" rel="noopener"><b>YouTube</b> ${esc(y[1])}<small>${esc(y[2])} · ${esc(y[3])}</small></a>`).join('') : ''}
+      </div></div></article>`).join('') : '<p class="sub">No topic matches.</p>';
+}
+function openTopic(id){
+  if (!document.getElementById(id.toLowerCase())) { fu.value = ''; fh = fa = false; document.getElementById('q').value = ''; syncBtns(); drawList(); }
+  const el = document.getElementById(id.toLowerCase()); if (!el) return;
+  toggle(el, true); el.scrollIntoView({behavior:'smooth', block:'start'});
+}
+function toggle(el, force){
+  const open = force ?? !el.classList.contains('open');
+  el.classList.toggle('open', open);
+  el.querySelector('[data-t]').setAttribute('aria-expanded', open);
+  el.querySelector('[data-t]').textContent = open ? 'Close' : 'Watch';
+  const v = el.querySelector('video');
+  if (open && !v.dataset.on) {
+    v.dataset.on = 1;
+    if (D.hls && window.PLV) PLV.attach(v, D.hls.replace('{n}', v.dataset.part), +v.dataset.s, +v.dataset.e, false);
+    else v.src = `o/part-${v.dataset.part}.mp4#t=${v.dataset.s},${v.dataset.e}`;
+  }
+  if (!open) { v.pause(); const f = el.querySelector('.ytf'); if (f) f.innerHTML = ''; }
+}
+function syncBtns(){ document.getElementById('fh').classList.toggle('on', fh); document.getElementById('fa').classList.toggle('on', fa); }
+document.getElementById('list').addEventListener('click', e => {
+  const y = e.target.closest('[data-y]');
+  if (y && D.embed) { e.preventDefault(); const p = y.closest('.tp'); p.querySelector('video').pause();
+    p.querySelector('.ytf').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(y.dataset.y)}?autoplay=1&rel=0" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`; return; }
+  const b = e.target.closest('[data-t]'); if (b) toggle(b.closest('.tp')); });
+document.getElementById('list').addEventListener('change', e => { const c = e.target.closest('[data-done]'); if (c) { done[c.dataset.done] = c.checked ? 1 : 0; store.set('iah-done', done); } });
+document.getElementById('q').addEventListener('input', drawList);
+fu.addEventListener('change', drawList);
+document.getElementById('fh').addEventListener('click', () => { fh = !fh; syncBtns(); drawList(); });
+document.getElementById('fa').addEventListener('click', () => { fa = !fa; syncBtns(); drawList(); });
+drawPlan(); drawList();
+const h = /^#(t\d\d)$/i.exec(location.hash); if (h) openTopic(h[1].toUpperCase());
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Impact Assessment Revision//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Impact Assessment revision
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VTIMEZONE
+TZID:Asia/Kolkata
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0530
+TZOFFSETTO:+0530
+TZNAME:IST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ia-2026-12-09-1330@impact-assessment-revision
+DTSTAMP:20261208T120000Z
+DTSTART;TZID=Asia/Kolkata:20261209T133000
+DTEND;TZID=Asia/Kolkata:20261209T135000
+SUMMARY:Flashcards: due cards (Impact Assessment)
+DESCRIPTION:Day 1 of 10. Open the Recall Trainer and clear only the cards 
+ that are due: https://vishal-k2.github.io/planning-law-hub/impact-assessm
+ ent/trainer.html\nToday's unit: Unit 1 Foundations (T01-T04). Also: Read 
+ Start here: exam pattern\, topic map\, predictions.\nStudy guide: https:/
+ /vishal-k2.github.io/planning-law-hub/impact-assessment/guide.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flashcards: due cards (Impact Assessment)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ia-2026-12-10-1330@impact-assessment-revision
+DTSTAMP:20261208T120000Z
+DTSTART;TZID=Asia/Kolkata:20261210T133000
+DTEND;TZID=Asia/Kolkata:20261210T135000
+SUMMARY:Flashcards: due cards (Impact Assessment)
+DESCRIPTION:Day 2 of 10. Open the Recall Trainer and clear only the cards 
+ that are due: https://vishal-k2.github.io/planning-law-hub/impact-assessm
+ ent/trainer.html\nToday's unit: Unit 2 Law and process\, part 1 (T05-T07)
+ . Also: Review Unit 1 cards\; draw the A/B1/B2 tree from memory.\nStudy g
+ uide: https://vishal-k2.github.io/planning-law-hub/impact-assessment/guid
+ e.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flashcards: due cards (Impact Assessment)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ia-2026-12-11-1330@impact-assessment-revision
+DTSTAMP:20261208T120000Z
+DTSTART;TZID=Asia/Kolkata:20261211T133000
+DTEND;TZID=Asia/Kolkata:20261211T135000
+SUMMARY:Flashcards: due cards (Impact Assessment)
+DESCRIPTION:Day 3 of 10. Open the Recall Trainer and clear only the cards 
+ that are due: https://vishal-k2.github.io/planning-law-hub/impact-assessm
+ ent/trainer.html\nToday's unit: Unit 2 Law and process\, part 2 (T08-T10)
+ . Also: Mini-mock: write S3 and P1 (55 min).\nStudy guide: https://vishal
+ -k2.github.io/planning-law-hub/impact-assessment/guide.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flashcards: due cards (Impact Assessment)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ia-2026-12-11-1100@impact-assessment-revision
+DTSTAMP:20261208T120000Z
+DTSTART;TZID=Asia/Kolkata:20261211T110000
+DTEND;TZID=Asia/Kolkata:20261211T115500
+SUMMARY:Mini-mock: two answers (Impact Assessment)
+DESCRIPTION:Mini-mock: write S3 and P1 (55 min). 25 minutes per answer. Mo
+ del answers: https://vishal-k2.github.io/planning-law-hub/impact-assessme
+ nt/papers.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mini-mock: two answers (Impact Assessment)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ia-2026-12-12-1330@impact-assessment-revision
+DTSTAMP:20261208T120000Z
+DTSTART;TZID=Asia/Kolkata:20261212T133000
+DTEND;TZID=Asia/Kolkata:20261212T135000
+SUMMARY:Flashcards: due cards (Impact Assessment)
+DESCRIPTION:Day 4 of 10. Open the Recall Trainer and clear only the cards 
+ that are due: https://vishal-k2.github.io/planning-law-hub/impact-assessm
+ ent/trainer.html\nToday's unit: Unit 3 Data and GIS (T11-T14). Also: Revi
+ ew Unit 2 cards\; draw the asymmetric buffer from memory.\nStudy guide: h
+ ttps://vishal-k2.github.io/planning-law-hub/impact-assessment/guide.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flashcards: due cards (Impact Assessment)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ia-2026-12-13-1330@impact-assessment-revision
+DTSTAMP:20261208T120000Z
+DTSTART;TZID=Asia/Kolkata:20261213T133000
+DTEND;TZID=Asia/Kolkata:20261213T135000
+SUMMARY:Flashcards: due cards (Impact Assessment)
+DESCRIPTION:Day 5 of 10. Open the Recall Trainer and clear only the cards 
+ that are due: https://vishal-k2.github.io/planning-law-hub/impact-assessm
+ ent/trainer.html\nToday's unit: Unit 4 Methods\, part 1 (T15-T17). Also: 
+ Review Unit 3 cards\; draw a checklist and a matrix cell.\nStudy guide: h
+ ttps://vishal-k2.github.io/planning-law-hub/impact-assessment/guide.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flashcards: due cards (Impact Assessment)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ia-2026-12-14-1330@impact-assessment-revision
+DTSTAMP:20261208T120000Z
+DTSTART;TZID=Asia/Kolkata:20261214T133000
+DTEND;TZID=Asia/Kolkata:20261214T135000
+SUMMARY:Flashcards: due cards (Impact Assessment)
+DESCRIPTION:Day 6 of 10. Open the Recall Trainer and clear only the cards 
+ that are due: https://vishal-k2.github.io/planning-law-hub/impact-assessm
+ ent/trainer.html\nToday's unit: Unit 4 Methods\, part 2 (T18-T19) and Uni
+ t 7 SIA (T28). Also: Mini-mock: write P2 and the S6(b) + S6(c) short note
+ s (55 min).\nStudy guide: https://vishal-k2.github.io/planning-law-hub/im
+ pact-assessment/guide.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flashcards: due cards (Impact Assessment)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ia-2026-12-14-1100@impact-assessment-revision
+DTSTAMP:20261208T120000Z
+DTSTART;TZID=Asia/Kolkata:20261214T110000
+DTEND;TZID=Asia/Kolkata:20261214T115500
+SUMMARY:Mini-mock: two answers (Impact Assessment)
+DESCRIPTION:Mini-mock: write P2 and the S6(b) + S6(c) short notes (55 min)
+ . 25 minutes per answer. Model answers: https://vishal-k2.github.io/plann
+ ing-law-hub/impact-assessment/papers.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mini-mock: two answers (Impact Assessment)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ia-2026-12-15-1330@impact-assessment-revision
+DTSTAMP:20261208T120000Z
+DTSTART;TZID=Asia/Kolkata:20261215T133000
+DTEND;TZID=Asia/Kolkata:20261215T135000
+SUMMARY:Flashcards: due cards (Impact Assessment)
+DESCRIPTION:Day 7 of 10. Open the Recall Trainer and clear only the cards 
+ that are due: https://vishal-k2.github.io/planning-law-hub/impact-assessm
+ ent/trainer.html\nToday's unit: Unit 5 Risk and EMP (T20-T23). Also: Revi
+ ew Units 3-4 cards\; draw the heat map and the mitigation pyramid.\nStudy
+  guide: https://vishal-k2.github.io/planning-law-hub/impact-assessment/gu
+ ide.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flashcards: due cards (Impact Assessment)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ia-2026-12-16-1330@impact-assessment-revision
+DTSTAMP:20261208T120000Z
+DTSTART;TZID=Asia/Kolkata:20261216T133000
+DTEND;TZID=Asia/Kolkata:20261216T135000
+SUMMARY:Flashcards: due cards (Impact Assessment)
+DESCRIPTION:Day 8 of 10. Open the Recall Trainer and clear only the cards 
+ that are due: https://vishal-k2.github.io/planning-law-hub/impact-assessm
+ ent/trainer.html\nToday's unit: Unit 6 Monitoring and audit (T24-T27). Al
+ so: Review Unit 5 cards\; write the P11 short notes (a) to (f) once.\nStu
+ dy guide: https://vishal-k2.github.io/planning-law-hub/impact-assessment/
+ guide.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flashcards: due cards (Impact Assessment)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ia-2026-12-17-1330@impact-assessment-revision
+DTSTAMP:20261208T120000Z
+DTSTART;TZID=Asia/Kolkata:20261217T133000
+DTEND;TZID=Asia/Kolkata:20261217T135000
+SUMMARY:Flashcards: due cards (Impact Assessment)
+DESCRIPTION:Day 9 of 10. Open the Recall Trainer and clear only the cards 
+ that are due: https://vishal-k2.github.io/planning-law-hub/impact-assessm
+ ent/trainer.html\nToday's unit: No new unit: weak topics. Also: Watch the
+  one-shot video\; redo missed cards\; read P11 (g) to (l).\nStudy guide: 
+ https://vishal-k2.github.io/planning-law-hub/impact-assessment/guide.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flashcards: due cards (Impact Assessment)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ia-2026-12-18-1330@impact-assessment-revision
+DTSTAMP:20261208T120000Z
+DTSTART;TZID=Asia/Kolkata:20261218T133000
+DTEND;TZID=Asia/Kolkata:20261218T135000
+SUMMARY:Flashcards: due cards (Impact Assessment)
+DESCRIPTION:Day 10 of 10. Open the Recall Trainer and clear only the cards
+  that are due: https://vishal-k2.github.io/planning-law-hub/impact-assess
+ ment/trainer.html\nToday's unit: No new unit. Also: Full mock: Mock paper
+  tab\, any 4 of 6\, 2 hours\, by hand\; then the Predictions tab.\nStudy 
+ guide: https://vishal-k2.github.io/planning-law-hub/impact-assessment/gui
+ de.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flashcards: due cards (Impact Assessment)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ia-2026-12-18-1000@impact-assessment-revision
+DTSTAMP:20261208T120000Z
+DTSTART;TZID=Asia/Kolkata:20261218T100000
+DTEND;TZID=Asia/Kolkata:20261218T120000
+SUMMARY:Full mock: any 4 of 6\, 2 hours (Impact Assessment)
+DESCRIPTION:Write the Mock paper tab by hand\, then mark with the checklis
+ ts: https://vishal-k2.github.io/planning-law-hub/impact-assessment/papers
+ .html\nOr use the exam simulator: https://vishal-k2.github.io/planning-la
+ w-hub/impact-assessment/trainer.html#mock
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Full mock: any 4 of 6\, 2 hours (Impact Assessment)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
