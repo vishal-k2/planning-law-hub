@@ -18,16 +18,19 @@ BEGIN:VEVENT
 UID:ia-2026-12-09-1330@impact-assessment-revision
 DTSTAMP:20261208T120000Z
 DTSTART;TZID=Asia/Kolkata:20261209T133000
-DTEND;TZID=Asia/Kolkata:20261209T135000
-SUMMARY:Flashcards: due cards (Impact Assessment)
+DTEND;TZID=Asia/Kolkata:20261209T135500
+SUMMARY:Flashcards and a match set (Impact Assessment)
 DESCRIPTION:Day 1 of 10. Open the Recall Trainer and clear only the cards 
  that are due: https://vishal-k2.github.io/planning-law-hub/impact-assessm
- ent/trainer.html\nToday's unit: Unit 1 Foundations (T01-T04). Also: Read 
- Start here: exam pattern\, topic map\, predictions.\nStudy guide: https:/
- /vishal-k2.github.io/planning-law-hub/impact-assessment/guide.html
+ ent/trainer.html\nThen Match set 5 (The IA family and abbreviations): htt
+ ps://vishal-k2.github.io/planning-law-hub/impact-assessment/trainer.html#
+ match\nToday's unit: Unit 1 Foundations (T01-T04). Also: Read Start here:
+  the 2026 pattern (8 questions\, any 5\, 10 marks each)\, topic map\, pre
+ dictions.\nStudy guide: https://vishal-k2.github.io/planning-law-hub/impa
+ ct-assessment/guide.html
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Flashcards: due cards (Impact Assessment)
+DESCRIPTION:Flashcards and a match set (Impact Assessment)
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -35,17 +38,18 @@ BEGIN:VEVENT
 UID:ia-2026-12-10-1330@impact-assessment-revision
 DTSTAMP:20261208T120000Z
 DTSTART;TZID=Asia/Kolkata:20261210T133000
-DTEND;TZID=Asia/Kolkata:20261210T135000
-SUMMARY:Flashcards: due cards (Impact Assessment)
+DTEND;TZID=Asia/Kolkata:20261210T135500
+SUMMARY:Flashcards and a match set (Impact Assessment)
 DESCRIPTION:Day 2 of 10. Open the Recall Trainer and clear only the cards 
  that are due: https://vishal-k2.github.io/planning-law-hub/impact-assessm
- ent/trainer.html\nToday's unit: Unit 2 Law and process\, part 1 (T05-T07)
- . Also: Review Unit 1 cards\; draw the A/B1/B2 tree from memory.\nStudy g
- uide: https://vishal-k2.github.io/planning-law-hub/impact-assessment/guid
- e.html
+ ent/trainer.html\nThen Match set 2 (EIA history and law): https://vishal-
+ k2.github.io/planning-law-hub/impact-assessment/trainer.html#match\nToday
+ 's unit: Unit 2 Law and process\, part 1 (T05-T07). Also: Review Unit 1 c
+ ards\; draw the A/B1/B2 tree from memory.\nStudy guide: https://vishal-k2
+ .github.io/planning-law-hub/impact-assessment/guide.html
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Flashcards: due cards (Impact Assessment)
+DESCRIPTION:Flashcards and a match set (Impact Assessment)
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -53,16 +57,20 @@ BEGIN:VEVENT
 UID:ia-2026-12-11-1330@impact-assessment-revision
 DTSTAMP:20261208T120000Z
 DTSTART;TZID=Asia/Kolkata:20261211T133000
-DTEND;TZID=Asia/Kolkata:20261211T135000
-SUMMARY:Flashcards: due cards (Impact Assessment)
+DTEND;TZID=Asia/Kolkata:20261211T135500
+SUMMARY:Flashcards and a match set (Impact Assessment)
 DESCRIPTION:Day 3 of 10. Open the Recall Trainer and clear only the cards 
  that are due: https://vishal-k2.github.io/planning-law-hub/impact-assessm
- ent/trainer.html\nToday's unit: Unit 2 Law and process\, part 2 (T08-T10)
- . Also: Mini-mock: write S3 and P1 (55 min).\nStudy guide: https://vishal
- -k2.github.io/planning-law-hub/impact-assessment/guide.html
+ ent/trainer.html\nThen Match set 3 (EIA process: stages and time limits):
+  https://vishal-k2.github.io/planning-law-hub/impact-assessment/trainer.h
+ tml#match\nToday's unit: Unit 2 Law and process\, part 2 (T08-T10). Also:
+  Mini-mock (55 min): 10 quick-fire blanks and Match set 3 in the trainer 
+ (8 min each)\, then write P1 as a 10-mark long answer (30 min).\nStudy gu
+ ide: https://vishal-k2.github.io/planning-law-hub/impact-assessment/guide
+ .html
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Flashcards: due cards (Impact Assessment)
+DESCRIPTION:Flashcards and a match set (Impact Assessment)
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -71,13 +79,14 @@ UID:ia-2026-12-11-1100@impact-assessment-revision
 DTSTAMP:20261208T120000Z
 DTSTART;TZID=Asia/Kolkata:20261211T110000
 DTEND;TZID=Asia/Kolkata:20261211T115500
-SUMMARY:Mini-mock: two answers (Impact Assessment)
-DESCRIPTION:Mini-mock: write S3 and P1 (55 min). 25 minutes per answer. Mo
- del answers: https://vishal-k2.github.io/planning-law-hub/impact-assessme
- nt/papers.html
+SUMMARY:Mini-mock (Impact Assessment)
+DESCRIPTION:Mini-mock (55 min): 10 quick-fire blanks and Match set 3 in th
+ e trainer (8 min each)\, then write P1 as a 10-mark long answer (30 min).
+  Model answers and keys: https://vishal-k2.github.io/planning-law-hub/imp
+ act-assessment/papers.html
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Mini-mock: two answers (Impact Assessment)
+DESCRIPTION:Mini-mock (Impact Assessment)
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -85,16 +94,18 @@ BEGIN:VEVENT
 UID:ia-2026-12-12-1330@impact-assessment-revision
 DTSTAMP:20261208T120000Z
 DTSTART;TZID=Asia/Kolkata:20261212T133000
-DTEND;TZID=Asia/Kolkata:20261212T135000
-SUMMARY:Flashcards: due cards (Impact Assessment)
+DTEND;TZID=Asia/Kolkata:20261212T135500
+SUMMARY:Flashcards and a match set (Impact Assessment)
 DESCRIPTION:Day 4 of 10. Open the Recall Trainer and clear only the cards 
  that are due: https://vishal-k2.github.io/planning-law-hub/impact-assessm
- ent/trainer.html\nToday's unit: Unit 3 Data and GIS (T11-T14). Also: Revi
- ew Unit 2 cards\; draw the asymmetric buffer from memory.\nStudy guide: h
- ttps://vishal-k2.github.io/planning-law-hub/impact-assessment/guide.html
+ ent/trainer.html\nThen Match set 1 (Authorities and their roles): https:/
+ /vishal-k2.github.io/planning-law-hub/impact-assessment/trainer.html#matc
+ h\nToday's unit: Unit 3 Data and GIS (T11-T14). Also: Review Unit 2 cards
+ \; draw the asymmetric buffer from memory.\nStudy guide: https://vishal-k
+ 2.github.io/planning-law-hub/impact-assessment/guide.html
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Flashcards: due cards (Impact Assessment)
+DESCRIPTION:Flashcards and a match set (Impact Assessment)
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -102,16 +113,18 @@ BEGIN:VEVENT
 UID:ia-2026-12-13-1330@impact-assessment-revision
 DTSTAMP:20261208T120000Z
 DTSTART;TZID=Asia/Kolkata:20261213T133000
-DTEND;TZID=Asia/Kolkata:20261213T135000
-SUMMARY:Flashcards: due cards (Impact Assessment)
+DTEND;TZID=Asia/Kolkata:20261213T135500
+SUMMARY:Flashcards and a match set (Impact Assessment)
 DESCRIPTION:Day 5 of 10. Open the Recall Trainer and clear only the cards 
  that are due: https://vishal-k2.github.io/planning-law-hub/impact-assessm
- ent/trainer.html\nToday's unit: Unit 4 Methods\, part 1 (T15-T17). Also: 
- Review Unit 3 cards\; draw a checklist and a matrix cell.\nStudy guide: h
- ttps://vishal-k2.github.io/planning-law-hub/impact-assessment/guide.html
+ ent/trainer.html\nThen Match set 4 (Thresholds and validity): https://vis
+ hal-k2.github.io/planning-law-hub/impact-assessment/trainer.html#match\nT
+ oday's unit: Unit 4 Methods\, part 1 (T15-T17). Also: Review Unit 3 cards
+ \; draw a checklist and a matrix cell.\nStudy guide: https://vishal-k2.gi
+ thub.io/planning-law-hub/impact-assessment/guide.html
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Flashcards: due cards (Impact Assessment)
+DESCRIPTION:Flashcards and a match set (Impact Assessment)
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -119,17 +132,19 @@ BEGIN:VEVENT
 UID:ia-2026-12-14-1330@impact-assessment-revision
 DTSTAMP:20261208T120000Z
 DTSTART;TZID=Asia/Kolkata:20261214T133000
-DTEND;TZID=Asia/Kolkata:20261214T135000
-SUMMARY:Flashcards: due cards (Impact Assessment)
+DTEND;TZID=Asia/Kolkata:20261214T135500
+SUMMARY:Flashcards and a match set (Impact Assessment)
 DESCRIPTION:Day 6 of 10. Open the Recall Trainer and clear only the cards 
  that are due: https://vishal-k2.github.io/planning-law-hub/impact-assessm
- ent/trainer.html\nToday's unit: Unit 4 Methods\, part 2 (T18-T19) and Uni
- t 7 SIA (T28). Also: Mini-mock: write P2 and the S6(b) + S6(c) short note
- s (55 min).\nStudy guide: https://vishal-k2.github.io/planning-law-hub/im
- pact-assessment/guide.html
+ ent/trainer.html\nThen Match set 6 (Methods and tools): https://vishal-k2
+ .github.io/planning-law-hub/impact-assessment/trainer.html#match\nToday's
+  unit: Unit 4 Methods\, part 2 (T18-T19) and Unit 7 SIA (T28). Also: Mini
+ -mock (55 min): write P2 as a long answer (30 min)\, then the short pair 
+ P11(g) + P11(h)\, 5 marks each (20 min).\nStudy guide: https://vishal-k2.
+ github.io/planning-law-hub/impact-assessment/guide.html
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Flashcards: due cards (Impact Assessment)
+DESCRIPTION:Flashcards and a match set (Impact Assessment)
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -138,13 +153,14 @@ UID:ia-2026-12-14-1100@impact-assessment-revision
 DTSTAMP:20261208T120000Z
 DTSTART;TZID=Asia/Kolkata:20261214T110000
 DTEND;TZID=Asia/Kolkata:20261214T115500
-SUMMARY:Mini-mock: two answers (Impact Assessment)
-DESCRIPTION:Mini-mock: write P2 and the S6(b) + S6(c) short notes (55 min)
- . 25 minutes per answer. Model answers: https://vishal-k2.github.io/plann
- ing-law-hub/impact-assessment/papers.html
+SUMMARY:Mini-mock (Impact Assessment)
+DESCRIPTION:Mini-mock (55 min): write P2 as a long answer (30 min)\, then 
+ the short pair P11(g) + P11(h)\, 5 marks each (20 min). Model answers and
+  keys: https://vishal-k2.github.io/planning-law-hub/impact-assessment/pap
+ ers.html
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Mini-mock: two answers (Impact Assessment)
+DESCRIPTION:Mini-mock (Impact Assessment)
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -152,17 +168,18 @@ BEGIN:VEVENT
 UID:ia-2026-12-15-1330@impact-assessment-revision
 DTSTAMP:20261208T120000Z
 DTSTART;TZID=Asia/Kolkata:20261215T133000
-DTEND;TZID=Asia/Kolkata:20261215T135000
-SUMMARY:Flashcards: due cards (Impact Assessment)
+DTEND;TZID=Asia/Kolkata:20261215T135500
+SUMMARY:Flashcards and a match set (Impact Assessment)
 DESCRIPTION:Day 7 of 10. Open the Recall Trainer and clear only the cards 
  that are due: https://vishal-k2.github.io/planning-law-hub/impact-assessm
- ent/trainer.html\nToday's unit: Unit 5 Risk and EMP (T20-T23). Also: Revi
- ew Units 3-4 cards\; draw the heat map and the mitigation pyramid.\nStudy
-  guide: https://vishal-k2.github.io/planning-law-hub/impact-assessment/gu
- ide.html
+ ent/trainer.html\nThen Match set 7 (Mitigation and the EMP): https://vish
+ al-k2.github.io/planning-law-hub/impact-assessment/trainer.html#match\nTo
+ day's unit: Unit 5 Risk and EMP (T20-T23). Also: Review Units 3-4 cards\;
+  draw the heat map and the mitigation pyramid.\nStudy guide: https://vish
+ al-k2.github.io/planning-law-hub/impact-assessment/guide.html
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Flashcards: due cards (Impact Assessment)
+DESCRIPTION:Flashcards and a match set (Impact Assessment)
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -170,17 +187,19 @@ BEGIN:VEVENT
 UID:ia-2026-12-16-1330@impact-assessment-revision
 DTSTAMP:20261208T120000Z
 DTSTART;TZID=Asia/Kolkata:20261216T133000
-DTEND;TZID=Asia/Kolkata:20261216T135000
-SUMMARY:Flashcards: due cards (Impact Assessment)
+DTEND;TZID=Asia/Kolkata:20261216T135500
+SUMMARY:Flashcards and a match set (Impact Assessment)
 DESCRIPTION:Day 8 of 10. Open the Recall Trainer and clear only the cards 
  that are due: https://vishal-k2.github.io/planning-law-hub/impact-assessm
- ent/trainer.html\nToday's unit: Unit 6 Monitoring and audit (T24-T27). Al
- so: Review Unit 5 cards\; write the P11 short notes (a) to (f) once.\nStu
- dy guide: https://vishal-k2.github.io/planning-law-hub/impact-assessment/
- guide.html
+ ent/trainer.html\nThen Match set 8 (Monitoring and auditing): https://vis
+ hal-k2.github.io/planning-law-hub/impact-assessment/trainer.html#match\nT
+ oday's unit: Unit 6 Monitoring and audit (T24-T27). Also: Review Unit 5 c
+ ards\; write the P11 short notes (a) to (f) once\, 5-mark length (about 1
+ 50 words).\nStudy guide: https://vishal-k2.github.io/planning-law-hub/imp
+ act-assessment/guide.html
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Flashcards: due cards (Impact Assessment)
+DESCRIPTION:Flashcards and a match set (Impact Assessment)
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -188,16 +207,19 @@ BEGIN:VEVENT
 UID:ia-2026-12-17-1330@impact-assessment-revision
 DTSTAMP:20261208T120000Z
 DTSTART;TZID=Asia/Kolkata:20261217T133000
-DTEND;TZID=Asia/Kolkata:20261217T135000
-SUMMARY:Flashcards: due cards (Impact Assessment)
+DTEND;TZID=Asia/Kolkata:20261217T135500
+SUMMARY:Flashcards and a match set (Impact Assessment)
 DESCRIPTION:Day 9 of 10. Open the Recall Trainer and clear only the cards 
  that are due: https://vishal-k2.github.io/planning-law-hub/impact-assessm
- ent/trainer.html\nToday's unit: No new unit: weak topics. Also: Watch the
-  one-shot video\; redo missed cards\; read P11 (g) to (l).\nStudy guide: 
- https://vishal-k2.github.io/planning-law-hub/impact-assessment/guide.html
+ ent/trainer.html\nThen Match set 9 (SIA and GIA): https://vishal-k2.githu
+ b.io/planning-law-hub/impact-assessment/trainer.html#match\nToday's unit:
+  No new unit: weak topics. Also: Watch the one-shot video\; redo missed c
+ ards\; one full blanks set from the Blanks and match tab\; read P11 (i) t
+ o (l).\nStudy guide: https://vishal-k2.github.io/planning-law-hub/impact-
+ assessment/guide.html
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Flashcards: due cards (Impact Assessment)
+DESCRIPTION:Flashcards and a match set (Impact Assessment)
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -209,10 +231,10 @@ DTEND;TZID=Asia/Kolkata:20261218T135000
 SUMMARY:Flashcards: due cards (Impact Assessment)
 DESCRIPTION:Day 10 of 10. Open the Recall Trainer and clear only the cards
   that are due: https://vishal-k2.github.io/planning-law-hub/impact-assess
- ment/trainer.html\nToday's unit: No new unit. Also: Full mock: Mock paper
-  tab\, any 4 of 6\, 2 hours\, by hand\; then the Predictions tab.\nStudy 
- guide: https://vishal-k2.github.io/planning-law-hub/impact-assessment/gui
- de.html
+ ment/trainer.html\nToday's unit: No new unit. Also: Full mock: Mock 2026 
+ A\, any 5 of 8\, 2 hours\, by hand (blanks and match first)\; then mark w
+ ith the keys. Mock 2026 B is your spare.\nStudy guide: https://vishal-k2.
+ github.io/planning-law-hub/impact-assessment/guide.html
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Flashcards: due cards (Impact Assessment)
@@ -224,14 +246,15 @@ UID:ia-2026-12-18-1000@impact-assessment-revision
 DTSTAMP:20261208T120000Z
 DTSTART;TZID=Asia/Kolkata:20261218T100000
 DTEND;TZID=Asia/Kolkata:20261218T120000
-SUMMARY:Full mock: any 4 of 6\, 2 hours (Impact Assessment)
-DESCRIPTION:Write the Mock paper tab by hand\, then mark with the checklis
- ts: https://vishal-k2.github.io/planning-law-hub/impact-assessment/papers
- .html\nOr use the exam simulator: https://vishal-k2.github.io/planning-la
- w-hub/impact-assessment/trainer.html#mock
+SUMMARY:Full mock: any 5 of 8\, 2 hours (Impact Assessment)
+DESCRIPTION:Open Mock 2026 A in the exam simulator\, pick 5 of 8\, write b
+ y hand\, then tick the keys: https://vishal-k2.github.io/planning-law-hub
+ /impact-assessment/trainer.html#mock\nThe same paper with model answers i
+ s in the Mock paper tab: https://vishal-k2.github.io/planning-law-hub/imp
+ act-assessment/papers.html
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Full mock: any 4 of 6\, 2 hours (Impact Assessment)
+DESCRIPTION:Full mock: any 5 of 8\, 2 hours (Impact Assessment)
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
