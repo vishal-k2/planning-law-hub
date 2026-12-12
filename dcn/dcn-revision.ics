@@ -1,0 +1,325 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//DCN Revision//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:DCN revision
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VTIMEZONE
+TZID:Asia/Kolkata
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0530
+TZOFFSETTO:+0530
+TZNAME:IST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:dcn-2026-12-14-2000@dcn-revision
+DTSTAMP:20261212T120000Z
+DTSTART;TZID=Asia/Kolkata:20261214T200000
+DTEND;TZID=Asia/Kolkata:20261214T202000
+SUMMARY:DCN flashcards (due cards only)
+DESCRIPTION:Day 1 of 14: Unit I part 1: basics\, OSI\, TCP/IP\, topology\,
+  modes\, line coding\, DTE-DCE. Clear the due cards: https://vishal-k2.gi
+ thub.io/planning-law-hub/dcn/trainer.html#cards\nToday's plan: https://vi
+ shal-k2.github.io/planning-law-hub/dcn/#today
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCN flashcards (due cards only)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dcn-2026-12-15-2000@dcn-revision
+DTSTAMP:20261212T120000Z
+DTSTART;TZID=Asia/Kolkata:20261215T200000
+DTEND;TZID=Asia/Kolkata:20261215T202000
+SUMMARY:DCN flashcards (due cards only)
+DESCRIPTION:Day 2 of 14: Unit I part 2: modems\, media\, impairment\, Shan
+ non\, error codes\, switching. Clear the due cards: https://vishal-k2.git
+ hub.io/planning-law-hub/dcn/trainer.html#cards\nToday's plan: https://vis
+ hal-k2.github.io/planning-law-hub/dcn/#today
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCN flashcards (due cards only)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dcn-2026-12-16-2000@dcn-revision
+DTSTAMP:20261212T120000Z
+DTSTART;TZID=Asia/Kolkata:20261216T200000
+DTEND;TZID=Asia/Kolkata:20261216T202000
+SUMMARY:DCN flashcards (due cards only)
+DESCRIPTION:Day 3 of 14: Unit I answers. Clear the due cards: https://vish
+ al-k2.github.io/planning-law-hub/dcn/trainer.html#cards\nToday's plan: ht
+ tps://vishal-k2.github.io/planning-law-hub/dcn/#today
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCN flashcards (due cards only)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dcn-2026-12-16-1700@dcn-revision
+DTSTAMP:20261212T120000Z
+DTSTART;TZID=Asia/Kolkata:20261216T170000
+DTEND;TZID=Asia/Kolkata:20261216T175500
+SUMMARY:DCN mini-mock (55 min)
+DESCRIPTION:5:00 pm mini-mock (55 min): one Unit I question (L2 or L7\, 12
+ .5 marks\, 35 min) + two Q1 parts (S13\, S16\, 10 min each).\nModel answe
+ rs: https://vishal-k2.github.io/planning-law-hub/dcn/papers.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCN mini-mock (55 min)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dcn-2026-12-17-2000@dcn-revision
+DTSTAMP:20261212T120000Z
+DTSTART;TZID=Asia/Kolkata:20261217T200000
+DTEND;TZID=Asia/Kolkata:20261217T202000
+SUMMARY:DCN flashcards (due cards only)
+DESCRIPTION:Day 4 of 14: Unit II part 1: DLL design issues\, framing\, ARQ
+ \, HDLC\, PPP. Clear the due cards: https://vishal-k2.github.io/planning-
+ law-hub/dcn/trainer.html#cards\nToday's plan: https://vishal-k2.github.io
+ /planning-law-hub/dcn/#today
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCN flashcards (due cards only)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dcn-2026-12-18-2000@dcn-revision
+DTSTAMP:20261212T120000Z
+DTSTART;TZID=Asia/Kolkata:20261218T200000
+DTEND;TZID=Asia/Kolkata:20261218T202000
+SUMMARY:DCN flashcards (due cards only)
+DESCRIPTION:Day 5 of 14: Unit II part 2: ALOHA to CSMA/CA\, controlled acc
+ ess\, Ethernet\, Wi-Fi\, token ring\, devices. Clear the due cards: https
+ ://vishal-k2.github.io/planning-law-hub/dcn/trainer.html#cards\nToday's p
+ lan: https://vishal-k2.github.io/planning-law-hub/dcn/#today
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCN flashcards (due cards only)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dcn-2026-12-19-2000@dcn-revision
+DTSTAMP:20261212T120000Z
+DTSTART;TZID=Asia/Kolkata:20261219T200000
+DTEND;TZID=Asia/Kolkata:20261219T202000
+SUMMARY:DCN flashcards (due cards only)
+DESCRIPTION:Day 6 of 14: Unit II answers. Clear the due cards: https://vis
+ hal-k2.github.io/planning-law-hub/dcn/trainer.html#cards\nToday's plan: h
+ ttps://vishal-k2.github.io/planning-law-hub/dcn/#today
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCN flashcards (due cards only)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dcn-2026-12-19-1700@dcn-revision
+DTSTAMP:20261212T120000Z
+DTSTART;TZID=Asia/Kolkata:20261219T170000
+DTEND;TZID=Asia/Kolkata:20261219T175500
+SUMMARY:DCN mini-mock (55 min)
+DESCRIPTION:5:00 pm mini-mock (55 min): one Unit II question (L12 or L14) 
+ + two Q1 parts (S11\, S17).\nModel answers: https://vishal-k2.github.io/p
+ lanning-law-hub/dcn/papers.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCN mini-mock (55 min)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dcn-2026-12-20-2000@dcn-revision
+DTSTAMP:20261212T120000Z
+DTSTART;TZID=Asia/Kolkata:20261220T200000
+DTEND;TZID=Asia/Kolkata:20261220T202000
+SUMMARY:DCN flashcards (due cards only)
+DESCRIPTION:Day 7 of 14: Unit III part 1: design issues\, routing\, conges
+ tion\, tunnelling and NAT. Clear the due cards: https://vishal-k2.github.
+ io/planning-law-hub/dcn/trainer.html#cards\nToday's plan: https://vishal-
+ k2.github.io/planning-law-hub/dcn/#today
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCN flashcards (due cards only)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dcn-2026-12-21-2000@dcn-revision
+DTSTAMP:20261212T120000Z
+DTSTART;TZID=Asia/Kolkata:20261221T200000
+DTEND;TZID=Asia/Kolkata:20261221T202000
+SUMMARY:DCN flashcards (due cards only)
+DESCRIPTION:Day 8 of 14: Unit III part 2: IPv4 addressing\, subnetting\, f
+ ragmentation\, ARP/ICMP\, IPv6. Clear the due cards: https://vishal-k2.gi
+ thub.io/planning-law-hub/dcn/trainer.html#cards\nToday's plan: https://vi
+ shal-k2.github.io/planning-law-hub/dcn/#today
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCN flashcards (due cards only)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dcn-2026-12-22-2000@dcn-revision
+DTSTAMP:20261212T120000Z
+DTSTART;TZID=Asia/Kolkata:20261222T200000
+DTEND;TZID=Asia/Kolkata:20261222T202000
+SUMMARY:DCN flashcards (due cards only)
+DESCRIPTION:Day 9 of 14: Unit III answers. Clear the due cards: https://vi
+ shal-k2.github.io/planning-law-hub/dcn/trainer.html#cards\nToday's plan: 
+ https://vishal-k2.github.io/planning-law-hub/dcn/#today
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCN flashcards (due cards only)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dcn-2026-12-22-1700@dcn-revision
+DTSTAMP:20261212T120000Z
+DTSTART;TZID=Asia/Kolkata:20261222T170000
+DTEND;TZID=Asia/Kolkata:20261222T175500
+SUMMARY:DCN mini-mock (55 min)
+DESCRIPTION:5:00 pm mini-mock (55 min): one Unit III question (L18 + L20) 
+ + two Q1 parts (S15\, S10).\nModel answers: https://vishal-k2.github.io/p
+ lanning-law-hub/dcn/papers.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCN mini-mock (55 min)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dcn-2026-12-23-2000@dcn-revision
+DTSTAMP:20261212T120000Z
+DTSTART;TZID=Asia/Kolkata:20261223T200000
+DTEND;TZID=Asia/Kolkata:20261223T202000
+SUMMARY:DCN flashcards (due cards only)
+DESCRIPTION:Day 10 of 14: Unit IV part 1: transport duties\, UDP\, TCP\, c
+ ongestion and QoS\, client-server. Clear the due cards: https://vishal-k2
+ .github.io/planning-law-hub/dcn/trainer.html#cards\nToday's plan: https:/
+ /vishal-k2.github.io/planning-law-hub/dcn/#today
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCN flashcards (due cards only)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dcn-2026-12-24-2000@dcn-revision
+DTSTAMP:20261212T120000Z
+DTSTART;TZID=Asia/Kolkata:20261224T200000
+DTEND;TZID=Asia/Kolkata:20261224T202000
+SUMMARY:DCN flashcards (due cards only)
+DESCRIPTION:Day 11 of 14: Unit IV part 2: DNS\, DHCP\, e-mail\, FTP\, HTTP
+  and WWW\, ATM. Clear the due cards: https://vishal-k2.github.io/planning
+ -law-hub/dcn/trainer.html#cards\nToday's plan: https://vishal-k2.github.i
+ o/planning-law-hub/dcn/#today
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCN flashcards (due cards only)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dcn-2026-12-25-2000@dcn-revision
+DTSTAMP:20261212T120000Z
+DTSTART;TZID=Asia/Kolkata:20261225T200000
+DTEND;TZID=Asia/Kolkata:20261225T202000
+SUMMARY:DCN flashcards (due cards only)
+DESCRIPTION:Day 12 of 14: Unit IV answers. Clear the due cards: https://vi
+ shal-k2.github.io/planning-law-hub/dcn/trainer.html#cards\nToday's plan: 
+ https://vishal-k2.github.io/planning-law-hub/dcn/#today
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCN flashcards (due cards only)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dcn-2026-12-25-1700@dcn-revision
+DTSTAMP:20261212T120000Z
+DTSTART;TZID=Asia/Kolkata:20261225T170000
+DTEND;TZID=Asia/Kolkata:20261225T175500
+SUMMARY:DCN mini-mock (55 min)
+DESCRIPTION:5:00 pm mini-mock (55 min): one Unit IV question (L29 + L28) +
+  two Q1 parts (S4\, S18).\nModel answers: https://vishal-k2.github.io/pla
+ nning-law-hub/dcn/papers.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCN mini-mock (55 min)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dcn-2026-12-26-2000@dcn-revision
+DTSTAMP:20261212T120000Z
+DTSTART;TZID=Asia/Kolkata:20261226T200000
+DTEND;TZID=Asia/Kolkata:20261226T202000
+SUMMARY:DCN flashcards (due cards only)
+DESCRIPTION:Day 13 of 14: Full mock. Clear the due cards: https://vishal-k
+ 2.github.io/planning-law-hub/dcn/trainer.html#cards\nToday's plan: https:
+ //vishal-k2.github.io/planning-law-hub/dcn/#today
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCN flashcards (due cards only)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dcn-2026-12-26-1000@dcn-revision
+DTSTAMP:20261212T120000Z
+DTSTART;TZID=Asia/Kolkata:20261226T100000
+DTEND;TZID=Asia/Kolkata:20261226T130000
+SUMMARY:DCN full mock (3 hours\, 75 marks)
+DESCRIPTION:10:00 am full mock: Mock 2026 in the trainer\, 3 hours\, by ha
+ nd\, five questions\; then tick the rubric.\nExam simulator: https://vish
+ al-k2.github.io/planning-law-hub/dcn/trainer.html#mock
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCN full mock (3 hours\, 75 marks)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dcn-2026-12-27-2000@dcn-revision
+DTSTAMP:20261212T120000Z
+DTSTART;TZID=Asia/Kolkata:20261227T200000
+DTEND;TZID=Asia/Kolkata:20261227T202000
+SUMMARY:DCN flashcards (due cards only)
+DESCRIPTION:Day 14 of 14: Hot list and second mock. Clear the due cards: h
+ ttps://vishal-k2.github.io/planning-law-hub/dcn/trainer.html#cards\nToday
+ 's plan: https://vishal-k2.github.io/planning-law-hub/dcn/#today
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCN flashcards (due cards only)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dcn-2026-12-27-1000@dcn-revision
+DTSTAMP:20261212T120000Z
+DTSTART;TZID=Asia/Kolkata:20261227T100000
+DTEND;TZID=Asia/Kolkata:20261227T130000
+SUMMARY:DCN full mock (3 hours\, 75 marks)
+DESCRIPTION:10:00 am second full mock: the Dec 2024 paper in the trainer. 
+ Evening: redo every Hot topic you marked weak.\nExam simulator: https://v
+ ishal-k2.github.io/planning-law-hub/dcn/trainer.html#mock
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCN full mock (3 hours\, 75 marks)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

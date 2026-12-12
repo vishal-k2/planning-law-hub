@@ -1,0 +1,3233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DCN: Exam Study Guide · DCN</title>
+<meta name="description" content="All 46 topics in 4 units, written from the class slides and lecture notes: one-line definitions, key points, the diagram to draw, tables and formulas, and where each topic was asked. Search the page or jump from Contents.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@600&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/site.css"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><meta name="theme-color" content="#ffd23f">
+<style>.dbody pre{overflow-x:auto;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13.5px;line-height:1.35;margin:10px 0 14px}.dbody pre code{background:none;padding:0;font-size:inherit}.dbody .wl{font-size:14.5px}</style>
+</head>
+<body class="doc">
+<nav class="plbar" aria-label="Site"><a class="plbrand" href="./"><b>DCN</b><span>Data Communication</span></a><div class="pllinks"><a href="./">Hub</a><a href="guide.html" aria-current="page">Study guide</a><a href="papers.html">Solved papers</a><a href="trainer.html">Trainer</a><a href="videos/">Videos</a><a href="ask.html">Ask a doubt</a><a href="../">Planning Law I</a><a href="../regions/">Planning for Regions</a><a href="../impact-assessment/">Impact Assessment</a></div></nav>
+<header class="dhead"><div class="dwrap"><h1>DCN: Exam Study Guide</h1><p>All 46 topics in 4 units, written from the class slides and lecture notes: one-line definitions, key points, the diagram to draw, tables and formulas, and where each topic was asked. Search the page or jump from Contents.</p></div></header>
+<div class="dwrap dgrid">
+<aside class="dside"><details id="tocd" open><summary>Contents</summary>
+<div class="dfind"><input id="dq" type="search" placeholder="Search this page" aria-label="Search this page"><p id="dn" aria-live="polite"></p></div>
+<nav id="toc" aria-label="Contents"><ol class="t1"><li><a href="#start"><b>Start here</b></a><ol class="t2"><li><a href="#start-how">How this guide works</a></li><li><a href="#start-paper">The paper</a></li><li><a href="#start-numericals">The numericals that keep coming</a></li><li><a href="#start-map">Topic map</a></li></ol></li><li><a href="#unit-1"><b>Unit I: Data communication, physical layer and switching</b></a><ol class="t2"><li><a href="#u1-glance">Unit I at a glance</a></li><li><a href="#t01">T01 Data communication: components, protocols and standards</a></li><li><a href="#t02">T02 Network and protocol architecture; the OSI model</a></li><li><a href="#t03">T03 TCP/IP protocol suite and OSI vs TCP/IP</a></li><li><a href="#t04">T04 Network topology</a></li><li><a href="#t05">T05 Transmission modes and digital data transmission</a></li><li><a href="#t06">T06 Digital signals and digital-to-digital encoding (line coding)</a></li><li><a href="#t07">T07 DTE-DCE interface and interface standards</a></li><li><a href="#t08">T08 Modems and cable modems</a></li><li><a href="#t09">T09 Transmission media: guided and unguided</a></li><li><a href="#t10">T10 Transmission impairment</a></li><li><a href="#t11">T11 Performance, wavelength, Nyquist and Shannon capacity</a></li><li><a href="#t12">T12 Error detection and correction codes</a></li><li><a href="#t13">T13 Circuit switching: space-division, time-division and space-time-division</a></li><li><a href="#t14">T14 Packet switching (datagram and virtual circuit) and message switching</a></li><li><a href="#u1-test">Unit I quick self-test</a></li></ol></li><li><a href="#unit-2"><b>Unit II: Data link layer, medium access and LANs</b></a><ol class="t2"><li><a href="#u2-glance">Unit II at a glance</a></li><li><a href="#t15">T15 Data link layer: design issues, sublayers and framing</a></li><li><a href="#t16">T16 Flow and error control; Stop-and-Wait ARQ</a></li><li><a href="#t17">T17 Sliding window protocols: Go-Back-N ARQ and Selective Repeat ARQ</a></li><li><a href="#t18">T18 HDLC (High-Level Data Link Control)</a></li><li><a href="#t19">T19 Point-to-Point Protocol (PPP) and the PPP stack</a></li><li><a href="#t20">T20 Channel allocation and random access: ALOHA, CSMA, CSMA/CD, CSMA/CA</a></li><li><a href="#t21">T21 Controlled access: reservation, polling, token passing</a></li><li><a href="#t22">T22 Channelization: FDMA, TDMA, CDMA</a></li><li><a href="#t23">T23 IEEE 802.3 Ethernet and high-speed LANs</a></li><li><a href="#t24">T24 IEEE 802.11 wireless LAN</a></li><li><a href="#t25">T25 Token Ring, Token Bus and FDDI</a></li><li><a href="#t26">T26 Network devices: repeaters, hubs, bridges, switches, routers, gateways</a></li><li><a href="#u2-test">Unit II quick self-test</a></li></ol></li><li><a href="#unit-3"><b>Unit III: Network layer</b></a><ol class="t2"><li><a href="#u3-glance">Unit III at a glance</a></li><li><a href="#t27">T27 Network layer design issues and host-to-host delivery</a></li><li><a href="#t28">T28 Routing algorithms</a></li><li><a href="#t29">T29 Congestion control algorithms (network layer)</a></li><li><a href="#t30">T30 Internetworking, tunnelling and NAT</a></li><li><a href="#t31">T31 IPv4 addressing: classful and classless</a></li><li><a href="#t32">T32 Subnetting</a></li><li><a href="#t33">T33 IPv4 datagram and fragmentation</a></li><li><a href="#t34">T34 ARP, RARP, ICMP and IGMP</a></li><li><a href="#t35">T35 IPv6 and ICMPv6</a></li><li><a href="#u3-test">Unit III quick self-test</a></li></ol></li><li><a href="#unit-4"><b>Unit IV: Transport and application layers</b></a><ol class="t2"><li><a href="#u4-glance">Unit IV at a glance</a></li><li><a href="#t36">T36 Process-to-process delivery and transport layer duties</a></li><li><a href="#t37">T37 UDP (User Datagram Protocol)</a></li><li><a href="#t38">T38 TCP (Transmission Control Protocol) and TCP vs UDP</a></li><li><a href="#t39">T39 Congestion control and quality of service</a></li><li><a href="#t40">T40 Client-server model and socket interface</a></li><li><a href="#t41">T41 Domain Name System (DNS)</a></li><li><a href="#t42">T42 DHCP (Dynamic Host Configuration Protocol)</a></li><li><a href="#t43">T43 Electronic mail: SMTP, POP3 and IMAP4</a></li><li><a href="#t44">T44 File transfer: FTP</a></li><li><a href="#t45">T45 HTTP and the World Wide Web</a></li><li><a href="#t46">T46 ATM (Asynchronous Transfer Mode)</a></li><li><a href="#u4-test">Unit IV quick self-test</a></li></ol></li></ol></nav></details></aside>
+<article class="dbody">
+<section id="start" class="level2">
+<h2>Start here</h2>
+<section id="start-how" class="level3">
+<h3>How this guide works</h3>
+<p>This guide covers the whole DCN syllabus (ECC-311) in <strong>46 topics across 4 units</strong>, written from your class slides (Forouzan chapter decks), the Unit 1 and Unit 2 lecture-wise notes, the syllabus and the three past papers (July 2023, January 2024, December 2024).</p>
+<p>Every topic has the same parts, so you always know where to look:</p>
+<ul>
+<li><strong>In one line</strong>: the definition you write as your first sentence.</li>
+<li><strong>Key points</strong>: what earns the marks.</li>
+<li><strong>Draw this</strong>: the diagram examiners expect. Practise it by hand; a clean labelled diagram is worth 2 to 3 marks on a 12.5-mark answer.</li>
+<li><strong>Tables and formulas</strong>: differences and numericals.</li>
+<li><strong>Asked in</strong>: which past papers asked it. Topics asked two or three times are marked <strong>Hot</strong>.</li>
+</ul>
+<p>Topics marked <span class="bn">Beyond slides</span> are asked in a past paper or named in the syllabus but not covered in the slides you were given. They are kept short.</p>
+</section>
+<section id="start-paper" class="level3">
+<h3>The paper</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Part</th>
+<th>What you get</th>
+<th>Marks</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Q1 (compulsory)</td>
+<td>6 short parts from the whole syllabus, attempt any 5</td>
+<td>5 × 5 = 25</td>
+</tr>
+<tr class="even">
+<td>Unit I (Q2 or Q3)</td>
+<td>Pick one; usually two parts (6.5 + 6)</td>
+<td>12.5</td>
+</tr>
+<tr class="odd">
+<td>Unit II (Q4 or Q5)</td>
+<td>Pick one</td>
+<td>12.5</td>
+</tr>
+<tr class="even">
+<td>Unit III (Q6 or Q7)</td>
+<td>Pick one</td>
+<td>12.5</td>
+</tr>
+<tr class="odd">
+<td>Unit IV (Q8 or Q9)</td>
+<td>Pick one</td>
+<td>12.5</td>
+</tr>
+<tr class="even">
+<td><strong>Total</strong></td>
+<td>5 questions, 3 hours</td>
+<td><strong>75</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>January 2024 used 6 × 2.5 in Q1 and 7 + 8 = 15 per unit; plan for the 25 + 4 × 12.5 pattern of July 2023 and December 2024.</p>
+<p><strong>Time plan for 3 hours:</strong> 10 minutes reading and choosing; Q1 in 45 minutes (9 minutes per part); 28 minutes per unit question; 13 minutes to check numericals and label diagrams.</p>
+<p><strong>How to write a 12.5-mark answer (the DDPTC frame):</strong></p>
+<ol type="1">
+<li><strong>Define</strong> in one or two lines (1 mark).</li>
+<li><strong>Draw</strong> the labelled diagram (2 to 3 marks).</li>
+<li><strong>Points</strong>: working, steps or features under small headings (5 to 6 marks).</li>
+<li><strong>Table</strong> for any “compare” or “differentiate” (2 marks).</li>
+<li><strong>Conclude</strong> with one line on where it is used (1 mark).</li>
+</ol>
+<p><strong>How to write a 5-mark Q1 part:</strong> definition, a small diagram or table, 4 to 5 points. About 120 words.</p>
+</section>
+<section id="start-numericals" class="level3">
+<h3>The numericals that keep coming</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Numerical</th>
+<th>Asked</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Shannon capacity and new bandwidth</td>
+<td>Dec 2024 Q3a</td>
+<td><a href="#t11">T11</a></td>
+</tr>
+<tr class="even">
+<td>Hamming code: encode a word with even parity</td>
+<td>Jan 2024 Q5b, Dec 2024 Q3b</td>
+<td><a href="#t12">T12</a></td>
+</tr>
+<tr class="odd">
+<td>IPv4 fragmentation: fragments, MF, offset, total length</td>
+<td>Jul 2023 Q7b, Dec 2024 Q8b</td>
+<td><a href="#t33">T33</a></td>
+</tr>
+<tr class="even">
+<td>Subnet design for a class C block</td>
+<td>Dec 2024 Q7a</td>
+<td><a href="#t32">T32</a></td>
+</tr>
+<tr class="odd">
+<td>GBN and SR window sizes</td>
+<td>Jul 2023 Q4a</td>
+<td><a href="#t17">T17</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="trainer.html#num">Recall Trainer</a> has a <strong>Numericals</strong> tab that makes fresh versions of each of these with worked solutions.</p>
+</section>
+<section id="start-map" class="level3">
+<h3>Topic map</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Unit</th>
+<th>Topics</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>I: Data communication, physical layer, switching</td>
+<td>T01 to T14</td>
+</tr>
+<tr class="even">
+<td>II: Data link layer, MAC, LANs, devices</td>
+<td>T15 to T26</td>
+</tr>
+<tr class="odd">
+<td>III: Network layer, IP addressing, protocols</td>
+<td>T27 to T35</td>
+</tr>
+<tr class="even">
+<td>IV: Transport and application layers</td>
+<td>T36 to T46</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+</section>
+<section id="unit-1" class="level2">
+<h2>Unit I: Data communication, physical layer and switching</h2>
+<section id="u1-glance" class="level3">
+<h3>Unit I at a glance</h3>
+<p>Unit I builds the bottom of the network: what data communication is, the layered models (OSI and TCP/IP), how devices are arranged (topology), how bits become signals (line coding, modems), what carries them (media), what spoils them (impairments), how fast a channel can go (Nyquist, Shannon), how errors are caught (parity, CRC, checksum, Hamming), and how paths are shared (circuit, packet and message switching).</p>
+<p><strong>Hot in past papers:</strong> OSI vs TCP/IP (all 3 papers), circuit vs packet switching (all 3), guided and unguided media (all 3), transmission impairment (2), Hamming code (2), Shannon numerical (1).</p>
+</section>
+<section id="t01" class="level3">
+<h3>T01. Data communication: components, protocols and standards</h3>
+<p><strong>In one line:</strong> Data communication is the exchange of data between two devices over a transmission medium, under the control of a protocol.</p>
+<p><strong>Four characteristics of an effective system:</strong> delivery (to the right destination), accuracy (no errors), timeliness (on time, essential for audio and video), and jitter (low variation in packet arrival time).</p>
+<p><strong>Five components:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Component</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Message</td>
+<td>The information to be sent</td>
+<td>Text, numbers, image, audio, video</td>
+</tr>
+<tr class="even">
+<td>Sender</td>
+<td>Device that sends the message</td>
+<td>Computer, phone, camera</td>
+</tr>
+<tr class="odd">
+<td>Receiver</td>
+<td>Device that receives it</td>
+<td>Computer, TV</td>
+</tr>
+<tr class="even">
+<td>Transmission medium</td>
+<td>Physical path between them</td>
+<td>Twisted pair, fibre, radio waves</td>
+</tr>
+<tr class="odd">
+<td>Protocol</td>
+<td>Set of rules that governs the exchange</td>
+<td>TCP, HTTP</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Draw this:</strong></p>
+<pre class="text"><code>            Rule 1 ... Rule n                         Rule 1 ... Rule n
+          +----------------+                         +----------------+
+          |    PROTOCOL    |                         |    PROTOCOL    |
+          +----------------+                         +----------------+
+  [ SENDER ] ---- MESSAGE ----&gt;  transmission medium  ----&gt; [ RECEIVER ]</code></pre>
+<p><strong>Data flow (direction):</strong> simplex (one way only, keyboard to computer), half duplex (both ways, one at a time, walkie-talkie), full duplex (both ways at once, telephone). See <a href="#t05">T05</a>.</p>
+<p><strong>Protocol elements:</strong> <strong>syntax</strong> (structure or format of the data, for example the first 8 bits are the sender address), <strong>semantics</strong> (meaning of each section and what action follows), and <strong>timing</strong> (when data should be sent and how fast).</p>
+<p><strong>Standards:</strong> agreed guidelines that let equipment from different makers work together.</p>
+<ul>
+<li><strong>De facto</strong> (“by fact”): adopted through wide use without formal approval, for example TCP/IP began this way.</li>
+<li><strong>De jure</strong> (“by law”): approved by an officially recognised body, for example OSI by ISO.</li>
+<li><strong>Bodies:</strong> ISO (OSI model), ITU-T (telephony, V-series modem standards, X.25), ANSI (USA, FDDI), IEEE (LANs: 802.3 Ethernet, 802.11 Wi-Fi), EIA (RS-232 interface). <strong>Internet standards</strong> start as an Internet draft and become an RFC (Request for Comment) through IETF.</li>
+</ul>
+<p><strong>Networks: two connection types</strong> point-to-point (dedicated link between two devices) and multipoint (several devices share one link). <strong>Categories:</strong> LAN (building or campus), MAN (city), WAN (country or world; point-to-point WAN or switched WAN).</p>
+<p><strong>Asked in:</strong> Q1 style definitions; underpins every Unit I answer.</p>
+<p><span class="wl">Model answers: see the points above · <a href="videos/#t01">3 YouTube lessons</a> · <a href="./#t01">Open in the hub</a></span></p>
+</section>
+<section id="t02" class="level3">
+<h3>T02. Network and protocol architecture; the OSI model</h3>
+<p><strong>In one line:</strong> The OSI (Open Systems Interconnection) model is ISO’s seven-layer reference model for designing network systems that let any two different systems communicate.</p>
+<p><strong>Why layers:</strong> a big communication task is split into smaller jobs; each layer uses the services of the layer below and serves the layer above (<strong>layered architecture</strong>). Changes in one layer do not disturb the others. Peer layers on two machines talk through a <strong>protocol</strong>; adjacent layers on one machine talk through an <strong>interface</strong>.</p>
+<p><strong>Draw this (memory hook “All People Seem To Need Data Processing”, top to bottom):</strong></p>
+<pre class="text"><code> Sender                                                     Receiver
+ 7 Application   | D7  H7 |  &lt;---- peer-to-peer protocol ----&gt;  7 Application
+ 6 Presentation  | D6  H6 |                                      6 Presentation
+ 5 Session       | D5  H5 |                                      5 Session
+ 4 Transport     | D4  H4 |                                      4 Transport
+ 3 Network       | D3  H3 |                                      3 Network
+ 2 Data link     | T2  D2  H2 |  (header + trailer)              2 Data link
+ 1 Physical      0101101...  ===== transmission medium =====&gt;    1 Physical
+   (each layer adds its header going down: encapsulation; removes it going up)</code></pre>
+<p><strong>Functions of each layer:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Layer</th>
+<th>Job</th>
+<th>Key functions</th>
+<th>Data unit / device</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>7 Application</td>
+<td>Lets the user (person or software) reach the network</td>
+<td>Email, file transfer, remote login, directory services</td>
+<td>Message; gateway</td>
+</tr>
+<tr class="even">
+<td>6 Presentation</td>
+<td>Syntax and semantics of the information</td>
+<td>Translation (EBCDIC to ASCII), encryption, compression</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>5 Session</td>
+<td>Dialogue controller</td>
+<td>Dialogue control (half or full duplex), synchronisation with checkpoints</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4 Transport</td>
+<td><strong>Process-to-process</strong> delivery of the whole message</td>
+<td>Port addressing, segmentation and reassembly, connection control, end-to-end flow and error control</td>
+<td>Segment</td>
+</tr>
+<tr class="odd">
+<td>3 Network</td>
+<td><strong>Source-to-destination (host-to-host)</strong> delivery across networks</td>
+<td>Logical (IP) addressing, routing</td>
+<td>Packet; router</td>
+</tr>
+<tr class="even">
+<td>2 Data link</td>
+<td><strong>Hop-to-hop (node-to-node)</strong> delivery</td>
+<td>Framing, physical (MAC) addressing, flow control, error control, access control</td>
+<td>Frame; bridge, switch</td>
+</tr>
+<tr class="odd">
+<td>1 Physical</td>
+<td>Moves individual <strong>bits</strong> over the medium</td>
+<td>Interface and medium, bit representation (encoding), data rate, bit synchronisation, line configuration, topology, transmission mode</td>
+<td>Bit; hub, repeater</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Encapsulation:</strong> going down, each layer adds its header (data link adds a trailer too); going up, each layer strips its header. Example: 500 bytes of data + TCP 20 + IP 20 + Ethernet 18 = 558 bytes on the wire, overhead 58/558 = about 10.4%.</p>
+<p><strong>Three addresses in TCP/IP:</strong> physical (MAC, 48-bit, link), logical (IP, 32-bit, network), port (16-bit, process). Some texts add specific addresses (email, URL).</p>
+<p><strong>Asked in:</strong> Jul 2023 Q2a (OSI with block diagram), Q1a (OSI vs TCP/IP). <strong>Hot</strong></p>
+<p><span class="wl">Model answers: <a href="papers.html#l1">L1</a>, <a href="papers.html#s1">S1</a> · <a href="videos/#t02">1 YouTube lesson</a> · <a href="./#t02">Open in the hub</a></span></p>
+</section>
+<section id="t03" class="level3">
+<h3>T03. TCP/IP protocol suite and OSI vs TCP/IP</h3>
+<p><strong>In one line:</strong> TCP/IP is the protocol suite of the Internet, a hierarchical model of interactive modules that came before OSI and does not match it layer for layer.</p>
+<p><strong>Layers (Forouzan: 5; Tanenbaum: 4):</strong> physical and data link (host-to-network) → network (IP, with ARP, RARP, ICMP, IGMP) → transport (TCP, UDP, SCTP) → application (combines OSI session, presentation and application: SMTP, FTP, HTTP, DNS, SNMP, TELNET).</p>
+<p><strong>Draw this (map side by side):</strong></p>
+<pre class="text"><code>        OSI                         TCP/IP
+ +----------------+         +----------------------------------+
+ | 7 Application  |         |                                  |
+ | 6 Presentation |  ----&gt;  | Application: SMTP FTP HTTP DNS    |
+ | 5 Session      |         |              SNMP TELNET          |
+ +----------------+         +----------------------------------+
+ | 4 Transport    |  ----&gt;  | Transport: TCP  UDP  SCTP         |
+ +----------------+         +----------------------------------+
+ | 3 Network      |  ----&gt;  | Network (Internet): IP  ARP RARP  |
+ |                |         |                     ICMP IGMP      |
+ +----------------+         +----------------------------------+
+ | 2 Data link    |  ----&gt;  | Host-to-network: Ethernet, Wi-Fi, |
+ | 1 Physical     |         | (protocols defined by the LAN/WAN) |
+ +----------------+         +----------------------------------+</code></pre>
+<p><strong>OSI vs TCP/IP:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Basis</th>
+<th>OSI</th>
+<th>TCP/IP</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Developed by</td>
+<td>ISO, 1984 (de jure)</td>
+<td>US DoD ARPANET, 1970s (de facto)</td>
+</tr>
+<tr class="even">
+<td>Layers</td>
+<td>7</td>
+<td>4 (or 5)</td>
+</tr>
+<tr class="odd">
+<td>Approach</td>
+<td>Model first, protocols later</td>
+<td>Protocols first, model described afterwards</td>
+</tr>
+<tr class="even">
+<td>Concept</td>
+<td>Clear split of service, interface, protocol</td>
+<td>Not clearly distinguished</td>
+</tr>
+<tr class="odd">
+<td>Session and presentation</td>
+<td>Separate layers</td>
+<td>Merged into application</td>
+</tr>
+<tr class="even">
+<td>Network layer service</td>
+<td>Connectionless and connection-oriented</td>
+<td>Connectionless only (IP)</td>
+</tr>
+<tr class="odd">
+<td>Transport layer</td>
+<td>Connection-oriented</td>
+<td>TCP (connection-oriented) and UDP (connectionless)</td>
+</tr>
+<tr class="even">
+<td>Use</td>
+<td>Reference and teaching model</td>
+<td>The working Internet</td>
+</tr>
+<tr class="odd">
+<td>Protocol replacement</td>
+<td>Easy, protocols hidden</td>
+<td>Harder</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why TCP/IP won (Dec 2024 Q2a):</strong> it was running on ARPANET and shipped free with Berkeley UNIX before OSI products existed (bad timing for OSI); OSI was complex, with seven layers where session and presentation were nearly empty and data link and network were overloaded (bad technology); early OSI implementations were slow and buggy (bad implementations); OSI was seen as a government and telecom product (bad politics); TCP/IP was simpler, open, vendor neutral and proven, and the Internet grew on it. OSI survives as the teaching and reference model.</p>
+<p><strong>Asked in:</strong> Jul 2023 Q1a, Jan 2024 Q2a, Dec 2024 Q2a. <strong>Hot</strong> (all three papers)</p>
+<p><span class="wl">Model answers: <a href="papers.html#l2">L2</a>, <a href="papers.html#s1">S1</a> · <a href="videos/#t03">1 YouTube lesson</a> · <a href="./#t03">Open in the hub</a></span></p>
+</section>
+<section id="t04" class="level3">
+<h3>T04. Network topology</h3>
+<p><strong>In one line:</strong> Topology is the geometric arrangement of the links and devices (nodes) of a network.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Topology</th>
+<th>How</th>
+<th>Links for n devices</th>
+<th>Advantages</th>
+<th>Disadvantages</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mesh</td>
+<td>Every device has a dedicated link to every other</td>
+<td>n(n−1)/2 duplex links; n−1 ports per device</td>
+<td>Robust, private, no traffic sharing, easy fault finding</td>
+<td>Costly cabling and ports, bulky</td>
+</tr>
+<tr class="even">
+<td>Star</td>
+<td>Each device linked to a central hub</td>
+<td>n</td>
+<td>Cheap, easy to install, one link failure affects one device</td>
+<td>Hub is a single point of failure</td>
+</tr>
+<tr class="odd">
+<td>Bus</td>
+<td>One long backbone cable, drop lines and taps</td>
+<td>1 backbone</td>
+<td>Least cable, easy install</td>
+<td>Signal reflection and loss at taps, fault in backbone stops all, hard to add devices</td>
+</tr>
+<tr class="even">
+<td>Ring</td>
+<td>Each device linked to two neighbours; signal passes round with repeaters</td>
+<td>n</td>
+<td>Easy to add or fault-isolate</td>
+<td>A break disables the ring (unless dual ring)</td>
+</tr>
+<tr class="odd">
+<td>Hybrid</td>
+<td>Mix, for example a star backbone with bus branches</td>
+<td></td>
+<td>Flexible</td>
+<td>Complex</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Draw this:</strong> four small sketches (mesh of 5 with 10 links, star with hub, bus with taps and terminators, ring with repeaters).</p>
+<p><strong>Example numerical:</strong> fully connected mesh of 8 devices needs 8 × 7 / 2 = <strong>28 links</strong> and <strong>7 ports</strong> per device.</p>
+<p><strong>WAN topologies (Jan 2024 Q2b):</strong> WANs connect LANs and routers over long distances, so the topology is the pattern of WAN links between sites:</p>
+<ul>
+<li><strong>Point-to-point (peer-to-peer):</strong> two sites joined by a leased line; simple but no backup.</li>
+<li><strong>Ring:</strong> each site joined to two neighbours; traffic can go the other way round if one link fails.</li>
+<li><strong>Star (hub and spoke):</strong> branch offices connect to a central site; cheap, but the hub is a single point of failure and branch-to-branch traffic passes through it.</li>
+<li><strong>Full mesh:</strong> every site to every site; most reliable, most expensive (n(n−1)/2 links).</li>
+<li><strong>Partial mesh:</strong> only important sites fully linked; the usual compromise.</li>
+<li><strong>Tiered (hierarchical):</strong> a core of fully linked hubs, each serving its own star of sites; scales to large organisations.</li>
+</ul>
+<p><strong>Asked in:</strong> Jan 2024 Q2b (WAN topologies).</p>
+<p><span class="wl">Model answers: <a href="papers.html#l5">L5</a> · <a href="videos/#t04">1 YouTube lesson</a> · <a href="./#t04">Open in the hub</a></span></p>
+</section>
+<section id="t05" class="level3">
+<h3>T05. Transmission modes and digital data transmission</h3>
+<p><strong>In one line:</strong> Transmission mode is the direction of signal flow between two devices; digital data transmission is how bits are sent, in parallel or in serial.</p>
+<p><strong>Direction of flow (Jul 2023 Q2b i):</strong></p>
+<pre class="text"><code> Simplex       A ---------------&gt; B         keyboard, monitor, broadcast radio
+ Half duplex   A &lt;-------or-----&gt; B         walkie-talkie, CB radio (one at a time)
+ Full duplex   A &lt;===============&gt; B        telephone (both at once; link capacity shared
+                                             or two separate paths)</code></pre>
+<p><strong>Full duplex</strong> (Jan 2024 Q1f i): both stations transmit and receive simultaneously, either over two physically separate paths or by dividing the capacity of one link between the two directions.</p>
+<p><strong>Parallel vs serial:</strong></p>
+<ul>
+<li><strong>Parallel:</strong> n bits go at once on n wires with each clock tick. Fast, but needs n wires: short distances only (printer cable).</li>
+<li><strong>Serial:</strong> one bit after another on one wire; needs a parallel-to-serial converter at the sender and serial-to-parallel at the receiver. Cheaper, used for long distance.</li>
+</ul>
+<p><strong>Three kinds of serial transmission:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>How</th>
+<th>Efficiency</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Asynchronous</td>
+<td>Each byte framed by a start bit (0) and one or more stop bits (1); gaps between bytes can vary; “asynchronous at byte level, synchronised within the byte”</td>
+<td>Low: 8 data bits + 1 start + 1 stop = 80%</td>
+<td>Keyboard, low-speed terminals</td>
+</tr>
+<tr class="even">
+<td>Synchronous</td>
+<td>A continuous bit stream, no start or stop bits or gaps; bits grouped into frames, receiver keeps clock</td>
+<td>High</td>
+<td>High-speed computer links</td>
+</tr>
+<tr class="odd">
+<td>Isochronous</td>
+<td>Synchronous at a guaranteed constant rate; no uneven delay between frames</td>
+<td></td>
+<td>Real-time audio and video</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Numerical:</strong> asynchronous, 7 data bits + 1 start + 1 stop: efficiency = 7/9 = 77.8%.</p>
+<p><strong>Asked in:</strong> Jul 2023 Q2b(i) (with diagram), Jan 2024 Q1f(i) (full duplex).</p>
+<p><span class="wl">Model answers: <a href="papers.html#l3">L3</a>, <a href="papers.html#s12">S12</a> · <a href="videos/#t05">3 YouTube lessons</a> · <a href="./#t05">Open in the hub</a></span></p>
+</section>
+<section id="t06" class="level3">
+<h3>T06. Digital signals and digital-to-digital encoding (line coding)</h3>
+<p><strong>In one line:</strong> Line coding converts a sequence of bits (digital data) into a digital signal.</p>
+<p><strong>Key terms:</strong></p>
+<ul>
+<li><strong>Bit rate</strong> (bits per second) vs <strong>baud rate</strong> or signal rate (signal elements per second): S = N / r, where r = bits per signal element. Example: 8000 bps with 2 bits per element gives 4000 baud.</li>
+<li><strong>Bit interval</strong> = 1 / bit rate (100 Mbps gives 10 ns).</li>
+<li><strong>Baseline wandering</strong>, <strong>DC component</strong> (zero frequency; cannot pass a transformer), <strong>self-synchronisation</strong> (transitions in the signal let the receiver keep its clock).</li>
+</ul>
+<p><strong>Good line code:</strong> no DC component, self-synchronising, low bandwidth, built-in error detection, immunity to noise, low complexity.</p>
+<p><strong>Schemes:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Family</th>
+<th>Scheme</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Unipolar</td>
+<td>NRZ</td>
+<td>1 = +V, 0 = 0 V. Has DC, no sync; obsolete</td>
+</tr>
+<tr class="even">
+<td>Polar</td>
+<td>NRZ-L</td>
+<td>Level decides the bit: 0 = +V, 1 = −V</td>
+</tr>
+<tr class="odd">
+<td>Polar</td>
+<td>NRZ-I</td>
+<td>1 = invert the level, 0 = no change</td>
+</tr>
+<tr class="even">
+<td>Polar</td>
+<td>RZ</td>
+<td>Signal returns to zero in the middle of each bit; 3 levels, more bandwidth</td>
+</tr>
+<tr class="odd">
+<td>Polar biphase</td>
+<td>Manchester</td>
+<td>Transition in the middle of every bit: 0 = high-to-low, 1 = low-to-high (Forouzan convention). Self-synchronising, no DC; used in 10 Mbps Ethernet</td>
+</tr>
+<tr class="even">
+<td>Polar biphase</td>
+<td>Differential Manchester</td>
+<td>Always a mid-bit transition; 0 = extra transition at the start of the bit, 1 = none. Used in Token Ring</td>
+</tr>
+<tr class="odd">
+<td>Bipolar</td>
+<td>AMI</td>
+<td>0 = 0 V; 1s alternate +V and −V. No DC; long runs of 0s lose sync</td>
+</tr>
+<tr class="even">
+<td>Bipolar</td>
+<td>Pseudoternary</td>
+<td>1 = 0 V; 0s alternate</td>
+</tr>
+<tr class="odd">
+<td>Multilevel</td>
+<td>2B1Q, 8B6T, 4D-PAM5</td>
+<td>Several bits per signal element to save bandwidth</td>
+</tr>
+<tr class="even">
+<td>Multitransition</td>
+<td>MLT-3</td>
+<td>Cycles through +V, 0, −V, 0 on each 1 (100BASE-TX)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Block coding</strong> (mBnB, for example 4B/5B in Fast Ethernet and FDDI) adds redundancy so there are never long runs of 0s. <strong>Scrambling</strong> (B8ZS, HDB3) replaces long zero strings in AMI with patterns that keep sync.</p>
+<p><strong>Draw this:</strong> the bit pattern 0 1 0 0 1 1 1 0 under NRZ-L, NRZ-I, Manchester and Differential Manchester, one row each.</p>
+<p><strong>Baseband vs broadband transmission (Jul 2023 Q3e):</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Baseband</th>
+<th>Broadband</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Sends the digital signal as it is, without changing it to analog</td>
+<td>Changes the digital signal to analog (modulation) to send</td>
+</tr>
+<tr class="even">
+<td>Needs a <strong>low-pass</strong> channel of zero to some frequency, ideally the whole medium</td>
+<td>Uses a <strong>band-pass</strong> channel; the medium is divided among several channels (FDM)</td>
+</tr>
+<tr class="odd">
+<td>One signal uses the whole bandwidth</td>
+<td>Many signals at once on different carriers</td>
+</tr>
+<tr class="even">
+<td>Bidirectional, short distance (Ethernet LAN)</td>
+<td>Long distance, often one direction per channel (cable TV, cable modem)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Asked in:</strong> Jul 2023 Q3e (baseband vs broadband).</p>
+<p><span class="wl">Model answers: <a href="papers.html#p1">P1</a>, <a href="papers.html#l4">L4</a> · <a href="videos/#t06">1 YouTube lesson</a> · <a href="./#t06">Open in the hub</a></span></p>
+</section>
+<section id="t07" class="level3">
+<h3>T07. DTE-DCE interface and interface standards</h3>
+<p><strong>In one line:</strong> The DTE-DCE interface is the set of rules for connecting data terminal equipment (a computer that makes or uses the data) to data circuit-terminating equipment (a modem that turns the data into a signal for the network).</p>
+<pre class="text"><code> [ DTE ]==== interface (RS-232) ====[ DCE ]~~~~~~ network ~~~~~~[ DCE ]==== interface ====[ DTE ]
+ computer      digital data          modem     analog signal       modem                     computer</code></pre>
+<p><strong>Four specifications of an interface standard:</strong></p>
+<ol type="1">
+<li><strong>Mechanical:</strong> connector shape, pin count (DB-25 or DB-9 for RS-232), cable length.</li>
+<li><strong>Electrical:</strong> voltage levels (RS-232: 1 = −3 to −15 V, 0 = +3 to +15 V), timing.</li>
+<li><strong>Functional:</strong> what each pin does (transmit data, receive data, request to send, clear to send, data terminal ready, signal ground).</li>
+<li><strong>Procedural:</strong> the sequence of events for sending data (handshake).</li>
+</ol>
+<p><strong>Standards:</strong> EIA-232 (RS-232; up to about 20 kbps over 15 m), EIA-449 with RS-423 and RS-422 (faster, longer; DB-37 and DB-9), ITU-T X.21 (digital interface for public data networks), ITU-T V-series (V.24 equivalent of RS-232).</p>
+<p><strong>Null modem:</strong> connects two DTEs directly by crossing transmit and receive lines.</p>
+<p><strong>Asked in:</strong> Unit 1 notes exam list; not yet in a paper. Good Q1 short.</p>
+<p><span class="wl">Model answers: <a href="papers.html#p3">P3</a> · <a href="videos/#t07">2 YouTube lessons</a> · <a href="./#t07">Open in the hub</a></span></p>
+</section>
+<section id="t08" class="level3">
+<h3>T08. Modems and cable modems</h3>
+<p><strong>In one line:</strong> A modem (modulator-demodulator) converts digital data to an analog signal to send over a telephone line, and back again at the receiver.</p>
+<p><strong>Digital-to-analog conversion (inside the modem):</strong></p>
+<ul>
+<li><strong>ASK</strong> (amplitude shift keying): bit changes the amplitude; cheap, noise sensitive.</li>
+<li><strong>FSK</strong> (frequency shift keying): bit changes the frequency.</li>
+<li><strong>PSK</strong> (phase shift keying): bit changes the phase; BPSK, QPSK (2 bits per element).</li>
+<li><strong>QAM</strong> (quadrature amplitude modulation): changes amplitude and phase together; many bits per element (used in modern modems).</li>
+</ul>
+<p><strong>Telephone modem standards (ITU-T V-series):</strong> V.32 (9600 bps), V.32bis (14.4 kbps), V.34bis (33.6 kbps), <strong>V.90 (56 kbps downstream, 33.6 kbps upstream)</strong>, V.92 (adds faster upload and call-waiting). The 56K speed is asymmetric because only the upstream signal goes through quantisation noise at the exchange.</p>
+<p><strong>Cable modem:</strong></p>
+<pre class="text"><code> Head end (CMTS) ==== fibre ==== Fibre node ==== coaxial ==== Tap ==== Cable modem ==== PC
+ (cable company)                (HFC: hybrid fibre-coaxial network)          (home)</code></pre>
+<ul>
+<li>Works over the cable TV network (<strong>HFC</strong>): downstream data in a TV channel band (about 550 to 750 MHz, 64-QAM, up to about 30 Mbps), upstream in the low band (5 to 42 MHz, QPSK) shared by many homes.</li>
+<li><strong>CMTS</strong> (cable modem transmission system) at the head end; <strong>CM</strong> at the home.</li>
+<li>Standard: <strong>DOCSIS</strong> (Data Over Cable Service Interface Specification).</li>
+<li>Faster than dial-up, always on, but bandwidth is <strong>shared</strong> by the neighbourhood.</li>
+</ul>
+<p><strong>Telephone modem vs cable modem:</strong> dial-up, up to 56 kbps, dedicated line, telephone network, V.90; vs always on, tens of Mbps, shared coax, HFC, DOCSIS.</p>
+<p><strong>Asked in:</strong> Unit 1 notes exam list; Q1 short candidate.</p>
+<p><span class="wl">Model answers: <a href="papers.html#p2">P2</a> · <a href="videos/#t08">2 YouTube lessons</a> · <a href="./#t08">Open in the hub</a></span></p>
+</section>
+<section id="t09" class="level3">
+<h3>T09. Transmission media: guided and unguided</h3>
+<p><strong>In one line:</strong> A transmission medium is anything that carries information from sender to receiver; <strong>guided</strong> media give a physical path (a conductor), <strong>unguided</strong> media send waves through free space.</p>
+<pre class="text"><code>                     Transmission media
+                 /                        \
+          Guided (wired)               Unguided (wireless)
+        /      |        \             /        |        \
+ Twisted pair  Coaxial  Optical    Radio     Micro-    Infrared
+ (UTP, STP)    cable    fibre      waves     waves</code></pre>
+<p><strong>Guided media (Jan 2024 Q3a asks importance and types in detail):</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Medium</th>
+<th>Structure</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Twisted pair</td>
+<td>Two insulated copper wires twisted together; twisting cancels noise and crosstalk. UTP (unshielded) and STP (shielded with foil)</td>
+<td>Categories Cat 1 to Cat 7; RJ-45 connector; telephone lines, 10/100/1000BASE-T LANs; attenuation rises fast with frequency</td>
+</tr>
+<tr class="even">
+<td>Coaxial cable</td>
+<td>Central copper core, insulator, braided metal outer conductor (shield), plastic cover</td>
+<td>RG ratings (RG-59 cable TV, RG-58 thin Ethernet); BNC connectors; higher bandwidth than twisted pair; cable TV, old Ethernet</td>
+</tr>
+<tr class="odd">
+<td>Optical fibre</td>
+<td>Glass or plastic core and cladding of lower density; light kept inside by <strong>total internal reflection</strong></td>
+<td>Modes: multimode step-index, multimode graded-index, single mode; very high bandwidth, low attenuation, immune to electromagnetic noise, light and secure; costly to install, one-way light, fragile</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Importance of guided media:</strong> predictable bandwidth, secure (hard to tap fibre), less interference, high data rates over long distance (fibre backbones), and cheap for LANs (UTP).</p>
+<p><strong>Unguided media (wireless):</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Band</th>
+<th>Range</th>
+<th>Propagation</th>
+<th>Uses</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Radio waves</td>
+<td>3 kHz to 1 GHz</td>
+<td>Omnidirectional, ground and sky propagation, pass through walls</td>
+<td>AM and FM radio, TV, maritime, paging</td>
+</tr>
+<tr class="even">
+<td>Microwaves</td>
+<td>1 to 300 GHz</td>
+<td>Unidirectional, line of sight, need aligned antennas (parabolic dish, horn); do not pass walls</td>
+<td>Cellular phones, satellite, wireless LANs, point-to-point links</td>
+</tr>
+<tr class="odd">
+<td>Infrared</td>
+<td>300 GHz to 400 THz</td>
+<td>Short range, line of sight, cannot pass walls (so no interference between rooms)</td>
+<td>TV remote, short-range device links</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Propagation methods:</strong> ground (below 2 MHz, follows the earth), sky (ionosphere reflection, 2 to 30 MHz), line of sight (above 30 MHz).</p>
+<p><strong>Guided vs unguided:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Guided</th>
+<th>Unguided</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Signal travels in a solid conductor</td>
+<td>Signal broadcast through air or space</td>
+</tr>
+<tr class="even">
+<td>Also called wired or bounded</td>
+<td>Wireless or unbounded</td>
+</tr>
+<tr class="odd">
+<td>Higher speed, more secure</td>
+<td>Lower security, open to interference</td>
+</tr>
+<tr class="even">
+<td>Distance limited by cable</td>
+<td>Mobility, wide coverage</td>
+</tr>
+<tr class="odd">
+<td>Twisted pair, coax, fibre</td>
+<td>Radio, microwave, infrared</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Asked in:</strong> Jul 2023 Q3b, Jan 2024 Q3a, Dec 2024 Q1d. <strong>Hot</strong> (all three papers)</p>
+<p><span class="wl">Model answers: <a href="papers.html#s16">S16</a>, <a href="papers.html#l6">L6</a>, <a href="papers.html#l4">L4</a> · <a href="videos/#t09">1 YouTube lesson</a> · <a href="./#t09">Open in the hub</a></span></p>
+</section>
+<section id="t10" class="level3">
+<h3>T10. Transmission impairment</h3>
+<p><strong>In one line:</strong> Transmission impairment is the imperfection of the medium that makes the signal received differ from the signal sent: <strong>attenuation, distortion and noise</strong>.</p>
+<pre class="text"><code> Sent  /\/\/\/\        Attenuation   /\/\/\  (smaller; loss of energy)
+                        Distortion   ~^~v~^~ (shape changes; components arrive at different times)
+                        Noise        /\/\/\ + random spikes (unwanted energy added)</code></pre>
+<p><strong>1. Attenuation:</strong> loss of energy as the signal travels (heat in the conductor). Fixed by <strong>amplifiers</strong> (analog) or <strong>repeaters</strong> (digital). Measured in decibels: dB = 10 log10(P2 / P1); negative means loss. Example: 100 mW in, 40 mW out: 10 log(0.4) = <strong>−3.98 dB</strong>. A signal halved in power loses 3 dB. Decibels add along a path (−3 + 7 − 3 = +1 dB).</p>
+<p><strong>2. Distortion:</strong> the signal changes form or shape. Happens in composite signals because each frequency component has its own propagation speed and so its own delay; at the receiver the components are out of phase. Also called <strong>delay distortion</strong> or dispersion (in fibre). Fixed with equalisers.</p>
+<p><strong>3. Noise:</strong> unwanted energy added to the signal.</p>
+<ul>
+<li><strong>Thermal:</strong> random motion of electrons in the wire.</li>
+<li><strong>Induced:</strong> from motors and appliances, which act as a sending antenna.</li>
+<li><strong>Crosstalk:</strong> one wire’s signal on another wire.</li>
+<li><strong>Impulse:</strong> spikes of high energy in a short time (power lines, lightning).</li>
+</ul>
+<p><strong>Signal-to-noise ratio:</strong> SNR = average signal power / average noise power; SNR in dB = 10 log10(SNR). High SNR means a cleaner signal.</p>
+<p><strong>Asked in:</strong> Jul 2023 Q2b(ii), Dec 2024 Q1a. <strong>Hot</strong></p>
+<p><span class="wl">Model answers: <a href="papers.html#s13">S13</a>, <a href="papers.html#l3">L3</a> · <a href="videos/#t10">3 YouTube lessons</a> · <a href="./#t10">Open in the hub</a></span></p>
+</section>
+<section id="t11" class="level3">
+<h3>T11. Performance, wavelength, Nyquist and Shannon capacity</h3>
+<p><strong>In one line:</strong> Network performance is measured by bandwidth, throughput, latency and jitter; the maximum data rate of a channel is given by Nyquist (noiseless) and Shannon (noisy).</p>
+<p><strong>Performance measures:</strong></p>
+<ul>
+<li><strong>Bandwidth:</strong> range of frequencies (Hz) or the bit rate a link can carry (bps).</li>
+<li><strong>Throughput:</strong> how fast data actually passes a point (always ≤ bandwidth).</li>
+<li><strong>Latency (delay)</strong> = propagation time + transmission time + queuing time + processing delay.
+<ul>
+<li>Propagation time = distance / propagation speed (2 × 10^8 m/s in cable).</li>
+<li>Transmission time = message size / bandwidth.</li>
+</ul></li>
+<li><strong>Bandwidth-delay product</strong> = bandwidth × delay: the number of bits that can fill the link. It tells the sender how many bits to send before an acknowledgement can arrive.</li>
+<li><strong>Jitter:</strong> variation in delay between packets; harmful for audio and video.</li>
+</ul>
+<p><strong>Wavelength (Jul 2023 Q3c):</strong> the distance a simple signal travels in one period. λ = propagation speed × period = c / f. In vacuum light has c = 3 × 10<sup>8 m/s; red light (4 × 10</sup>14 Hz) has λ = 0.75 μm. In a cable the speed is lower, so the wavelength is shorter. Wavelength links frequency to distance and decides antenna size and optical fibre windows (850, 1310, 1550 nm).</p>
+<p><strong>Data rate limits:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Theorem</th>
+<th>Channel</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Nyquist bit rate</td>
+<td>Noiseless</td>
+<td>BitRate = 2 × B × log2 L (L = number of signal levels)</td>
+</tr>
+<tr class="even">
+<td>Shannon capacity</td>
+<td>Noisy</td>
+<td>C = B × log2(1 + SNR) (SNR as a ratio, not dB)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use Shannon for the upper limit, then Nyquist to find how many levels are needed.</p>
+<p><strong>Worked: Dec 2024 Q3a.</strong> B = 6 kHz, SNR = 34. C = 6000 × log2(35) = 6000 × 5.129 = <strong>30.78 kbps</strong> (about 30.8 kbps). If SNR becomes 68 for the same capacity: B’ = C / log2(69) = 30,775 / 6.109 = <strong>5.04 kHz</strong>. Doubling the SNR saves only about 16% of the bandwidth, because capacity grows with the logarithm of SNR.</p>
+<p><strong>Worked: notes example.</strong> B = 2 MHz, SNR = 511: C = 2 × 10^6 × log2(512) = 18 Mbps. A safer design uses 16 Mbps; Nyquist: 16 Mbps = 2 × 2 MHz × log2 L gives L = 16 levels.</p>
+<p><strong>Asked in:</strong> Jul 2023 Q3c (wavelength), Dec 2024 Q3a (Shannon). <strong>Numerical</strong></p>
+<p><span class="wl">Model answers: <a href="papers.html#l8">L8</a>, <a href="papers.html#n1">N1</a>, <a href="papers.html#n2">N2</a>, <a href="papers.html#n14">N14</a>, <a href="papers.html#n16">N16</a> · <a href="videos/#t11">1 YouTube lesson</a> · <a href="./#t11">Open in the hub</a></span></p>
+</section>
+<section id="t12" class="level3">
+<h3>T12. Error detection and correction codes</h3>
+<p><strong>In one line:</strong> Error detection finds out whether bits were changed in transit; error correction also finds which bits and fixes them. Both work by adding <strong>redundant bits</strong>.</p>
+<p><strong>Types of error:</strong> <strong>single-bit</strong> (only one bit of the data unit changes; rare in serial transmission) and <strong>burst error</strong> (two or more bits change; length of burst = from the first to the last corrupted bit, the bits in between may or may not be corrupted). A 1 ms noise burst on a 1 kbps line hits 1 bit; on 1 Mbps it hits 1000 bits. (Jan 2024 Q1f ii)</p>
+<p><strong>Correction methods:</strong> <strong>forward error correction</strong> (receiver guesses the message using redundant bits; deep space) and <strong>retransmission</strong> (ARQ: receiver asks again).</p>
+<p><strong>Detection methods:</strong></p>
+<ol type="1">
+<li><strong>Simple parity check:</strong> add one bit so the count of 1s is even (even parity). Data 1110010 → 1110010<strong>0</strong>. Detects all odd-number errors, misses even-number errors.</li>
+<li><strong>Two-dimensional parity:</strong> parity for each row and each column; detects most burst errors, can correct a single-bit error.</li>
+<li><strong>CRC (cyclic redundancy check):</strong> append (n − 1) zeros, divide by the generator (n bits) using modulo-2 (XOR) division; the remainder is the CRC, which replaces the zeros. Receiver divides the codeword; remainder 0 means no error. Example: data 1001, generator 1011: dividend 1001000, remainder <strong>110</strong>, codeword <strong>1001110</strong>.</li>
+<li><strong>Checksum:</strong> split data into 16-bit words, add with one’s complement arithmetic (carry wrapped round), complement the sum; receiver adds all including checksum and expects all 1s (complement 0). Used by IP, TCP, UDP.</li>
+</ol>
+<p><strong>Hamming distance:</strong> number of differing bits between two words. To detect s errors, d_min = s + 1; to correct t errors, d_min = 2t + 1.</p>
+<p><strong>Hamming code (single-bit correction):</strong> choose r so that <strong>2^r ≥ m + r + 1</strong>. Parity bits sit at positions 1, 2, 4, 8 … Each parity bit p_k covers every position whose binary index has that bit set:</p>
+<ul>
+<li>p1: positions 1, 3, 5, 7, 9, 11 …</li>
+<li>p2: positions 2, 3, 6, 7, 10, 11 …</li>
+<li>p4: positions 4, 5, 6, 7, 12 …</li>
+<li>p8: positions 8 to 15.</li>
+</ul>
+<p>At the receiver, recompute the checks; the parity bits that fail, read as a binary number, give the <strong>position of the wrong bit</strong> (syndrome).</p>
+<p><strong>Worked: Jan 2024 Q5b, encode 11001 with even parity.</strong> m = 5: 2^4 = 16 ≥ 5 + 4 + 1, so r = 4; 9-bit code. Place data in positions 3, 5, 6, 7, 9 (left to right: d1 = 1 at 3, d2 = 1 at 5, d3 = 0 at 6, d4 = 0 at 7, d5 = 1 at 9).</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Position</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Bit</td>
+<td>p1</td>
+<td>p2</td>
+<td>1</td>
+<td>p4</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>p8</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>p1 (1, 3, 5, 7, 9): 1 + 1 + 0 + 1 = 3 → p1 = <strong>1</strong></li>
+<li>p2 (2, 3, 6, 7): 1 + 0 + 0 = 1 → p2 = <strong>1</strong></li>
+<li>p4 (4, 5, 6, 7): 1 + 0 + 0 = 1 → p4 = <strong>1</strong></li>
+<li>p8 (8, 9): 1 → p8 = <strong>1</strong></li>
+</ul>
+<p>Codeword (positions 1 to 9): <strong>1 1 1 1 1 0 0 1 1</strong>. Check: flip position 6 → p2 and p4 fail → 2 + 4 = 6, the wrong bit.</p>
+<p>(Some teachers place bits right to left with position 1 at the right. State your convention in one line and stay with it; the method earns the marks.)</p>
+<p><strong>Asked in:</strong> Jan 2024 Q1f(ii), Q5b; Dec 2024 Q3b. <strong>Hot</strong> <strong>Numerical</strong></p>
+<p><span class="wl">Model answers: <a href="papers.html#l9">L9</a>, <a href="papers.html#n3">N3</a>, <a href="papers.html#n4">N4</a>, <a href="papers.html#n5">N5</a>, <a href="papers.html#n6">N6</a> · <a href="videos/#t12">3 YouTube lessons</a> · <a href="./#t12">Open in the hub</a></span></p>
+</section>
+<section id="t13" class="level3">
+<h3>T13. Circuit switching: space-division, time-division and space-time-division</h3>
+<p><strong>In one line:</strong> Circuit switching sets up a dedicated physical path of links and switches between two stations for the whole conversation, in three phases: setup, data transfer, teardown.</p>
+<pre class="text"><code> A ---[S1]=====[S3]=====[S5]--- B      dedicated path, reserved for the call
+        \       |         /           (resources: one channel on each link,
+         [S2]--[S4]------              e.g. one TDM slot or FDM band)
+ Phases:  setup (signals reserve the path) -&gt; data transfer -&gt; teardown</code></pre>
+<p><strong>Features:</strong> resources reserved during setup; no addressing during data transfer (only during setup); data flows continuously with no store-and-forward delay; efficiency is low because the circuit is idle when nobody speaks; delay is the setup time plus propagation. Used in the traditional telephone network (physical layer).</p>
+<p><strong>Space-division switch:</strong> the paths are separated in space.</p>
+<ul>
+<li><strong>Crossbar switch:</strong> n inputs × m outputs joined by n × m crosspoints (microswitches). Simple but huge (1000 × 1000 needs a million crosspoints), and most crosspoints sit idle.</li>
+<li><strong>Multistage switch:</strong> several stages of small crossbars (for example N = 200 with 3 stages) cut crosspoints sharply, at the cost of <strong>blocking</strong> (no free path for a call even though the output is free). Clos criterion: n = (N/2)^(1/2), k ≥ 2n − 1 for no blocking.</li>
+</ul>
+<p><strong>Time-division switch:</strong> uses TDM inside the switch; the <strong>time-slot interchange (TSI)</strong> writes the incoming slots into RAM in order and reads them out in the order of the connections, changing which slot goes to which output.</p>
+<p><strong>Space-time-division (TST) switch:</strong> combines both: a time stage, a space stage and a time stage (TST). Time switches are cheap but slow for many inputs; space switches are fast but costly; TST gets fast, cheap, low-blocking switching.</p>
+<p><strong>Asked in:</strong> Jul 2023 Q1b, Jan 2024 Q3b, Dec 2024 Q2b (always paired with packet switching). <strong>Hot</strong></p>
+<p><span class="wl">Model answers: <a href="papers.html#l7">L7</a>, <a href="papers.html#s2">S2</a> · <a href="videos/#t13">2 YouTube lessons</a> · <a href="./#t13">Open in the hub</a></span></p>
+</section>
+<section id="t14" class="level3">
+<h3>T14. Packet switching (datagram and virtual circuit) and message switching</h3>
+<p><strong>In one line:</strong> Packet switching breaks a message into packets that share the links with other traffic (no reserved resources); it works by the <strong>datagram</strong> approach or the <strong>virtual-circuit</strong> approach.</p>
+<p><strong>Datagram approach (connectionless):</strong> each packet is independent and carries the full destination address; routers use a routing table to choose the next hop for each packet, so packets of one message may take different routes, arrive out of order, or be lost. No setup or teardown. Used by IP at the network layer.</p>
+<pre class="text"><code> Datagram:      A --1--&gt; [R1] --1,3--&gt; [R3] --1,3--&gt; B
+                       \--2,4--&gt; [R2] --2,4--/         (packets 1-4 take different paths,
+                                                         may arrive 2,1,4,3)
+ Virtual circuit:  setup  -&gt;  A ==VCI 14==&gt; [S1] ==VCI 22==&gt; [S2] ==VCI 77==&gt; B
+                   all packets follow the same path in order; teardown at the end</code></pre>
+<p><strong>Virtual-circuit approach (connection-oriented):</strong> a setup phase builds a path; every packet carries a short <strong>virtual-circuit identifier (VCI)</strong>, not the full address; all packets follow the same path and arrive in order; resources can be reserved; teardown at the end. Each switch keeps a table: incoming port and VCI → outgoing port and VCI. Used in X.25, Frame Relay and ATM (data link layer). Kinds: <strong>PVC</strong> (permanent, set up by the provider) and <strong>SVC</strong> (switched, set up per call).</p>
+<p><strong>Message switching:</strong> the whole message is stored at each node and forwarded when the next link is free (<strong>store and forward</strong>); no packetising, no dedicated path. Needs big storage at nodes, long delay, unsuitable for interactive or real-time traffic. Historical: telegraph and early email relays.</p>
+<p><strong>Comparison (write this in every “circuit vs packet” answer):</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Basis</th>
+<th>Circuit switching</th>
+<th>Datagram packet</th>
+<th>Virtual-circuit packet</th>
+<th>Message switching</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Path</td>
+<td>Dedicated</td>
+<td>Per packet, can differ</td>
+<td>Same for all packets</td>
+<td>Per message, hop by hop</td>
+</tr>
+<tr class="even">
+<td>Setup</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td>Resources</td>
+<td>Reserved</td>
+<td>On demand</td>
+<td>Can be reserved</td>
+<td>On demand</td>
+</tr>
+<tr class="even">
+<td>Addressing</td>
+<td>Only in setup</td>
+<td>Full address in each packet</td>
+<td>VCI in each packet</td>
+<td>Full address</td>
+</tr>
+<tr class="odd">
+<td>Order</td>
+<td>In order</td>
+<td>May be out of order</td>
+<td>In order</td>
+<td>In order</td>
+</tr>
+<tr class="even">
+<td>Delay</td>
+<td>Setup + propagation, then none</td>
+<td>Per-hop queuing, varies</td>
+<td>Setup + small per-hop</td>
+<td>Long store-and-forward</td>
+</tr>
+<tr class="odd">
+<td>Efficiency</td>
+<td>Low (idle line)</td>
+<td>High</td>
+<td>Medium-high</td>
+<td>Medium</td>
+</tr>
+<tr class="even">
+<td>Layer and example</td>
+<td>Physical; telephone</td>
+<td>Network; Internet IP</td>
+<td>Data link; ATM, X.25, Frame Relay</td>
+<td>Telegraph</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why the Internet chose datagrams:</strong> robust (routes around failures), efficient for bursty data, simple switches, no per-connection state.</p>
+<p><strong>Asked in:</strong> Jul 2023 Q1b, Q3a (virtual circuit with diagram); Jan 2024 Q3b (with datagram and VC diagrams); Dec 2024 Q2b. <strong>Hot</strong></p>
+<p><span class="wl">Model answers: <a href="papers.html#l7">L7</a>, <a href="papers.html#s2">S2</a>, <a href="papers.html#l4">L4</a> · <a href="videos/#t14">3 YouTube lessons</a> · <a href="./#t14">Open in the hub</a></span></p>
+</section>
+<section id="u1-test" class="level3">
+<h3>Unit I quick self-test</h3>
+<ol type="1">
+<li>Name the five components of data communication. (Message, sender, receiver, medium, protocol.)</li>
+<li>Which OSI layer does process-to-process delivery? (Transport.)</li>
+<li>Links in a full mesh of 10 devices? (45.)</li>
+<li>Shannon capacity of a 3000 Hz line with SNR 3162? (About 34.9 kbps.)</li>
+<li>Redundant bits for 7 data bits in Hamming code? (4.)</li>
+<li>Which switching approach does IP use? (Datagram.)</li>
+<li>What device restores a digital signal weakened by attenuation? (Repeater.)</li>
+<li>Manchester encoding is used in which LAN? (10 Mbps Ethernet.)</li>
+</ol>
+</section>
+</section>
+<section id="unit-2" class="level2">
+<h2>Unit II: Data link layer, medium access and LANs</h2>
+<section id="u2-glance" class="level3">
+<h3>Unit II at a glance</h3>
+<p>Unit II is about one link at a time. The data link layer makes frames, adds MAC addresses, and controls flow and errors (stop-and-wait, Go-Back-N, Selective Repeat; HDLC and PPP). When many stations share one medium, the MAC sublayer decides who talks: random access (ALOHA, CSMA, CSMA/CD, CSMA/CA), controlled access (reservation, polling, token passing) or channelization (FDMA, TDMA, CDMA). Then the LAN standards (802.3 Ethernet, 802.11 Wi-Fi, Token Ring, Token Bus, FDDI) and the devices that join LANs.</p>
+<p><strong>Hot in past papers:</strong> DLL design issues (all 3 papers), Go-Back-N vs Selective Repeat (all 3), CSMA/CD and CSMA/CA (2), IEEE 802.11 (2), token ring (2).</p>
+</section>
+<section id="t15" class="level3">
+<h3>T15. Data link layer: design issues, sublayers and framing</h3>
+<p><strong>In one line:</strong> The data link layer turns the raw bit pipe of the physical layer into a reliable <strong>hop-to-hop (node-to-node)</strong> link by putting packets into frames and controlling access, flow and errors.</p>
+<p><strong>Design issues (Jan 2024 Q1e and Q4b, Dec 2024 Q4b). Write all five, then add services:</strong></p>
+<ol type="1">
+<li><strong>Framing:</strong> divide the bit stream into frames with clear start and end boundaries.</li>
+<li><strong>Physical addressing:</strong> put the sender and receiver MAC addresses in the frame header (the next hop on this link).</li>
+<li><strong>Flow control:</strong> stop a fast sender from swamping a slow receiver’s buffer.</li>
+<li><strong>Error control:</strong> detect damaged or lost frames (CRC trailer) and get them retransmitted (ARQ), with acknowledgements and sequence numbers.</li>
+<li><strong>Access control:</strong> on a shared link, decide which station may send now (MAC sublayer).</li>
+<li><strong>Services to the network layer (Tanenbaum):</strong> unacknowledged connectionless (Ethernet), acknowledged connectionless (Wi-Fi), acknowledged connection-oriented (reliable long links).</li>
+</ol>
+<pre class="text"><code>   Network layer      packet
+        |                |
+   +---------+   +--------------------------------------+
+   |  LLC    |   | Header | Packet (payload) | Trailer   |  &lt;- frame
+   |---------|   |  MAC addresses, control  |  CRC       |
+   |  MAC    |   +--------------------------------------+
+   +---------+
+   Physical layer  010111010...</code></pre>
+<p><strong>Two sublayers (Dec 2024 Q1e):</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Sublayer</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>LLC</strong> (Logical Link Control, IEEE 802.2), upper</td>
+<td>Common to all LANs; flow control, error control, framing toward the network layer; multiplexes network protocols (SAPs)</td>
+</tr>
+<tr class="even">
+<td><strong>MAC</strong> (Media Access Control), lower</td>
+<td>Specific to each LAN; decides who uses the shared medium (CSMA/CD, CSMA/CA, token passing); MAC addressing; frame format of 802.3, 802.11, 802.5</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Framing methods:</strong></p>
+<ul>
+<li><strong>Character (byte) count:</strong> a header field gives the length; one corrupted count loses all later boundaries.</li>
+<li><strong>Byte stuffing (character-oriented):</strong> flag byte marks start and end; if the flag appears in data, insert an <strong>escape (ESC)</strong> byte before it (and before any ESC in data).</li>
+<li><strong>Bit stuffing (bit-oriented, HDLC):</strong> flag 01111110; after <strong>five consecutive 1s</strong> in data the sender inserts a <strong>0</strong>; the receiver removes it. Example: 01111110 → 011111<strong>0</strong>10; 0111111001111110 → 011111<strong>0</strong>10011111<strong>0</strong>10 (two stuffed 0s).</li>
+<li><strong>Physical layer coding violations</strong> (an invalid code marks the boundary).</li>
+</ul>
+<p><strong>Character-oriented vs bit-oriented protocols:</strong> data as 8-bit characters with byte stuffing (BISYNC) vs data as a bit stream with bit stuffing (HDLC, PPP uses byte stuffing).</p>
+<p><strong>Asked in:</strong> Jan 2024 Q1e, Q4b; Dec 2024 Q1e, Q4b. <strong>Hot</strong></p>
+<p><span class="wl">Model answers: <a href="papers.html#s11">S11</a>, <a href="papers.html#s17">S17</a>, <a href="papers.html#l11">L11</a>, <a href="papers.html#n7">N7</a> · <a href="videos/#t15">2 YouTube lessons</a> · <a href="./#t15">Open in the hub</a></span></p>
+</section>
+<section id="t16" class="level3">
+<h3>T16. Flow and error control; Stop-and-Wait ARQ</h3>
+<p><strong>In one line:</strong> Flow control limits how much the sender can send before it must wait for an acknowledgement; error control is detection plus retransmission (ARQ, automatic repeat request).</p>
+<p><strong>Noiseless channel protocols:</strong> <strong>Simplest</strong> (no flow or error control) and <strong>Stop-and-Wait</strong> (send one frame, wait for an ACK).</p>
+<p><strong>Stop-and-Wait ARQ (noisy channel):</strong></p>
+<ul>
+<li>Sender keeps a copy of the sent frame and starts a <strong>timer</strong>.</li>
+<li>Frames are numbered with <strong>sequence numbers modulo 2 (0, 1)</strong>; the ACK carries the number of the <strong>next</strong> frame expected.</li>
+<li>A damaged frame is discarded silently; a lost frame or lost ACK means the timer expires and the frame is resent.</li>
+<li>Duplicate frames (when the ACK was lost) are recognised by their sequence number and discarded, but acknowledged again.</li>
+</ul>
+<pre class="text"><code> Sender                    Receiver          Sender                  Receiver
+ Frame 0 --------------&gt;   ACK 1            Frame 1 ----X (lost)
+        &lt;-------------- ACK 1               (timer runs out)
+ Frame 1 --------------&gt;                    Frame 1 (resent) -------------&gt;
+        &lt;-------------- ACK 0                      &lt;------------- ACK 0
+ Normal operation                           Lost frame</code></pre>
+<p><strong>Why only 0 and 1?</strong> At any time only one frame is outstanding; the receiver needs only to tell “new frame” from “duplicate of the last one”.</p>
+<p><strong>Efficiency:</strong> with a = Tp / Tt (propagation time over transmission time), utilisation <strong>U = 1 / (1 + 2a)</strong>. Example: Tt = 2 ms, Tp = 10 ms → U = 2 / (2 + 20) = 9.1%. The link sits idle while waiting; long or fast links (large bandwidth-delay product) are wasted. This drives <strong>pipelining</strong> and sliding windows (<a href="#t17">T17</a>). <strong>Piggybacking:</strong> a data frame in the reverse direction carries the ACK.</p>
+<p><strong>Asked in:</strong> Jan 2024 Q4a.</p>
+<p><span class="wl">Model answers: <a href="papers.html#l10">L10</a>, <a href="papers.html#n8">N8</a> · <a href="videos/#t16">4 YouTube lessons</a> · <a href="./#t16">Open in the hub</a></span></p>
+</section>
+<section id="t17" class="level3">
+<h3>T17. Sliding window protocols: Go-Back-N ARQ and Selective Repeat ARQ</h3>
+<p><strong>In one line:</strong> Sliding window protocols let the sender have several frames outstanding (pipelining); Go-Back-N resends everything from a lost frame onward, Selective Repeat resends only the lost frame.</p>
+<p><strong>Sequence numbers:</strong> with an m-bit field, numbers run 0 to 2<sup>m − 1, modulo 2</sup>m.</p>
+<p><strong>Go-Back-N ARQ:</strong></p>
+<ul>
+<li>Send window size up to <strong>2^m − 1</strong>; receive window size <strong>1</strong>.</li>
+<li>Receiver accepts frames only <strong>in order</strong>; any out-of-order frame is discarded.</li>
+<li>Cumulative ACK: ACK n means all frames before n arrived.</li>
+<li>One timer (for the oldest outstanding frame); when it expires, the sender <strong>goes back</strong> and resends all outstanding frames.</li>
+<li>Simple receiver, but wastes bandwidth on noisy links.</li>
+</ul>
+<p><strong>Selective Repeat ARQ:</strong></p>
+<ul>
+<li>Send window and receive window both up to <strong>2^(m−1)</strong> (half the sequence space).</li>
+<li>Receiver buffers out-of-order frames and delivers them in order once the gap is filled.</li>
+<li><strong>NAK</strong> for the missing frame; only that frame is resent.</li>
+<li>Needs buffering and sorting at the receiver; efficient on noisy links.</li>
+</ul>
+<pre class="text"><code> Go-Back-N (m = 3, Ws = 7):  sender sends 0 1 2 3 4 ; frame 2 lost
+   receiver: 0 ok, 1 ok, 3 discard, 4 discard   -&gt; timer for 2 expires -&gt; resend 2 3 4
+ Selective Repeat (m = 3, Ws = Wr = 4): frame 2 lost
+   receiver: 0 ok, 1 ok, 3 buffered, 4 buffered -&gt; NAK 2 -&gt; resend only 2 -&gt; deliver 2 3 4</code></pre>
+<p><strong>Why those window sizes:</strong> in GBN, if Ws = 2^m, a lost batch of ACKs makes the receiver accept a whole old batch as new (sequence numbers wrap). In SR, if the windows overlap more than half the space, a resent old frame falls inside the new receive window and is accepted wrongly.</p>
+<p><strong>Comparison (Jul 2023 Q4a, Jan 2024 Q5a, Dec 2024 Q5a):</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Basis</th>
+<th>Stop-and-Wait</th>
+<th>Go-Back-N</th>
+<th>Selective Repeat</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Sender window</td>
+<td>1</td>
+<td>2^m − 1</td>
+<td>2^(m−1)</td>
+</tr>
+<tr class="even">
+<td>Receiver window</td>
+<td>1</td>
+<td>1</td>
+<td>2^(m−1)</td>
+</tr>
+<tr class="odd">
+<td>Sequence numbers needed</td>
+<td>2</td>
+<td>≥ Ws + 1</td>
+<td>≥ 2 × Ws</td>
+</tr>
+<tr class="even">
+<td>Retransmission</td>
+<td>The one frame</td>
+<td>All frames from the lost one</td>
+<td>Only the lost or damaged frame</td>
+</tr>
+<tr class="odd">
+<td>ACK type</td>
+<td>Individual</td>
+<td>Cumulative</td>
+<td>Individual (plus NAK)</td>
+</tr>
+<tr class="even">
+<td>Out-of-order frames</td>
+<td></td>
+<td>Discarded</td>
+<td>Buffered</td>
+</tr>
+<tr class="odd">
+<td>Receiver complexity</td>
+<td>Low</td>
+<td>Low</td>
+<td>High (buffers, sorting)</td>
+</tr>
+<tr class="even">
+<td>Bandwidth use</td>
+<td>Poor</td>
+<td>Wastes on resends</td>
+<td>Best</td>
+</tr>
+<tr class="odd">
+<td>Efficiency</td>
+<td>1/(1+2a)</td>
+<td>N/(1+2a) if N &lt; 1 + 2a</td>
+<td>N/(1+2a) if N &lt; 1 + 2a</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Worked (m = 3):</strong> GBN Ws = 7, Wr = 1; SR Ws = Wr = 4. (m = 4: GBN 15 and 1; SR 8 and 8.)</p>
+<p><strong>Asked in:</strong> Jul 2023 Q4a, Jan 2024 Q5a, Dec 2024 Q5a. <strong>Hot</strong> (all three papers)</p>
+<p><span class="wl">Model answers: <a href="papers.html#l12">L12</a>, <a href="papers.html#n8">N8</a> · <a href="videos/#t17">4 YouTube lessons</a> · <a href="./#t17">Open in the hub</a></span></p>
+</section>
+<section id="t18" class="level3">
+<h3>T18. HDLC (High-Level Data Link Control)</h3>
+<p><strong>In one line:</strong> HDLC is ISO’s bit-oriented data link protocol for point-to-point and multipoint links; it implements the ARQ mechanisms with bit stuffing.</p>
+<p><strong>Station types:</strong> primary (sends commands), secondary (sends responses), combined (both).</p>
+<p><strong>Configurations and transfer modes:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Mode</th>
+<th>Configuration</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>NRM</strong> (normal response mode)</td>
+<td>Unbalanced: one primary, one or more secondaries; point-to-point or multipoint</td>
+<td>Secondary sends only when the primary permits (polls)</td>
+</tr>
+<tr class="even">
+<td><strong>ABM</strong> (asynchronous balanced mode)</td>
+<td>Balanced: two combined stations, point-to-point</td>
+<td>Either side can start; the most common (LAPB in X.25 comes from it)</td>
+</tr>
+<tr class="odd">
+<td>ARM (asynchronous response mode, Tanenbaum)</td>
+<td>Unbalanced</td>
+<td>Secondary may start without permission; rarely used</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Frame format:</strong></p>
+<pre class="text"><code> | Flag     | Address   | Control   | Information (user data) | FCS        | Flag     |
+ | 01111110 | 8 or more | 8 or 16   | variable (I and U)      | 16 or 32   | 01111110 |
+                          bits         bits                       (CRC)</code></pre>
+<p><strong>Three frame types (by the control field):</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>First bits of control</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>I-frame</strong> (information)</td>
+<td>0</td>
+<td>User data; carries N(S) send sequence and N(R) acknowledgement (piggybacking), P/F bit</td>
+</tr>
+<tr class="even">
+<td><strong>S-frame</strong> (supervisory)</td>
+<td>10</td>
+<td>Flow and error control only, no data: RR (receive ready, ACK), RNR (receive not ready), REJ (reject, Go-Back-N NAK), SREJ (selective reject)</td>
+</tr>
+<tr class="odd">
+<td><strong>U-frame</strong> (unnumbered)</td>
+<td>11</td>
+<td>Link management: set mode (SABM, SNRM), DISC, UA, FRMR and so on</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Key features:</strong> bit-oriented with bit stuffing for transparency; CRC error detection; Go-Back-N or Selective Repeat through REJ and SREJ; piggybacked ACKs; supports half and full duplex; parent of LAPB, LAPD, LAPM, PPP and Frame Relay framing.</p>
+<p><strong>Asked in:</strong> Jul 2023 Q1f (features, frame structure, modes).</p>
+<p><span class="wl">Model answers: <a href="papers.html#s6">S6</a>, <a href="papers.html#l17">L17</a> · <a href="videos/#t18">1 YouTube lesson</a> · <a href="./#t18">Open in the hub</a></span></p>
+</section>
+<section id="t19" class="level3">
+<h3>T19. Point-to-Point Protocol (PPP) and the PPP stack</h3>
+<p><strong>In one line:</strong> PPP is the most common protocol for point-to-point access (dial-up, DSL, PPPoE); it is byte-oriented and adds link configuration, authentication and network-layer setup that HDLC lacks.</p>
+<p><strong>Services:</strong> defines the frame format, negotiates the link (LCP), authenticates (PAP, CHAP), carries several network-layer protocols (NCP), configures network addresses (IPCP gives the dial-up user an IP address). <strong>Does not</strong> provide flow control or a full error control (only error detection; damaged frames are dropped), and has no multipoint addressing.</p>
+<p><strong>Frame format (byte-oriented, byte stuffing with escape 01111101):</strong></p>
+<pre class="text"><code> | Flag 01111110 | Address 11111111 | Control 00000011 | Protocol 1-2 B | Payload (max 1500 default) | FCS 2-4 B | Flag |</code></pre>
+<p>Overhead about 8 bytes per frame (500-byte payload → 508 bytes, 1.6%).</p>
+<p><strong>Transition phases:</strong></p>
+<pre class="text"><code> Dead --carrier detected--&gt; Establish (LCP options) --&gt; Authenticate (PAP/CHAP, optional)
+   ^                                                          |
+   |                                                          v
+ Terminate &lt;------ done ------- Open (data) &lt;--- Network (NCP, e.g. IPCP)</code></pre>
+<p><strong>The PPP stack:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Protocol</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>LCP</strong> (Link Control Protocol)</td>
+<td>Establishes, configures, maintains and ends the link; negotiates options such as maximum payload; packets for configure, terminate, echo</td>
+</tr>
+<tr class="even">
+<td><strong>PAP</strong> (Password Authentication Protocol)</td>
+<td>Two-step: user sends name and password in plain text; server accepts or rejects. Simple, not secure</td>
+</tr>
+<tr class="odd">
+<td><strong>CHAP</strong> (Challenge Handshake Authentication Protocol)</td>
+<td>Three-way: server sends a random challenge; user returns a result computed from the challenge and the secret password; password never travels; challenge changes each time. More secure</td>
+</tr>
+<tr class="even">
+<td><strong>NCP</strong> (Network Control Protocols)</td>
+<td>One per network protocol; <strong>IPCP</strong> configures the IP link and addresses</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>HDLC vs PPP:</strong> bit-oriented vs byte-oriented; point-to-point and multipoint vs point-to-point only; full ARQ vs detection only; no authentication vs PAP and CHAP; no address negotiation vs IPCP.</p>
+<p><strong>Asked in:</strong> not yet; good Q1 short (“PPP stack”, “PAP vs CHAP”).</p>
+<p><span class="wl">Model answers: <a href="papers.html#p5">P5</a> · <a href="videos/#t19">1 YouTube lesson</a> · <a href="./#t19">Open in the hub</a></span></p>
+</section>
+<section id="t20" class="level3">
+<h3>T20. Channel allocation and random access: ALOHA, CSMA, CSMA/CD, CSMA/CA</h3>
+<p><strong>In one line:</strong> When stations share a channel, the MAC sublayer must allocate it; in random access (contention) methods no station is superior and each decides by itself when to send.</p>
+<p><strong>Channel allocation problem:</strong> <strong>static</strong> allocation (FDM or TDM fixed slices) wastes capacity with bursty traffic; <strong>dynamic</strong> allocation gives the channel on demand. Assumptions: independent stations, single channel, collisions observable, continuous or slotted time, carrier sense or not.</p>
+<pre class="text"><code>                     Multiple-access protocols
+          /                     |                      \
+ Random access            Controlled access          Channelization
+ ALOHA, CSMA,             Reservation, Polling,      FDMA, TDMA, CDMA
+ CSMA/CD, CSMA/CA         Token passing</code></pre>
+<p><strong>Pure ALOHA:</strong> send whenever there is a frame; if no ACK, wait a random back-off time and resend. Vulnerable time = <strong>2 × Tfr</strong>. Throughput S = G e^(−2G), maximum <strong>18.4%</strong> at G = 0.5.</p>
+<p><strong>Slotted ALOHA:</strong> time divided into slots of Tfr; send only at a slot start. Vulnerable time = <strong>Tfr</strong>; S = G e^(−G), maximum <strong>36.8%</strong> at G = 1. Example: 2 Mbps pure ALOHA gives at most 368 kbps useful.</p>
+<p><strong>CSMA (carrier sense multiple access):</strong> “listen before talk”. Collisions still happen because of propagation delay (vulnerable time = propagation time Tp). Persistence:</p>
+<ul>
+<li><strong>1-persistent:</strong> if busy, keep sensing; send as soon as idle (highest collision chance; used in Ethernet).</li>
+<li><strong>Non-persistent:</strong> if busy, wait a random time then sense again (fewer collisions, lower efficiency).</li>
+<li><strong>p-persistent:</strong> for slotted channels; when idle, send with probability p, else wait for the next slot.</li>
+</ul>
+<p><strong>CSMA/CD (collision detection), wired Ethernet:</strong></p>
+<ol type="1">
+<li>Sense the carrier; wait while busy (1-persistent).</li>
+<li>Send the frame while monitoring the line.</li>
+<li>If a collision is detected, stop, send a <strong>jam signal</strong>, increment attempts K.</li>
+<li>Wait a random back-off: pick R from 0 to 2^K − 1 (K ≤ 10), wait R × slot time (<strong>binary exponential back-off</strong>); give up after 15 attempts.</li>
+<li>Minimum frame rule: Tfr ≥ 2 × Tp (so the sender is still sending when the collision returns). 10 Mbps Ethernet: 512 bits = <strong>64 bytes</strong>.</li>
+</ol>
+<p><strong>CSMA/CA (collision avoidance), wireless LANs:</strong> collisions cannot be detected in wireless (a station cannot hear while sending, signal fades, hidden stations). So it avoids them:</p>
+<ol type="1">
+<li>Sense the channel; when idle, wait an <strong>IFS</strong> (interframe space: DIFS).</li>
+<li>Wait a random number of slots of the <strong>contention window</strong> (binary exponential); pause the timer when the channel is busy.</li>
+<li>Send the frame (optionally after <strong>RTS/CTS</strong> handshake to reserve the channel; neighbours set their <strong>NAV</strong>).</li>
+<li>Wait for an <strong>ACK</strong> within a time-out (SIFS); no ACK means collision, so retry.</li>
+</ol>
+<pre class="text"><code> CSMA/CD                              CSMA/CA
+ sense -&gt; send+listen -&gt; collision?   sense idle -&gt; DIFS -&gt; back-off slots -&gt;
+   yes: jam, back-off, retry           RTS -&gt; CTS -&gt; data -&gt; ACK (after SIFS)
+   no : done                           no ACK = collision -&gt; bigger window, retry</code></pre>
+<p><strong>CSMA/CD vs CSMA/CA (Dec 2024 Q4a):</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Basis</th>
+<th>CSMA/CD</th>
+<th>CSMA/CA</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Idea</td>
+<td>Detect the collision, then recover</td>
+<td>Avoid the collision before it happens</td>
+</tr>
+<tr class="even">
+<td>Medium</td>
+<td>Wired (802.3 Ethernet)</td>
+<td>Wireless (802.11 Wi-Fi)</td>
+</tr>
+<tr class="odd">
+<td>Collision handling</td>
+<td>Jam signal, binary exponential back-off</td>
+<td>IFS, contention window, ACK, RTS/CTS</td>
+</tr>
+<tr class="even">
+<td>When it acts</td>
+<td>After a collision</td>
+<td>Before sending</td>
+</tr>
+<tr class="odd">
+<td>ACK</td>
+<td>Not needed (collision is seen)</td>
+<td>Needed for every frame</td>
+</tr>
+<tr class="even">
+<td>Efficiency</td>
+<td>High on light load; degrades with load</td>
+<td>Lower overhead control; stable</td>
+</tr>
+<tr class="odd">
+<td>Hidden station problem</td>
+<td>Not applicable</td>
+<td>Solved by RTS/CTS</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Asked in:</strong> Jul 2023 Q5a (carrier sense, CSMA/CD, CSMA/CA with diagram), Q5b(ii) (pure and slotted ALOHA); Dec 2024 Q4a. <strong>Hot</strong></p>
+<p><span class="wl">Model answers: <a href="papers.html#l14">L14</a>, <a href="papers.html#l15">L15</a>, <a href="papers.html#n13">N13</a> · <a href="videos/#t20">4 YouTube lessons</a> · <a href="./#t20">Open in the hub</a></span></p>
+</section>
+<section id="t21" class="level3">
+<h3>T21. Controlled access: reservation, polling, token passing</h3>
+<p><strong>In one line:</strong> In controlled access, stations consult one another to find which station has the right to send; a station cannot send unless it is authorised.</p>
+<ol type="1">
+<li><strong>Reservation:</strong> time is divided into intervals; each interval begins with a <strong>reservation frame</strong> of N mini-slots (one per station). A station that wants to send sets its mini-slot; data frames follow in that order. Collision free.</li>
+<li><strong>Polling:</strong> a <strong>primary</strong> device controls the link; the others are secondaries.
+<ul>
+<li><strong>Select:</strong> primary has data for a secondary: sends SEL, waits for ACK, sends data.</li>
+<li><strong>Poll:</strong> primary asks each secondary in turn “anything to send?”; a secondary replies with data or NAK.</li>
+<li>Drawback: if the primary fails, the whole system stops; polling overhead.</li>
+</ul></li>
+<li><strong>Token passing:</strong> stations form a <strong>logical ring</strong> with predecessor and successor; a special frame, the <strong>token</strong>, circulates; only the holder may send, and it passes the token on when done or when its token holding time ends. Needs <strong>token management</strong> (limit holding time, monitor lost or duplicate tokens, priorities). Physical forms: physical ring (Token Ring), dual ring (FDDI), bus ring (Token Bus), star ring (Token Ring with a hub, MAU).</li>
+</ol>
+<pre class="text"><code> Polling:  Primary --poll--&gt; A (NAK)    Token passing:   A --&gt; B --&gt; C --&gt; D
+           Primary --poll--&gt; B (data)                     ^                 |
+           Primary --ACK---&gt; B                            +-------token-----+</code></pre>
+<p><strong>Worst-case wait (token):</strong> (N − 1) × token holding time. 20 stations, 3 ms each → 57 ms.</p>
+<p><strong>Asked in:</strong> Jul 2023 Q5b(i) (controlled protocols), Dec 2024 Q4b (token ring and polling).</p>
+<p><span class="wl">Model answers: <a href="papers.html#l15">L15</a>, <a href="papers.html#l11">L11</a> · <a href="videos/#t21">3 YouTube lessons</a> · <a href="./#t21">Open in the hub</a></span></p>
+</section>
+<section id="t22" class="level3">
+<h3>T22. Channelization: FDMA, TDMA, CDMA</h3>
+<p><strong>In one line:</strong> Channelization shares the bandwidth of a link among stations in time, frequency or code.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>How</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>FDMA</strong></td>
+<td>Bandwidth split into frequency bands, one per station, with guard bands; each band is the station’s all the time</td>
+<td>1G cellular (AMPS); 15 MHz among 3 stations → 5 MHz each</td>
+</tr>
+<tr class="even">
+<td><strong>TDMA</strong></td>
+<td>Stations share the whole bandwidth in turns; each has a <strong>time slot</strong>; needs synchronisation and guard times</td>
+<td>GSM 2G; 10 ms frame, 10 stations → 1 ms slot</td>
+</tr>
+<tr class="odd">
+<td><strong>CDMA</strong></td>
+<td>All stations send at the same time on the whole band; each data bit multiplied by the station’s <strong>chip sequence</strong> (orthogonal Walsh codes); receiver multiplies by the wanted code to extract its data</td>
+<td>3G cellular, IS-95</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>CDMA example (4 stations, chips c1 = [+1 +1 +1 +1], c2 = [+1 −1 +1 −1], c3 = [+1 +1 −1 −1], c4 = [+1 −1 −1 +1]):</strong> bit 0 = −1, bit 1 = +1, silent = 0. Channel adds all d_i × c_i. Receiver for station 2 takes the inner product of the channel signal with c2 and divides by 4 to get d2. Orthogonality: c_i · c_j = 0 for i ≠ j, c_i · c_i = 4.</p>
+<p><strong>FDMA vs FDM, TDMA vs TDM:</strong> FDM and TDM are physical layer multiplexing for one source line; FDMA and TDMA are data link access methods for independent stations.</p>
+<p><strong>Asked in:</strong> Jul 2023 Q4b(ii) (channelization in MAC).</p>
+<p><span class="wl">Model answers: <a href="papers.html#l13">L13</a> · <a href="videos/#t22">1 YouTube lesson</a> · <a href="./#t22">Open in the hub</a></span></p>
+</section>
+<section id="t23" class="level3">
+<h3>T23. IEEE 802.3 Ethernet and high-speed LANs</h3>
+<p><strong>In one line:</strong> IEEE 802.3 (Ethernet) is the wired LAN standard using CSMA/CD at 10 Mbps, extended to Fast, Gigabit and 10-Gigabit Ethernet.</p>
+<p><strong>IEEE Project 802:</strong> splits the data link layer into <strong>LLC</strong> (802.2) and <strong>MAC</strong>; defines the physical layer per LAN: 802.3 Ethernet, 802.4 Token Bus, 802.5 Token Ring, 802.11 wireless.</p>
+<p><strong>802.3 MAC frame:</strong></p>
+<pre class="text"><code> | Preamble 7 B | SFD 1 B | Dest addr 6 B | Src addr 6 B | Length/Type 2 B | Data + pad 46-1500 B | CRC 4 B |
+   10101010 x7   10101011
+ Minimum frame 64 bytes (512 bits), maximum 1518 bytes (header + data + CRC)</code></pre>
+<ul>
+<li>Preamble (56 alternating bits) for synchronisation, SFD (start frame delimiter) ends in 11.</li>
+<li><strong>48-bit MAC address</strong> (6 bytes, hex, for example 06:01:02:01:2C:4B); first bit of first byte 0 = unicast, 1 = multicast; broadcast = all 1s.</li>
+<li>Minimum length 64 bytes so a collision is heard while sending (2 × Tp); padding added if data &lt; 46 bytes.</li>
+<li>Manchester encoding in 10 Mbps.</li>
+</ul>
+<p><strong>Standard (10 Mbps) Ethernet:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>Medium</th>
+<th>Max segment</th>
+<th>Topology</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>10Base5 (thick)</td>
+<td>Thick coax</td>
+<td>500 m</td>
+<td>Bus</td>
+</tr>
+<tr class="even">
+<td>10Base2 (thin)</td>
+<td>Thin coax</td>
+<td>185 m</td>
+<td>Bus</td>
+</tr>
+<tr class="odd">
+<td>10Base-T</td>
+<td>2 pairs UTP</td>
+<td>100 m</td>
+<td>Star (hub)</td>
+</tr>
+<tr class="even">
+<td>10Base-F</td>
+<td>2 fibres</td>
+<td>2000 m</td>
+<td>Star</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Changes in the standard:</strong> bridged Ethernet (splits collision domains), switched Ethernet (each station its own segment), full-duplex Ethernet (no CSMA/CD needed).</p>
+<p><strong>High-speed LANs:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Standard</th>
+<th>Speed</th>
+<th>IEEE</th>
+<th>Media and coding</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fast Ethernet</td>
+<td>100 Mbps</td>
+<td>802.3u</td>
+<td>100Base-TX (Cat 5 UTP, MLT-3, 4B/5B), 100Base-FX (fibre, NRZ-I, 4B/5B), 100Base-T4 (Cat 3, 8B/6T); autonegotiation</td>
+</tr>
+<tr class="even">
+<td>Gigabit Ethernet</td>
+<td>1 Gbps</td>
+<td>802.3z / 802.3ab</td>
+<td>1000Base-SX, LX (fibre, 8B/10B), CX (copper), T (Cat 5, 4D-PAM5); mostly full duplex; carrier extension and frame bursting in half duplex</td>
+</tr>
+<tr class="odd">
+<td>10-Gigabit Ethernet</td>
+<td>10 Gbps</td>
+<td>802.3ae</td>
+<td>Fibre only originally; full duplex only; LAN and WAN uses</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Asked in:</strong> Dec 2024 Q5b (compare 802.11 and 802.3).</p>
+<p><span class="wl">Model answers: <a href="papers.html#l16">L16</a> · <a href="videos/#t23">1 YouTube lesson</a> · <a href="./#t23">Open in the hub</a></span></p>
+</section>
+<section id="t24" class="level3">
+<h3>T24. IEEE 802.11 wireless LAN</h3>
+<p><strong>In one line:</strong> IEEE 802.11 is the wireless LAN standard covering the physical and data link layers, using CSMA/CA (DCF) with optional polling (PCF).</p>
+<p><strong>Architecture:</strong></p>
+<pre class="text"><code>   ESS (extended service set)
+   +---- BSS 1 ----+                 +---- BSS 2 ----+
+   |  STA   STA    |                 |   STA   STA   |
+   |     [AP]------+==== distribution system ====+---[AP]   |
+   +---------------+   (wired LAN backbone)          +---------------+
+   BSS without an AP = ad hoc network (IBSS)</code></pre>
+<ul>
+<li><strong>BSS</strong> (basic service set): stations plus an optional <strong>access point (AP)</strong>; without AP it is an <strong>ad hoc</strong> network, with AP an infrastructure network.</li>
+<li><strong>ESS</strong>: two or more BSSs with APs joined by a <strong>distribution system</strong> (usually wired Ethernet).</li>
+<li><strong>Station mobility types:</strong> no-transition, BSS-transition, ESS-transition.</li>
+</ul>
+<p><strong>MAC sublayer:</strong></p>
+<ul>
+<li><strong>DCF</strong> (distributed coordination function): CSMA/CA with DIFS, back-off, RTS/CTS, SIFS, ACK and <strong>NAV</strong> (network allocation vector: neighbours stay quiet for the time in the RTS/CTS).</li>
+<li><strong>PCF</strong> (point coordination function): optional, AP polls stations (contention-free period) for time-sensitive traffic; uses PIFS, shorter than DIFS so it gets priority.</li>
+<li><strong>Fragmentation</strong> of large frames in noisy wireless.</li>
+<li><strong>Frame:</strong> FC (frame control), D (duration), <strong>four address fields</strong> (meaning depends on To DS / From DS bits), SC (sequence control), body up to 2312 bytes, FCS. Types: management, control (RTS, CTS, ACK), data.</li>
+</ul>
+<p><strong>Hidden station problem:</strong> B and C cannot hear each other but both reach A; both may send to A and collide. <strong>RTS/CTS</strong> solves it: A’s CTS is heard by both. <strong>Exposed station problem:</strong> C stays silent though its transmission would not interfere; RTS/CTS does not fully solve this.</p>
+<p><strong>Physical layers:</strong> 802.11 FHSS and DSSS (2.4 GHz, 1-2 Mbps), infrared; 802.11a OFDM (5 GHz, 54 Mbps); 802.11b HR-DSSS (2.4 GHz, 11 Mbps); 802.11g OFDM (2.4 GHz, 54 Mbps); later 802.11n (MIMO, 600 Mbps), 802.11ac and ax (Wi-Fi 5 and 6).</p>
+<p><strong>802.3 vs 802.11 (Dec 2024 Q5b):</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Basis</th>
+<th>IEEE 802.3 Ethernet</th>
+<th>IEEE 802.11 Wi-Fi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Medium</td>
+<td>Wired: coax, UTP, fibre</td>
+<td>Wireless: radio (2.4 and 5 GHz), infrared</td>
+</tr>
+<tr class="even">
+<td>Access method</td>
+<td>CSMA/CD (or full duplex, none)</td>
+<td>CSMA/CA (DCF), optional PCF polling</td>
+</tr>
+<tr class="odd">
+<td>Collision</td>
+<td>Detected</td>
+<td>Avoided (cannot be detected)</td>
+</tr>
+<tr class="even">
+<td>ACK</td>
+<td>None at MAC</td>
+<td>Every unicast frame ACKed</td>
+</tr>
+<tr class="odd">
+<td>Addresses in frame</td>
+<td>2</td>
+<td>Up to 4</td>
+</tr>
+<tr class="even">
+<td>Max payload</td>
+<td>1500 bytes</td>
+<td>2312 bytes</td>
+</tr>
+<tr class="odd">
+<td>Topology</td>
+<td>Bus or star (switch)</td>
+<td>BSS, ESS, ad hoc</td>
+</tr>
+<tr class="even">
+<td>Mobility</td>
+<td>None</td>
+<td>Roaming between APs</td>
+</tr>
+<tr class="odd">
+<td>Security</td>
+<td>Physical access</td>
+<td>Needs encryption (WEP, WPA2, WPA3)</td>
+</tr>
+<tr class="even">
+<td>Speed today</td>
+<td>1 to 100 Gbps</td>
+<td>Up to several Gbps shared</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Asked in:</strong> Jul 2023 Q7a (detailed description), Dec 2024 Q5b. <strong>Hot</strong></p>
+<p><span class="wl">Model answers: <a href="papers.html#l16">L16</a> · <a href="videos/#t24">2 YouTube lessons</a> · <a href="./#t24">Open in the hub</a></span></p>
+</section>
+<section id="t25" class="level3">
+<h3>T25. Token Ring, Token Bus and FDDI</h3>
+<p><strong>In one line:</strong> These are token-passing LANs: Token Ring (802.5) uses a physical ring, Token Bus (802.4) a logical ring on a bus, and FDDI a dual fibre ring at 100 Mbps.</p>
+<p><strong>Token Ring (IEEE 802.5):</strong> 4 or 16 Mbps; stations in a ring (physically a star of lobes on a MAU, multistation access unit, so a failed station can be bypassed); Differential Manchester encoding.</p>
+<ol type="1">
+<li>A free token (3 bytes: SD, AC, ED) circulates.</li>
+<li>A station with data <strong>captures</strong> the token, changes it to a frame start and sends its frame.</li>
+<li>Each station repeats the frame; the destination <strong>copies</strong> it and sets the frame status bits (address recognised, frame copied).</li>
+<li>The frame returns to the sender, which <strong>removes</strong> it and releases a new token (early token release allowed in 16 Mbps).</li>
+<li><strong>Priority and reservation bits</strong> in the access control field; a <strong>monitor station</strong> removes orphan frames and regenerates a lost token.</li>
+</ol>
+<p>Deterministic, collision free, bounded wait: worst case (N − 1) × THT.</p>
+<p><strong>Token Bus (IEEE 802.4):</strong> physically a bus or tree (coax, broadband), logically a ring: each station knows its predecessor and successor addresses; the token passes in descending address order. Deterministic like a ring but robust like a bus; used in factory automation (MAP). Needs ring maintenance (adding and removing stations, lost token recovery).</p>
+<p><strong>FDDI (Fiber Distributed Data Interface, ANSI X3T9.5):</strong></p>
+<pre class="text"><code>   Primary ring (clockwise)  ------&gt;        Break between B and C:
+   A ===== B ===== C ===== D                 B and C &quot;wrap&quot;: primary joins secondary,
+   &lt;------ Secondary ring (anticlockwise)    one long ring keeps working
+   DAS: dual-attached station (both rings);  SAS: single-attached via a concentrator</code></pre>
+<ul>
+<li>100 Mbps, optical fibre (multimode), <strong>4B/5B + NRZ-I</strong> encoding.</li>
+<li><strong>Dual counter-rotating rings:</strong> primary carries data; secondary is the backup. On a cable break the stations next to it <strong>wrap</strong> the rings into one: self-healing.</li>
+<li>Up to 1000 stations, ring up to about 200 km (100 km per ring), 2 km between stations.</li>
+<li>Timed token: synchronous (guaranteed time, for real-time traffic) and asynchronous frames; <strong>TTRT</strong> (target token rotation time), THT, TRT timers.</li>
+<li>Used as a campus backbone joining Ethernet LANs; CDDI is the copper version.</li>
+</ul>
+<p><strong>FDDI vs Token Ring:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Basis</th>
+<th>Token Ring</th>
+<th>FDDI</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Standard</td>
+<td>IEEE 802.5</td>
+<td>ANSI X3T9.5 (ISO 9314)</td>
+</tr>
+<tr class="even">
+<td>Speed</td>
+<td>4 / 16 Mbps</td>
+<td>100 Mbps</td>
+</tr>
+<tr class="odd">
+<td>Medium</td>
+<td>Copper (STP/UTP)</td>
+<td>Optical fibre</td>
+</tr>
+<tr class="even">
+<td>Ring</td>
+<td>Single</td>
+<td>Dual counter-rotating</td>
+</tr>
+<tr class="odd">
+<td>Encoding</td>
+<td>Differential Manchester</td>
+<td>4B/5B with NRZ-I</td>
+</tr>
+<tr class="even">
+<td>Token release</td>
+<td>After the frame returns (or early)</td>
+<td>Immediately after sending (early release)</td>
+</tr>
+<tr class="odd">
+<td>Fault tolerance</td>
+<td>Bypass at MAU</td>
+<td>Ring wrapping</td>
+</tr>
+<tr class="even">
+<td>Distance</td>
+<td>Building</td>
+<td>Campus, up to 200 km</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Asked in:</strong> Jul 2023 Q1c (FDDI over token ring), Dec 2024 Q4b (token ring). <strong>Hot</strong></p>
+<p><span class="wl">Model answers: <a href="papers.html#s3">S3</a>, <a href="papers.html#l11">L11</a>, <a href="papers.html#p4">P4</a>, <a href="papers.html#n15">N15</a> · <a href="videos/#t25">2 YouTube lessons</a> · <a href="./#t25">Open in the hub</a></span></p>
+</section>
+<section id="t26" class="level3">
+<h3>T26. Network devices: repeaters, hubs, bridges, switches, routers, gateways</h3>
+<p><strong>In one line:</strong> Connecting devices join hosts and networks and work at different layers: the higher the layer, the more they understand of the frame or packet.</p>
+<pre class="text"><code> Layer 7-5 |  Gateway (application gateway, protocol converter)
+ Layer 3   |  Router, layer-3 switch          (IP address)
+ Layer 2   |  Bridge, layer-2 switch          (MAC address)
+ Layer 1   |  Repeater, hub                    (bits only)
+           |  Passive hub (connector, below layer 1)</code></pre>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Device</th>
+<th>Layer</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Repeater</strong></td>
+<td>Physical</td>
+<td><strong>Regenerates</strong> the bit pattern (not just amplifies) to extend a segment; joins segments of the same LAN; no filtering</td>
+</tr>
+<tr class="even">
+<td><strong>Hub</strong> (active)</td>
+<td>Physical</td>
+<td>Multiport repeater; forwards every bit to every port; one collision domain, one broadcast domain; star wiring</td>
+</tr>
+<tr class="odd">
+<td><strong>Bridge</strong></td>
+<td>Data link</td>
+<td>Filters by MAC address with a forwarding table; <strong>learning bridge</strong> builds the table from source addresses; floods unknown destinations; separates collision domains; <strong>Spanning Tree Protocol</strong> removes loops in redundant bridged LANs</td>
+</tr>
+<tr class="even">
+<td><strong>Switch</strong> (layer 2)</td>
+<td>Data link</td>
+<td>Multiport bridge; each port its own collision domain, dedicated bandwidth, full duplex; store-and-forward or cut-through</td>
+</tr>
+<tr class="odd">
+<td><strong>Router</strong></td>
+<td>Network</td>
+<td>Routes packets between different networks by IP address using routing tables; separates broadcast domains; has an address on each interface</td>
+</tr>
+<tr class="even">
+<td><strong>Layer-3 switch</strong></td>
+<td>Network</td>
+<td>Router with switching hardware, fast</td>
+</tr>
+<tr class="odd">
+<td><strong>Gateway</strong></td>
+<td>Up to application</td>
+<td>Joins networks with different protocols; translates formats (for example email gateway); today often means the router to the Internet</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Router vs switch (Jan 2024 Q1b):</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Basis</th>
+<th>Switch</th>
+<th>Router</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Layer</td>
+<td>Data link (2)</td>
+<td>Network (3)</td>
+</tr>
+<tr class="even">
+<td>Address used</td>
+<td>MAC address</td>
+<td>IP address</td>
+</tr>
+<tr class="odd">
+<td>Joins</td>
+<td>Devices within one LAN</td>
+<td>Different networks (LAN to WAN, Internet)</td>
+</tr>
+<tr class="even">
+<td>Table</td>
+<td>MAC address table (learned)</td>
+<td>Routing table (static or by routing protocols)</td>
+</tr>
+<tr class="odd">
+<td>Broadcast</td>
+<td>Forwards broadcasts (one broadcast domain)</td>
+<td>Blocks broadcasts (each port a broadcast domain)</td>
+</tr>
+<tr class="even">
+<td>Collision domain</td>
+<td>Each port</td>
+<td>Each port</td>
+</tr>
+<tr class="odd">
+<td>Data unit</td>
+<td>Frame</td>
+<td>Packet</td>
+</tr>
+<tr class="even">
+<td>Extra</td>
+<td>VLANs</td>
+<td>NAT, firewall, path choice, fragmentation</td>
+</tr>
+<tr class="odd">
+<td>Speed</td>
+<td>Faster (hardware)</td>
+<td>Slower (more processing)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Collision and broadcast domains (16 devices):</strong> hub: 1 collision domain; switch: 16 collision domains, 1 broadcast domain; router: each interface a broadcast domain.</p>
+<p><strong>Backbone networks and VLANs (from the same deck):</strong> bus or star backbone joining LANs; <strong>VLAN</strong> groups stations by software, not by wiring, so a switch’s ports are split into separate broadcast domains (membership by port, MAC, IP or multicast; IEEE 802.1Q tagging).</p>
+<p><strong>Firewall</strong> (Jan 2024 Q1f iii): a device or software that filters traffic between a trusted internal network and an untrusted one (the Internet) using rules. <strong>Packet-filter firewall</strong> (network layer: checks source and destination IP, ports, protocol) and <strong>proxy firewall</strong> (application layer: examines the message content). <span class="bn">Beyond slides</span></p>
+<p><strong>Asked in:</strong> Jan 2024 Q1b (router vs switch), Q1f(iii) (firewall).</p>
+<p><span class="wl">Model answers: <a href="papers.html#s8">S8</a>, <a href="papers.html#s12">S12</a>, <a href="papers.html#p6">P6</a> · <a href="videos/#t26">2 YouTube lessons</a> · <a href="./#t26">Open in the hub</a></span></p>
+</section>
+<section id="u2-test" class="level3">
+<h3>Unit II quick self-test</h3>
+<ol type="1">
+<li>Bit-stuff 01111110. (011111010.)</li>
+<li>Stop-and-Wait efficiency with a = 5? (1/11 = 9.1%.)</li>
+<li>m = 4: Go-Back-N windows? (Send 15, receive 1.) Selective Repeat? (8 and 8.)</li>
+<li>Maximum throughput of slotted ALOHA? (36.8%.)</li>
+<li>Why does Wi-Fi use CSMA/CA, not CSMA/CD? (A station cannot detect collisions while sending; hidden stations; fading.)</li>
+<li>Minimum Ethernet frame? (64 bytes.)</li>
+<li>Which HDLC frame carries REJ and SREJ? (S-frame.)</li>
+<li>Which PPP protocol never sends the password? (CHAP.)</li>
+<li>FDDI recovers from a cable break by? (Wrapping onto the secondary ring.)</li>
+<li>Which device separates broadcast domains? (Router.)</li>
+</ol>
+</section>
+</section>
+<section id="unit-3" class="level2">
+<h2>Unit III: Network layer</h2>
+<section id="u3-glance" class="level3">
+<h3>Unit III at a glance</h3>
+<p>Unit III takes a packet from source host to destination host across many networks. It covers what the network layer must do (design issues, delivery, forwarding), how routes are found (routing algorithms), how overload is handled (congestion control, leaky and token bucket), how networks are joined (internetworking, tunnelling, NAT), IPv4 addressing (classful, classless, subnetting), the IPv4 datagram and fragmentation, the helper protocols (ARP, RARP, ICMP, IGMP) and IPv6 with ICMPv6.</p>
+<p><strong>Hot in past papers:</strong> IPv4 classful addressing (all 3 papers), ARP/RARP and ICMP/IGMP (2), fragmentation numerical (2), leaky bucket (2), IPv4 vs IPv6 (2), subnetting (2), congestion control (2).</p>
+</section>
+<section id="t27" class="level3">
+<h3>T27. Network layer design issues and host-to-host delivery</h3>
+<p><strong>In one line:</strong> The network layer is responsible for <strong>source-to-destination (host-to-host)</strong> delivery of packets, possibly across multiple networks, using logical (IP) addresses and routing.</p>
+<p><strong>Design issues (Tanenbaum):</strong></p>
+<ol type="1">
+<li><strong>Store-and-forward packet switching:</strong> a router receives the whole packet, checks it, stores it and forwards it to the next router.</li>
+<li><strong>Services provided to the transport layer:</strong> independent of router technology, transport layer shielded from the number and type of routers, uniform network addresses. Debate: connectionless (Internet) or connection-oriented (telephone companies).</li>
+<li><strong>Implementation of connectionless service:</strong> datagram network, each router has a routing table.</li>
+<li><strong>Implementation of connection-oriented service:</strong> virtual-circuit network, a VC table at each router.</li>
+<li><strong>Comparison of virtual-circuit and datagram networks</strong> (setup, addressing, state, routing, router failure, QoS, congestion control).</li>
+</ol>
+<p><strong>Other duties (Forouzan):</strong> logical addressing, routing, fragmentation to fit the next link’s MTU, packetising, internetworking, error reporting (through ICMP).</p>
+<p><strong>Delivery:</strong></p>
+<ul>
+<li><strong>Direct delivery:</strong> source and destination on the same network, or the last router to the destination host. The sender uses ARP to find the destination’s MAC.</li>
+<li><strong>Indirect delivery:</strong> destination on another network; the packet goes from router to router. A delivery always ends with one direct delivery.</li>
+</ul>
+<p><strong>Forwarding techniques (to keep routing tables small):</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Technique</th>
+<th>Idea</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Next-hop method</td>
+<td>Table holds only the address of the next hop, not the whole route</td>
+</tr>
+<tr class="even">
+<td>Network-specific method</td>
+<td>One entry per destination network, not per host</td>
+</tr>
+<tr class="odd">
+<td>Host-specific method</td>
+<td>Entry for a particular host (testing, security, control)</td>
+</tr>
+<tr class="even">
+<td>Default method</td>
+<td>One default route (0.0.0.0) for everything else</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Forwarding with classless addresses:</strong> routing table has mask, network address, next hop, interface; the router ANDs the destination with each mask and picks the <strong>longest prefix match</strong>.</p>
+<p><strong>Process-to-process vs host-to-host delivery (Jul 2023 Q3d):</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Host-to-host (node-to-node via routers)</th>
+<th>Process-to-process</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Network layer</td>
+<td>Transport layer</td>
+</tr>
+<tr class="even">
+<td>Uses IP address (32-bit)</td>
+<td>Uses port number (16-bit) plus IP address = socket</td>
+</tr>
+<tr class="odd">
+<td>Gets the packet to the right computer</td>
+<td>Gets the message to the right program on that computer</td>
+</tr>
+<tr class="even">
+<td>IP: unreliable, connectionless</td>
+<td>UDP (unreliable) or TCP (reliable)</td>
+</tr>
+</tbody>
+</table></div>
+<p>(And hop-to-hop or node-to-node delivery is the data link layer.)</p>
+<p><strong>Asked in:</strong> Jul 2023 Q3d (with T36).</p>
+<p><span class="wl">Model answers: <a href="papers.html#l4">L4</a> · <a href="videos/#t27">2 YouTube lessons</a> · <a href="./#t27">Open in the hub</a></span></p>
+</section>
+<section id="t28" class="level3">
+<h3>T28. Routing algorithms</h3>
+<p><strong>In one line:</strong> A routing algorithm decides which output line an incoming packet should go on, by building routing tables that give the best (least-cost) path.</p>
+<p><strong>Properties wanted:</strong> correctness, simplicity, robustness, stability, fairness, efficiency. <strong>Optimality principle:</strong> if router J is on the optimal path from I to K, the optimal path from J to K lies on the same route; all optimal routes to a destination form a <strong>sink tree</strong>.</p>
+<p><strong>Adaptive vs non-adaptive (Jan 2024 Q1d):</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Non-adaptive (static)</th>
+<th>Adaptive (dynamic)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Routes computed in advance, loaded at boot</td>
+<td>Routes change with the current topology and traffic</td>
+</tr>
+<tr class="even">
+<td>Do not respond to failures or load</td>
+<td>Respond to failures and congestion</td>
+</tr>
+<tr class="odd">
+<td>Simple, no routing traffic</td>
+<td>Needs routing information exchange (overhead)</td>
+</tr>
+<tr class="even">
+<td>Examples: shortest path computed offline, flooding</td>
+<td>Distance vector (RIP), link state (OSPF)</td>
+</tr>
+<tr class="odd">
+<td>Good for small, stable networks</td>
+<td>Good for large, changing networks</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>1. Shortest path routing (Dijkstra; Jan 2024 Q6b):</strong> build a graph (routers as nodes, links as edges with costs: distance, delay, hops). Each node starts tentative; the start node is made permanent; neighbours of the newest permanent node get tentative labels (distance, predecessor); the tentative node with the smallest label becomes permanent; repeat until all are permanent.</p>
+<p><strong>Worked example</strong> (links: A-B 2, A-C 5, B-C 1, B-D 4, C-D 1, C-E 3, D-E 1), from A:</p>
+<pre class="text"><code> Links (cost):  A-B 2   A-C 5   B-C 1   B-D 4   C-D 1   C-E 3   D-E 1
+
+           2            4
+      A ------- B ------------ D
+       \        |            / |
+      5 \     1 |        1  /  | 1
+         \      |          /   |
+          &#39;---- C --------&#39;    |
+                 &#39;------3----- E</code></pre>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Permanent</th>
+<th>B</th>
+<th>C</th>
+<th>D</th>
+<th>E</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>A</td>
+<td>2 (A)</td>
+<td>5 (A)</td>
+<td>∞</td>
+<td>∞</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>A, B</td>
+<td></td>
+<td><strong>3 (B)</strong></td>
+<td>6 (B)</td>
+<td>∞</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>A, B, C</td>
+<td></td>
+<td></td>
+<td><strong>4 (C)</strong></td>
+<td>6 (C)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>A, B, C, D</td>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>5 (D)</strong></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>all</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Shortest paths: B = 2 (A-B), C = 3 (A-B-C), D = 4 (A-B-C-D), E = 5 (A-B-C-D-E). Routing table of A: every destination has next hop <strong>B</strong>.</p>
+<p><strong>2. Flooding:</strong> every incoming packet is sent on every line except the one it came in on. Creates huge duplicates; control with a hop counter or sequence numbers; <strong>selective flooding</strong> sends only on lines going roughly the right way. Robust (military), always finds the shortest path, used as a benchmark and to spread link-state packets.</p>
+<p><strong>3. Distance vector routing (Bellman-Ford; RIP):</strong> each router keeps a table (vector) of the best known distance to every destination and the line to use; it shares its table <strong>only with its neighbours</strong>, periodically; on receiving a neighbour’s vector it updates: D(x) = min over neighbours (cost to neighbour + neighbour’s distance to x). Problem: <strong>count-to-infinity</strong> (bad news travels slowly). Fixes: split horizon, poison reverse, define infinity as 16 (RIP).</p>
+<p><strong>4. Link state routing (OSPF):</strong> each router (1) discovers its neighbours (HELLO packets), (2) measures the cost to each, (3) builds a <strong>link state packet (LSP)</strong>, (4) <strong>floods</strong> the LSP to all routers, (5) computes shortest paths with <strong>Dijkstra</strong> to build its own tree and table. Every router has the whole topology; converges fast; no count-to-infinity; more memory and computation.</p>
+<p><strong>Distance vector vs link state:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Basis</th>
+<th>Distance vector</th>
+<th>Link state</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Information shared</td>
+<td>Whole table</td>
+<td>Only its own links (LSP)</td>
+</tr>
+<tr class="even">
+<td>Shared with</td>
+<td>Neighbours only</td>
+<td>All routers (flooding)</td>
+</tr>
+<tr class="odd">
+<td>When</td>
+<td>Periodically</td>
+<td>When a link changes</td>
+</tr>
+<tr class="even">
+<td>Algorithm</td>
+<td>Bellman-Ford</td>
+<td>Dijkstra</td>
+</tr>
+<tr class="odd">
+<td>Knowledge</td>
+<td>Neighbours’ view</td>
+<td>Whole topology</td>
+</tr>
+<tr class="even">
+<td>Convergence</td>
+<td>Slow, count-to-infinity</td>
+<td>Fast</td>
+</tr>
+<tr class="odd">
+<td>Example</td>
+<td>RIP</td>
+<td>OSPF</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>5. Hierarchical routing:</strong> routers grouped into regions (areas, autonomous systems); each router knows its region in detail and only a route to other regions. Interior protocols (RIP, OSPF) inside an AS; exterior (<strong>BGP</strong>, path vector routing) between ASs.</p>
+<p><strong>6. Broadcast and multicast routing:</strong> broadcast by flooding or reverse path forwarding; multicast with source-based trees (DVMRP, MOSPF) or group-shared trees with a rendezvous router (CBT, PIM); <strong>RPF, RPB, RPM</strong>; MBONE uses tunnelling.</p>
+<p><strong>Asked in:</strong> Jan 2024 Q1d (adaptive vs non-adaptive), Q6b (shortest path with example).</p>
+<p><span class="wl">Model answers: <a href="papers.html#s10">S10</a>, <a href="papers.html#l22">L22</a>, <a href="papers.html#p7">P7</a> · <a href="videos/#t28">5 YouTube lessons</a> · <a href="./#t28">Open in the hub</a></span></p>
+</section>
+<section id="t29" class="level3">
+<h3>T29. Congestion control algorithms (network layer)</h3>
+<p><strong>In one line:</strong> Congestion happens when the load on the network (packets sent) is greater than its capacity (packets it can handle); congestion control keeps the load below capacity.</p>
+<p><strong>Why it matters:</strong> routers have queues; when they fill, packets are delayed and dropped, retransmissions add more load, throughput falls (<strong>congestion collapse</strong>). Delay rises sharply as load nears capacity; throughput falls after the capacity is crossed.</p>
+<pre class="text"><code> Delay |            /                 Throughput |      ____
+       |           /                             |     /    \
+       |      ___/                               |    /      \__
+       |_____/        |capacity                  |___/          |capacity
+       +------------------ load                  +------------------ load</code></pre>
+<p><strong>Two categories (Forouzan):</strong></p>
+<p><strong>Open-loop (prevention)</strong>: retransmission policy (good timers), window policy (Selective Repeat better than Go-Back-N), acknowledgement policy (fewer ACKs, cumulative), discarding policy (drop less important packets, for example in audio), admission policy (check resources before admitting a flow, used in virtual circuits).</p>
+<p><strong>Closed-loop (removal after it starts)</strong>:</p>
+<ul>
+<li><strong>Backpressure:</strong> a congested node stops receiving from the upstream node, which in turn becomes congested and pushes back toward the source (hop by hop; virtual circuits).</li>
+<li><strong>Choke packet:</strong> the congested router sends a packet straight to the <strong>source</strong> asking it to slow down (ICMP source quench in IPv4).</li>
+<li><strong>Implicit signalling:</strong> the source infers congestion from missing ACKs or delay (TCP).</li>
+<li><strong>Explicit signalling:</strong> a bit in the packet tells the source (backward, BECN) or the destination (forward, FECN) of congestion (Frame Relay).</li>
+</ul>
+<p><strong>Tanenbaum’s approaches:</strong> network provisioning, traffic-aware routing, <strong>admission control</strong>, <strong>traffic throttling</strong> (choke packets, explicit congestion notification ECN, hop-by-hop backpressure), <strong>load shedding</strong> (drop packets: “wine” policy keeps old, “milk” keeps new; <strong>RED</strong>, random early detection, drops early so TCP slows down).</p>
+<p><strong>Traffic shaping (the two buckets, asked twice):</strong></p>
+<p><strong>Leaky bucket:</strong> water poured into a bucket with a small hole leaks out at a <strong>constant rate</strong> however bursty the input; if the bucket is full, extra water spills (packets discarded).</p>
+<pre class="text"><code>   bursty input  ||| |||||   |||
+                 v
+             +-------+
+             | queue | &lt;- bucket of size b; overflow -&gt; discard
+             +---+---+
+                 | constant rate r  (one packet, or n bytes, per clock tick)
+                 v
+              network</code></pre>
+<ul>
+<li>Implementation: a FIFO queue; fixed-size packets: remove one per tick; variable-size: a counter set to n bytes per tick.</li>
+<li>Example (Forouzan): a host sends 12 Mbps for 2 s, nothing for 5 s, 2 Mbps for 3 s: 30 Mbit in 10 s. The leaky bucket sends it at a steady <strong>3 Mbps</strong> for 10 s.</li>
+<li>Shapes bursty traffic to a fixed rate; may drop packets when full; does not reward idle hosts.</li>
+</ul>
+<p><strong>Token bucket:</strong> tokens drip into a bucket at rate r (bucket holds at most c tokens); a packet (or byte) can be sent only by removing a token. An idle host saves tokens and can later send a <strong>burst</strong> up to c at once. Maximum data in time t = c + r t. Tokens overflow (are thrown away) when full, but packets are not.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Leaky bucket</th>
+<th>Token bucket</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Output at a constant rate</td>
+<td>Allows bursts up to bucket size, average rate r</td>
+</tr>
+<tr class="even">
+<td>Discards packets when the bucket is full</td>
+<td>Discards tokens when full, never packets</td>
+</tr>
+<tr class="odd">
+<td>Does not save credit for idle time</td>
+<td>Idle host saves tokens for later</td>
+</tr>
+<tr class="even">
+<td>Strict, simple</td>
+<td>Flexible, more responsive</td>
+</tr>
+</tbody>
+</table></div>
+<p>The two can be combined: token bucket then leaky bucket (bursts limited and smoothed).</p>
+<p><strong>Asked in:</strong> Jul 2023 Q4b(i) (leaky bucket), Jan 2024 Q7b (leaky bucket with example), Dec 2024 Q6a (congestion and algorithms). <strong>Hot</strong></p>
+<p><span class="wl">Model answers: <a href="papers.html#l23">L23</a>, <a href="papers.html#l24">L24</a>, <a href="papers.html#l13">L13</a> · <a href="videos/#t29">2 YouTube lessons</a> · <a href="./#t29">Open in the hub</a></span></p>
+</section>
+<section id="t30" class="level3">
+<h3>T30. Internetworking, tunnelling and NAT</h3>
+<p><strong>In one line:</strong> Internetworking connects different networks (different LANs and WANs, different protocols) into one internet; the network layer with IP and routers glues them.</p>
+<p><strong>How networks differ:</strong> service (connection-oriented or not), addressing, quality of service, maximum packet size, error and flow control, security, parameters (timers). Routers and multiprotocol routers handle the differences.</p>
+<p><strong>Need for the network layer:</strong> at the source it creates packets with logical addresses and finds the next hop; at each router it checks the destination and forwards; at the destination it checks the address and reassembles fragments. The Internet is a <strong>datagram</strong> network and its delivery is <strong>connectionless</strong>.</p>
+<p><strong>Tunnelling (Jan 2024 Q1c):</strong> carrying a packet of one network type as the <strong>payload</strong> of another network’s packet across a network that does not understand it. Example: two IPv6 islands joined across the IPv4 Internet: the edge router wraps the IPv6 packet in an IPv4 packet (protocol field 41); the far router unwraps it. Also used for VPNs (private packets inside encrypted public packets), multicast across non-multicast routers (MBONE) and mobile IP.</p>
+<pre class="text"><code> IPv6 host -- R1 ==== IPv4 network (tunnel) ==== R2 -- IPv6 host
+               | IPv4 header | IPv6 header | data |   (IPv6 packet as IPv4 payload)</code></pre>
+<p><strong>Fragmentation across networks:</strong> each network has a maximum packet size (MTU); big packets must be split. <strong>Transparent</strong> fragmentation (the exit router of a small-packet network reassembles) vs <strong>non-transparent</strong> (fragments travel to the destination host, which reassembles; used by IP). Path MTU discovery avoids it. See <a href="#t33">T33</a> for IPv4 fields.</p>
+<p><strong>NAT (network address translation):</strong> lets a site use <strong>private addresses</strong> inside (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16) and one or a few <strong>global addresses</strong> outside.</p>
+<pre class="text"><code>  172.18.3.1 --\                       translation table
+  172.18.3.2 ---[ NAT router ]------- Internet
+  172.18.3.30--/  200.24.5.8 (global)
+ Out: src 172.18.3.1:1400  -&gt;  src 200.24.5.8:2001     (table remembers the pair)
+ In : dst 200.24.5.8:2001  -&gt;  dst 172.18.3.1:1400</code></pre>
+<ul>
+<li>Outgoing packet: router replaces the private source address (and port) with the global one and records it.</li>
+<li>Incoming reply: router looks up the table and puts back the private address.</li>
+<li><strong>NAPT / PAT</strong> (port address translation) uses port numbers so many hosts share one global address.</li>
+<li>Benefits: saves IPv4 addresses, hides the internal network. Drawbacks: breaks end-to-end principle, outside hosts cannot start connections easily, problems for some protocols (FTP, IPsec).</li>
+</ul>
+<p><strong>Asked in:</strong> Jan 2024 Q1c (tunnelling).</p>
+<p><span class="wl">Model answers: <a href="papers.html#s9">S9</a>, <a href="papers.html#p8">P8</a> · <a href="videos/#t30">2 YouTube lessons</a> · <a href="./#t30">Open in the hub</a></span></p>
+</section>
+<section id="t31" class="level3">
+<h3>T31. IPv4 addressing: classful and classless</h3>
+<p><strong>In one line:</strong> An IPv4 address is a <strong>32-bit</strong> address that uniquely and universally defines the connection of a device (host or router interface) to the Internet; the address space is 2^32 = 4,294,967,296.</p>
+<p><strong>Notation:</strong> binary (01110101 10010101 00011101 00000010) or <strong>dotted decimal</strong> (117.149.29.2). Errors to spot: no leading zero (045), only four numbers, each ≤ 255, no mixing binary and decimal.</p>
+<p><strong>Role of the IP address (Jan 2024 Q7a):</strong> identifies the host’s network and the host on it (netid + hostid), lets routers find the path (routing by network part), gives a logical, hardware-independent, globally unique identity, and supports unicast, multicast and broadcast.</p>
+<p><strong>Classful addressing:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Class</th>
+<th>First bits</th>
+<th>First byte</th>
+<th>Netid.hostid</th>
+<th>Default mask</th>
+<th>Blocks</th>
+<th>Addresses per block</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>0</td>
+<td>0 to 127</td>
+<td>N.H.H.H</td>
+<td>255.0.0.0 (/8)</td>
+<td>128</td>
+<td>16,777,216</td>
+<td>Very large organisations</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>10</td>
+<td>128 to 191</td>
+<td>N.N.H.H</td>
+<td>255.255.0.0 (/16)</td>
+<td>16,384</td>
+<td>65,536</td>
+<td>Midsize</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>110</td>
+<td>192 to 223</td>
+<td>N.N.N.H</td>
+<td>255.255.255.0 (/24)</td>
+<td>2,097,152</td>
+<td>256</td>
+<td>Small</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>1110</td>
+<td>224 to 239</td>
+<td>—</td>
+<td>—</td>
+<td>1</td>
+<td>268,435,456</td>
+<td>Multicast</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>1111</td>
+<td>240 to 255</td>
+<td>—</td>
+<td>—</td>
+<td>1</td>
+<td>268,435,456</td>
+<td>Reserved</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Finding the class:</strong> look at the first byte (or first bits). 14.23.120.8 → A; 252.5.15.111 → E; 11000001 … → C.</p>
+<p><strong>Network address:</strong> the first address of the block (hostid all 0s), found by ANDing with the default mask. Example: 190.240.7.91 (class B) → network 190.240.0.0. <strong>Directed broadcast:</strong> hostid all 1s (190.240.255.255). <strong>Usable hosts</strong> = 2^h − 2.</p>
+<p><strong>Special addresses:</strong> 0.0.0.0 (this host), 255.255.255.255 (limited broadcast), 127.x.x.x (loopback), private blocks (10/8, 172.16/12, 192.168/16).</p>
+<p><strong>Problem with classful (address depletion):</strong> class A and B blocks far too large and wasted, class C too small; this led to subnetting, supernetting, CIDR, NAT and IPv6.</p>
+<p><strong>Classless addressing (CIDR):</strong> blocks of any power-of-2 size, written <strong>x.y.z.t/n</strong> (n = prefix length, the mask).</p>
+<ul>
+<li>Rules: addresses contiguous; number of addresses a power of 2; first address divisible by the number of addresses.</li>
+<li>Number of addresses = <strong>2^(32 − n)</strong>.</li>
+<li><strong>First address</strong> = address AND mask (set the last 32 − n bits to 0).</li>
+<li><strong>Last address</strong> = set the last 32 − n bits to 1.</li>
+</ul>
+<p><strong>Worked (Forouzan 19.9):</strong> 205.16.37.39/28. Mask 255.255.255.240. Last byte 39 = 00100111 → first 00100000 = 32, last 00101111 = 47. Block 205.16.37.32 to 205.16.37.47, <strong>16 addresses</strong>.</p>
+<p><strong>Asked in:</strong> Jul 2023 Q6a, Jan 2024 Q7a, Dec 2024 Q6b. <strong>Hot</strong> (all three papers)</p>
+<p><span class="wl">Model answers: <a href="papers.html#l18">L18</a>, <a href="papers.html#p9">P9</a>, <a href="papers.html#n9">N9</a>, <a href="papers.html#n12">N12</a> · <a href="videos/#t31">7 YouTube lessons</a> · <a href="./#t31">Open in the hub</a></span></p>
+</section>
+<section id="t32" class="level3">
+<h3>T32. Subnetting</h3>
+<p><strong>In one line:</strong> Subnetting divides one network block into smaller subnetworks by borrowing bits from the hostid, so one organisation can run several physical networks under one address.</p>
+<p><strong>Steps:</strong></p>
+<ol type="1">
+<li>Number of subnets needed s → borrow b bits with <strong>2^b ≥ s</strong>.</li>
+<li>New mask = default prefix + b.</li>
+<li>Addresses per subnet = 2^(host bits left); usable hosts = that − 2.</li>
+<li>Subnet addresses go up in steps of the block size; for each, first usable = subnet + 1, broadcast = next subnet − 1.</li>
+</ol>
+<p><strong>Worked: Dec 2024 Q7a.</strong> Site address 201.70.64.0 (class C, /24), six subnets.</p>
+<ul>
+<li>2^3 = 8 ≥ 6 → borrow <strong>3 bits</strong> → mask <strong>/27 = 255.255.255.224</strong>.</li>
+<li>Each subnet: 2^5 = <strong>32 addresses, 30 usable hosts</strong>. 8 subnets possible, 6 used, 2 spare.</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Subnet</th>
+<th>Network address</th>
+<th>First host</th>
+<th>Last host</th>
+<th>Broadcast</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>201.70.64.0/27</td>
+<td>201.70.64.1</td>
+<td>201.70.64.30</td>
+<td>201.70.64.31</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>201.70.64.32/27</td>
+<td>.33</td>
+<td>.62</td>
+<td>.63</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>201.70.64.64/27</td>
+<td>.65</td>
+<td>.94</td>
+<td>.95</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>201.70.64.96/27</td>
+<td>.97</td>
+<td>.126</td>
+<td>.127</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>201.70.64.128/27</td>
+<td>.129</td>
+<td>.158</td>
+<td>.159</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>201.70.64.160/27</td>
+<td>.161</td>
+<td>.190</td>
+<td>.191</td>
+</tr>
+<tr class="odd">
+<td>spare</td>
+<td>.192/27 and .224/27</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>(If your teacher follows the old rule of not using the all-0s and all-1s subnets, use subnets .32 to .192 instead; 3 bits still give 6 usable subnets.)</p>
+<p><strong>Router view:</strong> the outside world sees one network 201.70.64.0/24; the site router uses the /27 mask to send each packet to the right subnet.</p>
+<p><strong>VLSM (variable-length subnet masking):</strong> subnets of different sizes from one block (largest first). <strong>Supernetting:</strong> joining several class C blocks into one larger block (the opposite of subnetting).</p>
+<p><strong>Asked in:</strong> Dec 2024 Q1c (describe subnetting), Q7a (design six subnets). <strong>Hot</strong> <strong>Numerical</strong></p>
+<p><span class="wl">Model answers: <a href="papers.html#s15">S15</a>, <a href="papers.html#l25">L25</a>, <a href="papers.html#n11">N11</a> · <a href="videos/#t32">3 YouTube lessons</a> · <a href="./#t32">Open in the hub</a></span></p>
+</section>
+<section id="t33" class="level3">
+<h3>T33. IPv4 datagram and fragmentation</h3>
+<p><strong>In one line:</strong> IPv4 is the unreliable, connectionless, best-effort datagram delivery protocol of the TCP/IP suite; its packet (datagram) has a 20 to 60-byte header and data.</p>
+<p><strong>Header format (Jul 2023 Q1e):</strong></p>
+<pre class="text"><code> 0        4        8                16    19                         31
+ +--------+--------+----------------+-----------------------------+
+ |VER (4) |HLEN (4)| Service type 8 |     Total length (16)        |
+ +--------+--------+----------------+-----+-----------------------+
+ |      Identification (16)          |Flags| Fragment offset (13)  |
+ +-----------------+----------------+-----+-----------------------+
+ | Time to live 8  |  Protocol (8)  |    Header checksum (16)      |
+ +-----------------+----------------+-----------------------------+
+ |                  Source IP address (32)                         |
+ |               Destination IP address (32)                       |
+ |                 Options + padding (0-40 bytes)                  |
+ +----------------------------------------------------------------+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Bits</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Version</td>
+<td>4</td>
+<td>4 for IPv4</td>
+</tr>
+<tr class="even">
+<td>HLEN</td>
+<td>4</td>
+<td>Header length in 4-byte words (5 = 20 bytes, 15 = 60)</td>
+</tr>
+<tr class="odd">
+<td>Service type / DSCP</td>
+<td>8</td>
+<td>Precedence and type of service, now differentiated services</td>
+</tr>
+<tr class="even">
+<td>Total length</td>
+<td>16</td>
+<td>Header + data in bytes (max 65,535)</td>
+</tr>
+<tr class="odd">
+<td>Identification</td>
+<td>16</td>
+<td>Same value in all fragments of one datagram</td>
+</tr>
+<tr class="even">
+<td>Flags</td>
+<td>3</td>
+<td>Reserved, <strong>D</strong> (do not fragment), <strong>M</strong> (more fragments)</td>
+</tr>
+<tr class="odd">
+<td>Fragment offset</td>
+<td>13</td>
+<td>Position of this fragment’s data in the original, in <strong>units of 8 bytes</strong></td>
+</tr>
+<tr class="even">
+<td>TTL</td>
+<td>8</td>
+<td>Hop limit; each router subtracts 1, discard at 0 (stops loops)</td>
+</tr>
+<tr class="odd">
+<td>Protocol</td>
+<td>8</td>
+<td>Upper-layer protocol: 1 ICMP, 2 IGMP, 6 TCP, 17 UDP, 89 OSPF</td>
+</tr>
+<tr class="even">
+<td>Header checksum</td>
+<td>16</td>
+<td>Covers the header only; recomputed at every router</td>
+</tr>
+<tr class="odd">
+<td>Source, destination</td>
+<td>32 each</td>
+<td>IP addresses</td>
+</tr>
+<tr class="even">
+<td>Options</td>
+<td>0 to 320</td>
+<td>Record route, strict and loose source route, timestamp</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fragmentation:</strong> when a datagram is bigger than the next link’s <strong>MTU</strong> (Ethernet 1500, FDDI 4352, PPP 296), a router or host splits it. Each fragment gets its own header with the same identification; data in every fragment except the last must be a <strong>multiple of 8 bytes</strong>; only the destination reassembles.</p>
+<p><strong>Worked: Jul 2023 Q7b and Dec 2024 Q8b.</strong> Datagram 3000 bytes (20 header + 2980 data), MTU 500.</p>
+<ul>
+<li>Max data per fragment = 500 − 20 = <strong>480 bytes</strong> (480 / 8 = 60, a multiple of 8).</li>
+<li>Fragments = ceil(2980 / 480) = ceil(6.21) = <strong>7</strong> (6 × 480 = 2880, last carries 100).</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Fragment</th>
+<th>Data bytes (from-to)</th>
+<th>Total length</th>
+<th>MF</th>
+<th>Offset (data start / 8)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>0 to 479</td>
+<td>500</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>480 to 959</td>
+<td>500</td>
+<td>1</td>
+<td>60</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>960 to 1439</td>
+<td>500</td>
+<td>1</td>
+<td>120</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>1440 to 1919</td>
+<td>500</td>
+<td>1</td>
+<td>180</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>1920 to 2399</td>
+<td>500</td>
+<td>1</td>
+<td>240</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>2400 to 2879</td>
+<td>500</td>
+<td>1</td>
+<td>300</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>2880 to 2979</td>
+<td>120</td>
+<td>0</td>
+<td>360</td>
+</tr>
+</tbody>
+</table></div>
+<p>Check: last offset 360 × 8 = 2880, plus 100 = 2980 bytes. Each fragment keeps the original identification number; D = 0.</p>
+<p><strong>Checksum:</strong> one’s complement sum of the header’s 16-bit words, complemented; receiver’s sum must be all 1s.</p>
+<p><strong>Asked in:</strong> Jul 2023 Q1e (header and compare with IPv6), Q7b; Dec 2024 Q8b. <strong>Hot</strong> <strong>Numerical</strong></p>
+<p><span class="wl">Model answers: <a href="papers.html#s5">S5</a>, <a href="papers.html#l20">L20</a>, <a href="papers.html#n10">N10</a> · <a href="videos/#t33">2 YouTube lessons</a> · <a href="./#t33">Open in the hub</a></span></p>
+</section>
+<section id="t34" class="level3">
+<h3>T34. ARP, RARP, ICMP and IGMP</h3>
+<p><strong>In one line:</strong> These are IP’s helper protocols: ARP and RARP map between logical (IP) and physical (MAC) addresses; ICMP reports errors and answers queries; IGMP manages multicast group membership.</p>
+<p><strong>ARP (Address Resolution Protocol):</strong> finds the <strong>MAC address for a known IP address</strong>.</p>
+<ol type="1">
+<li>Sender has the target’s IP (or the next router’s IP) and needs its MAC.</li>
+<li>It <strong>broadcasts</strong> an ARP request (target MAC all 0s, frame to FF:FF:FF:FF:FF:FF): “who has IP x?”</li>
+<li>Every host on the LAN receives it; only the owner of IP x replies with a <strong>unicast</strong> ARP reply carrying its MAC.</li>
+<li>Sender stores the pair in its <strong>ARP cache</strong> (for minutes) and sends the frame.</li>
+</ol>
+<pre class="text"><code> A: &quot;Who has 141.23.56.23?&quot;  ----broadcast----&gt;  all hosts on the LAN
+ B (141.23.56.23): &quot;I do, my MAC is B2:34:55:10:22:10&quot;  ---unicast---&gt;  A</code></pre>
+<ul>
+<li>ARP packet: hardware type (1 = Ethernet), protocol type (0x0800 IPv4), hardware length (6), protocol length (4), operation (1 request, 2 reply), sender MAC, sender IP, target MAC, target IP; carried directly in a data link frame (type 0x0806).</li>
+<li><strong>Four cases:</strong> host to host on the same network, host to router (another network), router to router, router to host. <strong>Proxy ARP:</strong> a router answers for hosts behind it.</li>
+</ul>
+<p><strong>RARP (Reverse ARP):</strong> finds the <strong>IP address for a known MAC</strong>, for diskless machines booting from ROM. The host broadcasts a RARP request with its MAC; a <strong>RARP server</strong> on the same LAN replies with its IP. Limits: broadcast does not cross routers, so a server is needed on every LAN; gives only an IP. Replaced by <strong>BOOTP</strong> and then <strong>DHCP</strong> (<a href="#t42">T42</a>).</p>
+<p><strong>ARP vs RARP:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>ARP</th>
+<th>RARP</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>IP → MAC</td>
+<td>MAC → IP</td>
+</tr>
+<tr class="even">
+<td>Used by any host that knows the destination’s IP</td>
+<td>Used by a diskless host that knows only its own MAC</td>
+</tr>
+<tr class="odd">
+<td>Every host can answer (owner replies)</td>
+<td>Needs a RARP server</td>
+</tr>
+<tr class="even">
+<td>Request broadcast, reply unicast</td>
+<td>Request broadcast, reply unicast</td>
+</tr>
+<tr class="odd">
+<td>Still used</td>
+<td>Obsolete (DHCP)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>ICMP (Internet Control Message Protocol):</strong> IP has no error reporting and no host or management queries; ICMP fills both gaps. ICMP messages are carried inside IP datagrams (protocol 1). Format: type (8 bits), code (8), checksum (16), rest of header, data section (for errors: the original IP header + first 8 bytes of data).</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Error-reporting messages (always to the original source)</th>
+<th>Query messages (in pairs)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Destination unreachable (type 3)</td>
+<td>Echo request and reply (8, 0): <strong>ping</strong></td>
+</tr>
+<tr class="even">
+<td>Source quench (4): slow down (congestion)</td>
+<td>Timestamp request and reply (13, 14)</td>
+</tr>
+<tr class="odd">
+<td>Time exceeded (11): TTL 0 or fragments missing; used by <strong>traceroute</strong></td>
+<td>Address mask request and reply</td>
+</tr>
+<tr class="even">
+<td>Parameter problem (12)</td>
+<td>Router solicitation and advertisement</td>
+</tr>
+<tr class="odd">
+<td>Redirection (5): use a better router</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>No ICMP error is sent for an ICMP error message, for a non-first fragment, for a multicast datagram, or for special addresses such as 127.0.0.0 or 0.0.0.0.</p>
+<p><strong>IGMP (Internet Group Management Protocol):</strong> helps a multicast router keep the list of multicast groups that have members on each of its interfaces.</p>
+<ul>
+<li>Messages: <strong>membership query</strong> (general or special), <strong>membership report</strong>, <strong>leave report</strong>. Format: type, max response time, checksum, group address.</li>
+<li>Joining: a host sends a membership report (sent <strong>twice</strong>, one after the other, in case one is lost). Leaving: a leave report; the router sends a special query and waits before deleting the group. Monitoring: the router sends periodic general queries; hosts answer with <strong>delayed responses</strong> (random timers, so only one host per group replies).</li>
+<li>IGMP packets go in IP datagrams with protocol 2 and <strong>TTL = 1</strong> (they never leave the LAN); Ethernet multicast MAC range 01:00:5E:00:00:00 to 01:00:5E:7F:FF:FF.</li>
+</ul>
+<p><strong>ICMP vs IGMP:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>ICMP</th>
+<th>IGMP</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Error reporting and queries for unicast IP</td>
+<td>Group membership for multicast</td>
+</tr>
+<tr class="even">
+<td>Messages: unreachable, time exceeded, echo…</td>
+<td>Query, report, leave</td>
+</tr>
+<tr class="odd">
+<td>Between any host and router</td>
+<td>Between hosts and the local multicast router</td>
+</tr>
+<tr class="even">
+<td>Protocol number 1</td>
+<td>Protocol number 2, TTL 1</td>
+</tr>
+<tr class="odd">
+<td>Tools: ping, traceroute</td>
+<td>Tool: netstat</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Asked in:</strong> Jul 2023 Q6b, Dec 2024 Q7b (both: ARP vs RARP, ICMP vs IGMP). <strong>Hot</strong></p>
+<p><span class="wl">Model answers: <a href="papers.html#l19">L19</a> · <a href="videos/#t34">5 YouTube lessons</a> · <a href="./#t34">Open in the hub</a></span></p>
+</section>
+<section id="t35" class="level3">
+<h3>T35. IPv6 and ICMPv6</h3>
+<p><strong>In one line:</strong> IPv6 (IPng) is the next-generation Internet Protocol with <strong>128-bit</strong> addresses, a simpler fixed 40-byte base header, and built-in support for QoS, security and autoconfiguration.</p>
+<p><strong>Why IPv6:</strong> IPv4 address depletion (despite subnetting, CIDR, NAT), no built-in support for real-time audio and video, no security (encryption and authentication) in the base protocol.</p>
+<p><strong>Addresses:</strong> 128 bits = 16 bytes, written in <strong>hexadecimal colon notation</strong>: 8 groups of 4 hex digits, FDEC:BA98:7654:3210:ADBF:BBFF:2922:FFFF. <strong>Abbreviation:</strong> drop leading zeros in a group (0074 → 74), and replace one run of all-zero groups with <strong>::</strong> (FDEC:0:0:0:0:BBFF:0:FFFF → FDEC::BBFF:0:FFFF). Types: unicast, multicast, <strong>anycast</strong> (no broadcast). Type prefixes: global unicast (001), link-local (1111 1110 10), site-local, multicast (1111 1111), IPv4-compatible and mapped.</p>
+<p><strong>Base header (40 bytes):</strong></p>
+<pre class="text"><code> | Ver 4 | Priority (traffic class) 8 |        Flow label 20          |
+ |   Payload length 16          | Next header 8 |  Hop limit 8          |
+ |                    Source address (128 bits)                        |
+ |                  Destination address (128 bits)                     |
+ then: extension headers (optional) ... upper-layer data</code></pre>
+<ul>
+<li><strong>Priority:</strong> congestion-controlled (0 to 7) vs non-congestion-controlled (8 to 15) traffic. <strong>Flow label:</strong> marks a flow for special handling (real-time). <strong>Next header:</strong> the next extension header or the upper protocol (like IPv4’s protocol field). <strong>Hop limit</strong> = TTL.</li>
+<li><strong>Extension headers:</strong> hop-by-hop options, source routing, fragmentation (only the <strong>source</strong> fragments), authentication (AH), encrypted security payload (ESP), destination options.</li>
+</ul>
+<p><strong>IPv4 vs IPv6 (Jan 2024 Q6a, Jul 2023 Q1e):</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Basis</th>
+<th>IPv4</th>
+<th>IPv6</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Address length</td>
+<td>32 bits (about 4.3 billion)</td>
+<td>128 bits (3.4 × 10^38)</td>
+</tr>
+<tr class="even">
+<td>Notation</td>
+<td>Dotted decimal</td>
+<td>Hex colon, :: abbreviation</td>
+</tr>
+<tr class="odd">
+<td>Header</td>
+<td>20 to 60 bytes, variable, 12+ fields</td>
+<td>Fixed 40-byte base + extension headers</td>
+</tr>
+<tr class="even">
+<td>Checksum</td>
+<td>In the header (every router recomputes)</td>
+<td>Removed (left to upper layers)</td>
+</tr>
+<tr class="odd">
+<td>Fragmentation</td>
+<td>By routers and source</td>
+<td>Only by the source (path MTU discovery)</td>
+</tr>
+<tr class="even">
+<td>Options</td>
+<td>In the header</td>
+<td>Extension headers</td>
+</tr>
+<tr class="odd">
+<td>QoS</td>
+<td>Type of service field</td>
+<td>Traffic class + flow label</td>
+</tr>
+<tr class="even">
+<td>Security</td>
+<td>Optional (IPsec added)</td>
+<td>AH and ESP built into the design</td>
+</tr>
+<tr class="odd">
+<td>Address configuration</td>
+<td>Manual or DHCP</td>
+<td>Stateless autoconfiguration or DHCPv6</td>
+</tr>
+<tr class="even">
+<td>Broadcast</td>
+<td>Yes</td>
+<td>No; multicast and anycast instead</td>
+</tr>
+<tr class="odd">
+<td>Address resolution</td>
+<td>ARP</td>
+<td>ICMPv6 neighbour discovery</td>
+</tr>
+<tr class="even">
+<td>Group management</td>
+<td>IGMP</td>
+<td>ICMPv6 (MLD)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>ICMPv6:</strong> same purpose as ICMPv4 but also absorbs ARP and IGMP.</p>
+<ul>
+<li><strong>Error reporting:</strong> destination unreachable, <strong>packet too big</strong> (new, since routers do not fragment), time exceeded, parameter problem, redirection. Source quench is dropped.</li>
+<li><strong>Query:</strong> echo request and reply, router solicitation and advertisement, <strong>neighbour solicitation and advertisement</strong> (replaces ARP), <strong>group membership</strong> (replaces IGMP). Address mask and timestamp are dropped.</li>
+</ul>
+<p><strong>Transition from IPv4 to IPv6:</strong> <strong>dual stack</strong> (hosts run both until all migrate; DNS answer decides which), <strong>tunnelling</strong> (IPv6 packet inside IPv4 across an IPv4 region), <strong>header translation</strong> (when most of the Internet is IPv6 but some hosts are IPv4: translate headers at the boundary).</p>
+<p><strong>Asked in:</strong> Jul 2023 Q1e (compare with IPv4), Jan 2024 Q6a. <strong>Hot</strong></p>
+<p><span class="wl">Model answers: <a href="papers.html#l21">L21</a>, <a href="papers.html#s5">S5</a>, <a href="papers.html#p12">P12</a> · <a href="videos/#t35">2 YouTube lessons</a> · <a href="./#t35">Open in the hub</a></span></p>
+</section>
+<section id="u3-test" class="level3">
+<h3>Unit III quick self-test</h3>
+<ol type="1">
+<li>Class of 172.31.5.1? (B.) Default mask? (255.255.0.0.)</li>
+<li>First and last address of 192.168.10.77/26? (192.168.10.64 and .127.)</li>
+<li>Fragment offset unit? (8 bytes.)</li>
+<li>Which protocol maps IP to MAC? (ARP.) Which replaced RARP? (DHCP.)</li>
+<li>ICMP message used by traceroute? (Time exceeded.)</li>
+<li>IGMP datagrams have TTL? (1.)</li>
+<li>Size of the IPv6 base header? (40 bytes.)</li>
+<li>Leaky bucket output rate? (Constant.) Which bucket allows bursts? (Token bucket.)</li>
+<li>Algorithm used by link state routing? (Dijkstra.) Problem of distance vector? (Count to infinity.)</li>
+<li>Which NAT variant lets many hosts share one global IP? (NAPT/PAT.)</li>
+</ol>
+</section>
+</section>
+<section id="unit-4" class="level2">
+<h2>Unit IV: Transport and application layers</h2>
+<section id="u4-glance" class="level3">
+<h3>Unit IV at a glance</h3>
+<p>Unit IV moves from host-to-host to <strong>process-to-process</strong>: port numbers and sockets, UDP (simple and fast) and TCP (reliable, connection-oriented: header, three-way handshake, flow, error and congestion control), quality of service, and then the application layer: the client-server model and socket interface, DNS, DHCP, email (SMTP, POP, IMAP), FTP, HTTP and the World Wide Web.</p>
+<p><strong>Hot in past papers:</strong> TCP header (2), TCP vs UDP (1 + Q1 parts), DNS (2), HTTP and WWW (2), FTP (2), SMTP and POP (2), transport layer responsibilities (2).</p>
+</section>
+<section id="t36" class="level3">
+<h3>T36. Process-to-process delivery and transport layer duties</h3>
+<p><strong>In one line:</strong> The transport layer delivers a message from a <strong>process</strong> (a running application program) on one host to a process on another host; it is the heart of the TCP/IP suite and the first end-to-end layer.</p>
+<p><strong>Three kinds of delivery:</strong></p>
+<pre class="text"><code> Data link: node to node        Network: host to host         Transport: process to process
+ [A]--[R1]--[R2]--[B]            [A] ........................ [B]
+  hop  hop   hop                  (IP address)                  (port number)</code></pre>
+<p><strong>Responsibilities / design issues (Jan 2024 Q1a, Dec 2024 Q1b):</strong></p>
+<ol type="1">
+<li><strong>Port addressing (service-point addressing):</strong> port numbers pick the process; IP address + port = <strong>socket address</strong>.</li>
+<li><strong>Segmentation and reassembly:</strong> the message is cut into segments with sequence numbers and rebuilt in order at the receiver.</li>
+<li><strong>Connection control:</strong> connectionless (UDP) or connection-oriented (TCP: establish, transfer, release).</li>
+<li><strong>Flow control (end to end):</strong> sliding window so the sender does not overflow the receiving process’s buffer.</li>
+<li><strong>Error control (end to end):</strong> checksum, acknowledgement, retransmission of lost or damaged segments, duplicate removal.</li>
+<li><strong>Congestion control:</strong> slow down when the network is congested.</li>
+<li><strong>Multiplexing and demultiplexing:</strong> many processes share one IP layer; the header’s ports separate them.</li>
+<li>Tanenbaum adds <strong>connection establishment</strong> with three-way handshake against delayed duplicates, <strong>connection release</strong> (the two-army problem) and <strong>crash recovery</strong>.</li>
+</ol>
+<p><strong>Port numbers (16 bits, 0 to 65,535; IANA ranges):</strong> <strong>well-known</strong> 0 to 1023 (assigned: 21 FTP, 23 TELNET, 25 SMTP, 53 DNS, 67/68 DHCP, 80 HTTP, 110 POP3, 143 IMAP, 161 SNMP), <strong>registered</strong> 1024 to 49,151, <strong>dynamic (ephemeral)</strong> 49,152 to 65,535 (chosen by the client). The client picks an ephemeral port; the server listens on a well-known port.</p>
+<p><strong>Socket address:</strong> IP address + port, for example 200.23.56.8 : 69. A connection is identified by the pair of socket addresses.</p>
+<p><strong>Multiplexing and demultiplexing:</strong> at the sender several processes hand messages to one transport protocol (many to one); at the receiver the transport protocol uses the destination port to give each message to the right process (one to many).</p>
+<p><strong>Connectionless vs connection-oriented, reliable vs unreliable:</strong> UDP is connectionless and unreliable; TCP and SCTP are connection-oriented and reliable. Why have error control here when the data link layer has it? The data link layer checks only each hop; errors can happen inside routers, so end-to-end error control is still needed.</p>
+<p><strong>Asked in:</strong> Jan 2024 Q1a, Dec 2024 Q1b, Jul 2023 Q3d (process-to-process vs host-to-host). <strong>Hot</strong></p>
+<p><span class="wl">Model answers: <a href="papers.html#s7">S7</a>, <a href="papers.html#s14">S14</a>, <a href="papers.html#l4">L4</a> · <a href="videos/#t36">1 YouTube lesson</a> · <a href="./#t36">Open in the hub</a></span></p>
+</section>
+<section id="t37" class="level3">
+<h3>T37. UDP (User Datagram Protocol)</h3>
+<p><strong>In one line:</strong> UDP is a <strong>connectionless, unreliable</strong> transport protocol that adds only process-to-process addressing and an optional checksum to IP; it is very simple with minimum overhead.</p>
+<p><strong>UDP header (8 bytes, fixed; Dec 2024 Q8a i):</strong></p>
+<pre class="text"><code> 0                15 16               31
+ +------------------+------------------+
+ | Source port (16) | Dest port (16)   |
+ +------------------+------------------+
+ | Total length (16)| Checksum (16)    |
+ +------------------+------------------+
+ |              Data                    |</code></pre>
+<ul>
+<li><strong>Source port:</strong> port of the sending process (ephemeral for a client, well-known for a server).</li>
+<li><strong>Destination port:</strong> port of the receiving process.</li>
+<li><strong>Length:</strong> header + data in bytes (minimum 8, max 65,535; data at most 65,507 in IPv4).</li>
+<li><strong>Checksum:</strong> over a <strong>pseudoheader</strong> (source IP, destination IP, protocol 17, UDP length) + header + data; optional in IPv4 (all 0s if not used), mandatory in IPv6.</li>
+</ul>
+<p><strong>Operation:</strong> no connection setup; each user datagram is independent (no numbering, can arrive out of order); <strong>no flow control</strong>, <strong>no error control</strong> except the checksum (a damaged datagram is silently discarded); <strong>queues</strong>: each opened port has an incoming and outgoing queue; if a datagram arrives for a port with no process, UDP discards it and ICMP sends “port unreachable”.</p>
+<p><strong>Uses:</strong> simple request-response with little need for reliability (DNS, SNMP, TFTP, NTP), DHCP and BOOTP, routing updates (RIP), multicasting and broadcasting, real-time audio and video (where late data is useless), and processes with their own flow and error control.</p>
+<p><strong>Well-known UDP ports:</strong> 7 Echo, 53 DNS, 67/68 BOOTP and DHCP, 69 TFTP, 111 RPC, 123 NTP, 161/162 SNMP, 520 RIP.</p>
+<p><strong>Asked in:</strong> Dec 2024 Q8a(i) (UDP header), Jul 2023 Q8b (with TCP).</p>
+<p><span class="wl">Model answers: <a href="papers.html#l34">L34</a>, <a href="papers.html#l27">L27</a> · <a href="videos/#t37">2 YouTube lessons</a> · <a href="./#t37">Open in the hub</a></span></p>
+</section>
+<section id="t38" class="level3">
+<h3>T38. TCP (Transmission Control Protocol) and TCP vs UDP</h3>
+<p><strong>In one line:</strong> TCP is a <strong>connection-oriented, reliable, byte-stream</strong> transport protocol: it sets up a virtual connection, numbers every byte, and provides flow, error and congestion control.</p>
+<p><strong>Features:</strong> process-to-process (ports), <strong>stream delivery</strong> (sending and receiving buffers; bytes grouped into segments), <strong>full duplex</strong>, connection-oriented (setup, transfer, teardown), reliable (ACKs, retransmission), byte numbering (sequence number = number of the first byte in the segment, starting from a random ISN), cumulative ACK number = next byte expected.</p>
+<p><strong>TCP segment header (20 to 60 bytes; Jul 2023 Q9b, Dec 2024 Q9a):</strong></p>
+<pre class="text"><code> 0                  15 16                      31
+ +---------------------+-------------------------+
+ |  Source port (16)   |  Destination port (16)  |
+ +---------------------+-------------------------+
+ |             Sequence number (32)              |
+ +-----------------------------------------------+
+ |         Acknowledgement number (32)           |
+ +------+----------+------+----------------------+
+ | HLEN | Reserved | U A P R S F | Window size (16)  |
+ |  4   |    6     | flags (6)   |                   |
+ +------+----------+-------------+-------------------+
+ |     Checksum (16)    |    Urgent pointer (16)   |
+ +---------------------+-------------------------+
+ |          Options and padding (0-40 bytes)      |</code></pre>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Bits</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Source port, destination port</td>
+<td>16 each</td>
+<td>The two processes</td>
+</tr>
+<tr class="even">
+<td>Sequence number</td>
+<td>32</td>
+<td>Number of the first data byte in this segment</td>
+</tr>
+<tr class="odd">
+<td>Acknowledgement number</td>
+<td>32</td>
+<td>Next byte the sender of this segment expects (valid if ACK set)</td>
+</tr>
+<tr class="even">
+<td>HLEN</td>
+<td>4</td>
+<td>Header length in 4-byte words (5 to 15, so 20 to 60 bytes)</td>
+</tr>
+<tr class="odd">
+<td>Reserved</td>
+<td>6</td>
+<td>For future use</td>
+</tr>
+<tr class="even">
+<td>Control flags</td>
+<td>6</td>
+<td><strong>URG</strong> urgent pointer valid, <strong>ACK</strong> ack number valid, <strong>PSH</strong> push data now, <strong>RST</strong> reset the connection, <strong>SYN</strong> synchronise sequence numbers (setup), <strong>FIN</strong> finish (terminate)</td>
+</tr>
+<tr class="odd">
+<td>Window size</td>
+<td>16</td>
+<td>Receive window (rwnd) in bytes, for flow control (max 65,535)</td>
+</tr>
+<tr class="even">
+<td>Checksum</td>
+<td>16</td>
+<td>Over pseudoheader + header + data; mandatory</td>
+</tr>
+<tr class="odd">
+<td>Urgent pointer</td>
+<td>16</td>
+<td>With URG: where the urgent data ends</td>
+</tr>
+<tr class="even">
+<td>Options</td>
+<td>up to 40 bytes</td>
+<td>MSS, window scale, timestamp, SACK</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Connection establishment: three-way handshake (Dec 2024 Q9a):</strong></p>
+<pre class="text"><code> Client (active open)                           Server (passive open, listening)
+   SYN, seq = 8000  ---------------------------&gt;
+                    &lt;---------------------------  SYN + ACK, seq = 15000, ack = 8001
+   ACK, seq = 8001, ack = 15001 ---------------&gt;
+   (connection established; data can flow both ways)</code></pre>
+<ol type="1">
+<li><strong>SYN:</strong> client sends a segment with SYN = 1 and its random initial sequence number (ISN) x. It carries no data but consumes one sequence number.</li>
+<li><strong>SYN + ACK:</strong> server replies with SYN = 1, ACK = 1, its own ISN y, ack = x + 1.</li>
+<li><strong>ACK:</strong> client sends ACK = 1, ack = y + 1 (may carry data).</li>
+</ol>
+<p>Why three ways: both sides agree on both ISNs and old delayed duplicate SYNs cannot open a false connection. Attack: <strong>SYN flooding</strong> (many fake SYNs fill server resources).</p>
+<p><strong>Connection termination:</strong> three-way (FIN; FIN + ACK; ACK) or four-way with <strong>half-close</strong> (one side stops sending but still receives).</p>
+<p><strong>Flow control:</strong> sliding window sized by the receiver’s <strong>rwnd</strong> (advertised in the window field); the window opens, closes and shrinks with ACKs. <strong>Silly window syndrome</strong> avoided by Nagle’s and Clark’s algorithms.</p>
+<p><strong>Error control:</strong> checksum, acknowledgement (cumulative), <strong>retransmission</strong> on time-out (RTO from measured RTT) or after <strong>three duplicate ACKs</strong> (fast retransmission); out-of-order segments stored, not discarded; duplicates dropped.</p>
+<p><strong>TCP vs UDP (Jul 2023 Q8b):</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Basis</th>
+<th>TCP</th>
+<th>UDP</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Connection</td>
+<td>Connection-oriented (handshake)</td>
+<td>Connectionless</td>
+</tr>
+<tr class="even">
+<td>Reliability</td>
+<td>Reliable: ACK, retransmission, ordering</td>
+<td>Unreliable: no ACK, no order</td>
+</tr>
+<tr class="odd">
+<td>Data unit</td>
+<td>Byte stream, segments</td>
+<td>Independent datagrams (message boundaries kept)</td>
+</tr>
+<tr class="even">
+<td>Header</td>
+<td>20 to 60 bytes</td>
+<td>8 bytes</td>
+</tr>
+<tr class="odd">
+<td>Flow and congestion control</td>
+<td>Yes (window, slow start)</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>Error control</td>
+<td>Checksum + retransmission</td>
+<td>Checksum only (optional in IPv4)</td>
+</tr>
+<tr class="odd">
+<td>Speed and overhead</td>
+<td>Slower, more overhead</td>
+<td>Faster, light</td>
+</tr>
+<tr class="even">
+<td>Broadcast, multicast</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>Uses</td>
+<td>HTTP, FTP, SMTP, TELNET, SSH</td>
+<td>DNS, DHCP, SNMP, TFTP, VoIP, streaming, online games</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>SCTP (in the same deck):</strong> Stream Control Transmission Protocol: reliable and message-oriented, combines the best of UDP and TCP; <strong>multistream</strong> (one association, many streams, so one lost packet does not block others), <strong>multihoming</strong> (several IP addresses per end), four-way handshake with a cookie (resists SYN flooding); used for telephony signalling over IP.</p>
+<p><strong>Asked in:</strong> Jul 2023 Q8b (UDP vs TCP), Q9b (TCP header); Dec 2024 Q9a (TCP header + three-way handshake). <strong>Hot</strong></p>
+<p><span class="wl">Model answers: <a href="papers.html#l29">L29</a>, <a href="papers.html#l27">L27</a> · <a href="videos/#t38">7 YouTube lessons</a> · <a href="./#t38">Open in the hub</a></span></p>
+</section>
+<section id="t39" class="level3">
+<h3>T39. Congestion control and quality of service</h3>
+<p><strong>In one line:</strong> Congestion control keeps the network load below capacity; quality of service (QoS) is what a flow needs and gets from the network in reliability, delay, jitter and bandwidth.</p>
+<p><strong>Data traffic (traffic management):</strong> traffic <strong>descriptors</strong> are average data rate, <strong>peak data rate</strong>, <strong>maximum burst size</strong> and <strong>effective bandwidth</strong>. <strong>Profiles:</strong> constant bit rate (CBR), variable bit rate (VBR) and <strong>bursty</strong> traffic (hardest to handle).</p>
+<p><strong>Congestion control</strong> (categories and methods: see <a href="#t29">T29</a>): open-loop prevention (retransmission, window, acknowledgement, discarding and admission policies) and closed-loop removal (backpressure, choke packet, implicit and explicit signalling).</p>
+<p><strong>Two examples:</strong></p>
+<ol type="1">
+<li><strong>TCP congestion control</strong> with a congestion window <strong>cwnd</strong>; actual window = min(rwnd, cwnd).
+<ul>
+<li><strong>Slow start (exponential increase):</strong> cwnd starts at 1 MSS and doubles every RTT (1, 2, 4, 8 …) until it reaches the <strong>threshold</strong> (ssthresh).</li>
+<li><strong>Congestion avoidance (additive increase):</strong> above ssthresh, cwnd grows by 1 MSS per RTT.</li>
+<li><strong>Congestion detection (multiplicative decrease):</strong> on a <strong>time-out</strong> (strong congestion): ssthresh = cwnd / 2, cwnd = 1, slow start again. On <strong>three duplicate ACKs</strong> (weak congestion): ssthresh = cwnd / 2, cwnd = ssthresh, continue with congestion avoidance (fast recovery).</li>
+</ul></li>
+<li><strong>Frame Relay:</strong> explicit signalling with <strong>BECN</strong> (backward: tells the sender) and <strong>FECN</strong> (forward: tells the receiver) bits.</li>
+</ol>
+<pre class="text"><code> cwnd |                     x  time-out: ssthresh = 8, cwnd = 1
+      |                  x  /
+  16  |               x     |               x
+      |            x        |            x
+   8  |------- x -----------|---- x--x---------- ssthresh
+      |     x  (additive)   |  x  (slow start again)
+   4  |   x                 | x
+   1  | x (slow start)      |x
+      +-------------------------------------------- RTTs</code></pre>
+<p><strong>Quality of service: flow characteristics:</strong> reliability (no loss), delay, <strong>jitter</strong> (variation of delay), bandwidth. Flow classes group flows with similar needs.</p>
+<p><strong>Techniques to improve QoS:</strong></p>
+<ol type="1">
+<li><strong>Scheduling:</strong> <strong>FIFO</strong> queuing (first come first served; drops when full), <strong>priority queuing</strong> (higher-priority queue served first; low priority may starve), <strong>weighted fair queuing</strong> (classes served round-robin with weights).</li>
+<li><strong>Traffic shaping:</strong> <strong>leaky bucket</strong> (constant output rate) and <strong>token bucket</strong> (bursts allowed up to the bucket size); see <a href="#t29">T29</a>.</li>
+<li><strong>Resource reservation:</strong> buffer, bandwidth and CPU reserved in advance for a flow.</li>
+<li><strong>Admission control:</strong> a router accepts or rejects a flow based on its flow specification and current commitments.</li>
+</ol>
+<p><strong>Models:</strong> <strong>Integrated Services</strong> (IntServ: per-flow reservation with RSVP; guaranteed and controlled-load service; does not scale) and <strong>Differentiated Services</strong> (DiffServ: class-based, the DS field (DSCP) in the IP header marks a per-hop behaviour: expedited forwarding, assured forwarding; scales well).</p>
+<p><strong>Asked in:</strong> Jan 2024 Q8b (congestion control and traffic management); syllabus item 57-58.</p>
+<p><span class="wl">Model answers: <a href="papers.html#l32">L32</a>, <a href="papers.html#p10">P10</a> · <a href="videos/#t39">3 YouTube lessons</a> · <a href="./#t39">Open in the hub</a></span></p>
+</section>
+<section id="t40" class="level3">
+<h3>T40. Client-server model and socket interface</h3>
+<p><strong>In one line:</strong> In the client-server model, a <strong>client</strong> process requests a service and a <strong>server</strong> process provides it; the <strong>socket interface</strong> is the API through which application programs use the transport layer.</p>
+<p><strong>Client vs server:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Client</th>
+<th>Server</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Active: starts the communication</td>
+<td>Passive: waits for requests</td>
+</tr>
+<tr class="even">
+<td>Runs when the user needs it, then stops</td>
+<td>Runs all the time (daemon)</td>
+</tr>
+<tr class="odd">
+<td>Uses an ephemeral port</td>
+<td>Uses a well-known port</td>
+</tr>
+<tr class="even">
+<td>Example: browser</td>
+<td>Example: web server</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Concurrency:</strong> clients can run one after another (<strong>iterative</strong>) or at once (<strong>concurrent</strong>). Servers are <strong>iterative</strong> (one request at a time; usual for UDP, short requests such as DNS) or <strong>concurrent</strong> (a new child process or thread per client; usual for TCP: HTTP, FTP). Combinations: connectionless iterative server (UDP) and connection-oriented concurrent server (TCP). Alternative: <strong>peer-to-peer</strong> (every host is both client and server).</p>
+<pre class="text"><code> Client                                    Server
+ socket()                                  socket()
+   |                                       bind()      (well-known port)
+   |                                       listen()
+ connect() ---- three-way handshake ----&gt;  accept()    (blocks, returns a new socket)
+ send()/write() ---- request -----------&gt;  recv()/read()
+ recv()/read()  &lt;--- response -----------  send()/write()
+ close()                                   close()
+ (UDP: socket(), bind() at server, then sendto()/recvfrom(); no listen, accept or connect)</code></pre>
+<p><strong>Socket interface:</strong> started in Berkeley UNIX (BSD sockets); a <strong>socket</strong> is an endpoint, identified by IP address + port and a type: <strong>stream</strong> socket (TCP), <strong>datagram</strong> socket (UDP), <strong>raw</strong> socket (direct IP, for ICMP or OSPF). Key calls: socket, bind, listen, accept, connect, send/recv, sendto/recvfrom, close.</p>
+<p><strong>Asked in:</strong> Dec 2024 Q9b(ii) (client-server model).</p>
+<p><span class="wl">Model answers: <a href="papers.html#l35">L35</a>, <a href="papers.html#p11">P11</a> · <a href="videos/#t40">5 YouTube lessons</a> · <a href="./#t40">Open in the hub</a></span></p>
+</section>
+<section id="t41" class="level3">
+<h3>T41. Domain Name System (DNS)</h3>
+<p><strong>In one line:</strong> DNS is the Internet’s distributed, hierarchical database that maps <strong>host names to IP addresses</strong> (and back), so people use names such as www.spa.ac.in instead of numbers.</p>
+<p><strong>Name space:</strong> flat (no structure, does not scale) vs <strong>hierarchical</strong> (chosen). The <strong>domain name space</strong> is an inverted tree with up to 128 levels: the <strong>root</strong> (empty label) at the top; each node has a <strong>label</strong> of up to 63 characters; the <strong>domain name</strong> is the labels read from the node to the root, separated by dots. <strong>FQDN</strong> (fully qualified, ends with a dot: challenger.atc.fhda.edu.) vs <strong>PQDN</strong> (partial).</p>
+<pre class="text"><code>                          root (.)
+        /        |        |         \           \
+      com       edu      org        in   ...   arpa (inverse)
+       |         |                   |            |
+    google      mit                 ac         in-addr
+       |                             |
+      www                           spa
+                                     |
+                                    www        -&gt; www.spa.ac.in.</code></pre>
+<p><strong>Distribution:</strong> no single server holds everything. A <strong>zone</strong> is what one server is responsible for. <strong>Root servers</strong> (13 named clusters) know the top-level servers. <strong>Primary server</strong> keeps the zone file and creates and updates it; <strong>secondary servers</strong> copy it (zone transfer) for reliability.</p>
+<p><strong>DNS in the Internet:</strong> <strong>generic domains</strong> (com, edu, gov, org, net, mil, int and newer ones), <strong>country domains</strong> (in, us, uk), <strong>inverse domain</strong> (in-addr.arpa, for address-to-name lookup).</p>
+<p><strong>Resolution:</strong> the client program (<strong>resolver</strong>) asks the local DNS server.</p>
+<ul>
+<li><strong>Recursive:</strong> each server asks the next on behalf of the client and returns the final answer.</li>
+<li><strong>Iterative:</strong> a server that does not know returns the address of the next server to ask; the resolver asks again.</li>
+<li><strong>Caching:</strong> servers keep answers for the record’s <strong>TTL</strong>, marked “unauthoritative”.</li>
+</ul>
+<p><strong>Messages:</strong> query and response, with a header (identification, flags, counts) and sections: question, answer, authoritative, additional. <strong>Resource records:</strong> A (IPv4 address), AAAA (IPv6), NS (name server), CNAME (alias), MX (mail exchanger), PTR (pointer, inverse), SOA (start of authority).</p>
+<p><strong>Transport:</strong> UDP port 53 for normal queries (message under 512 bytes); TCP port 53 for zone transfers and long responses. <strong>Dynamic DNS (DDNS)</strong> updates records automatically (with DHCP).</p>
+<p><strong>Asked in:</strong> Jul 2023 Q9a, Dec 2024 Q9b(i). <strong>Hot</strong> <span class="bn">Beyond slides</span> (syllabus only)</p>
+<p><span class="wl">Model answers: <a href="papers.html#l28">L28</a> · <a href="videos/#t41">1 YouTube lesson</a> · <a href="./#t41">Open in the hub</a></span></p>
+</section>
+<section id="t42" class="level3">
+<h3>T42. DHCP (Dynamic Host Configuration Protocol)</h3>
+<p><strong>In one line:</strong> DHCP is a client-server protocol that automatically gives a host its IP address, subnet mask, default router and DNS server address when it joins a network; it replaced RARP and BOOTP.</p>
+<p><strong>Allocation types:</strong> <strong>static</strong> (manual: a fixed address bound to a MAC by the administrator), <strong>automatic</strong> (permanent address from a pool) and <strong>dynamic</strong> (temporary address <strong>leased</strong> for a time, then reused). The slides note: DHCP provides static and dynamic address allocation that can be manual or automatic.</p>
+<p><strong>DORA process:</strong></p>
+<pre class="text"><code> Client (port 68)                                 Server (port 67)
+ DHCPDISCOVER (broadcast, src 0.0.0.0) --------&gt;
+              &lt;--------  DHCPOFFER (address offered, lease time)
+ DHCPREQUEST (broadcast: &quot;I take this offer&quot;) ---&gt;
+              &lt;--------  DHCPACK (confirmed; client now uses the address)
+ At 50% of the lease: DHCPREQUEST to renew; at 87.5%: rebinding with any server.
+ DHCPNAK refuses; DHCPRELEASE gives the address back.</code></pre>
+<ul>
+<li>Uses <strong>UDP</strong>: client port <strong>68</strong>, server port <strong>67</strong>.</li>
+<li>A <strong>relay agent</strong> (usually the router) forwards the broadcast to a DHCP server on another network.</li>
+<li>Configuration it can give: IP address, subnet mask, default gateway, DNS servers, lease time, domain name.</li>
+<li>Benefits: no manual configuration, no address conflicts, addresses reused (good for laptops and phones), central control.</li>
+</ul>
+<p><strong>Asked in:</strong> Jan 2024 Q9a. <span class="bn">Beyond slides</span> (one slide note plus syllabus)</p>
+<p><span class="wl">Model answers: <a href="papers.html#l33">L33</a> · <a href="videos/#t42">2 YouTube lessons</a> · <a href="./#t42">Open in the hub</a></span></p>
+</section>
+<section id="t43" class="level3">
+<h3>T43. Electronic mail: SMTP, POP3 and IMAP4</h3>
+<p><strong>In one line:</strong> Email needs three agents: a <strong>user agent</strong> (UA) to write and read mail, a <strong>message transfer agent</strong> (MTA) to send it (<strong>SMTP</strong>), and a <strong>message access agent</strong> (MAA) to fetch it from the mail server (<strong>POP3</strong> or <strong>IMAP4</strong>).</p>
+<pre class="text"><code> Alice&#39;s UA --SMTP--&gt; Alice&#39;s mail server --SMTP (MTA)--&gt; Bob&#39;s mail server --POP3/IMAP4--&gt; Bob&#39;s UA
+          (push)                         (push)                            (pull)</code></pre>
+<p><strong>SMTP (Simple Mail Transfer Protocol):</strong> TCP <strong>port 25</strong>; a <strong>push</strong> protocol (sends mail from client to server and server to server). Three phases: <strong>connection establishment</strong> (220 service ready, HELO), <strong>mail transfer</strong> (MAIL FROM, RCPT TO, DATA … ending with a line containing only a dot, replies 250 OK and 354 start mail input), <strong>connection termination</strong> (QUIT, 221). Commands are ASCII; responses are 3-digit codes. Carries only 7-bit ASCII, so <strong>MIME</strong> (Multipurpose Internet Mail Extensions) encodes non-ASCII data (images, audio, other languages: base64, quoted-printable).</p>
+<p><strong>POP3 (Post Office Protocol 3):</strong> TCP <strong>port 110</strong>; simple <strong>pull</strong> protocol: the client logs in with user name and password and downloads the messages. <strong>Delete mode</strong> (mail removed from the server after download) or <strong>keep mode</strong> (copy left on the server). Limits: no folders on the server, no partial download, cannot check content before downloading.</p>
+<p><strong>IMAP4 (Internet Mail Access Protocol 4):</strong> TCP port 143; mail stays on the server; folders on the server, search, check headers before downloading, partial download, access from several devices.</p>
+<p><strong>SMTP vs POP (Jul 2023 Q1d, Dec 2024 Q8a ii):</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Basis</th>
+<th>SMTP</th>
+<th>POP3</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Job</td>
+<td>Sends (transfers) mail</td>
+<td>Retrieves (accesses) mail</td>
+</tr>
+<tr class="even">
+<td>Type</td>
+<td>Push protocol</td>
+<td>Pull protocol</td>
+</tr>
+<tr class="odd">
+<td>Between</td>
+<td>Sender’s UA and mail server; server to server (MTA)</td>
+<td>Receiver’s mail server and receiver’s UA (MAA)</td>
+</tr>
+<tr class="even">
+<td>Port</td>
+<td>TCP 25</td>
+<td>TCP 110</td>
+</tr>
+<tr class="odd">
+<td>Works when</td>
+<td>Sender pushes immediately</td>
+<td>Receiver connects when it wants</td>
+</tr>
+<tr class="even">
+<td>Commands</td>
+<td>HELO, MAIL FROM, RCPT TO, DATA, QUIT</td>
+<td>USER, PASS, LIST, RETR, DELE, QUIT</td>
+</tr>
+<tr class="odd">
+<td>Storage</td>
+<td>Does not store for the user</td>
+<td>Downloads to the user’s device (delete or keep mode)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Asked in:</strong> Jul 2023 Q1d, Dec 2024 Q8a(ii). <strong>Hot</strong> <span class="bn">Beyond slides</span> (syllabus only)</p>
+<p><span class="wl">Model answers: <a href="papers.html#s4">S4</a>, <a href="papers.html#l34">L34</a> · <a href="videos/#t43">1 YouTube lesson</a> · <a href="./#t43">Open in the hub</a></span></p>
+</section>
+<section id="t44" class="level3">
+<h3>T44. File transfer: FTP</h3>
+<p><strong>In one line:</strong> FTP (File Transfer Protocol) is the TCP/IP standard for copying a file from one host to another; it uses <strong>two TCP connections</strong>: one for control and one for data.</p>
+<pre class="text"><code> Client                                           Server
+ [User interface]
+ [Control process] &lt;==== control connection, port 21 (stays open) ====&gt; [Control process]
+ [Data transfer process] &lt;== data connection, port 20 (one per file) ==&gt; [Data transfer process]</code></pre>
+<p><strong>How a file is transferred (Jul 2023 Q8a, Dec 2024 Q1f):</strong></p>
+<ol type="1">
+<li>The client opens a <strong>control connection</strong> to the server’s port <strong>21</strong> and logs in (USER, PASS; or anonymous FTP).</li>
+<li>Commands and responses travel on the control connection as ASCII lines (NVT), one command at a time: CWD (change directory), LIST, TYPE (A for ASCII, I for image or binary), PORT or PASV, RETR (retrieve), STOR (store), QUIT. Responses are 3-digit codes (for example 200 OK, 150 file status OK, 226 closing data connection).</li>
+<li>For each file or directory listing, a <strong>data connection</strong> is opened: in <strong>active mode</strong> the client listens on an ephemeral port and sends PORT; the server connects from its port <strong>20</strong>. In <strong>passive mode</strong> (PASV) the server listens and the client connects (works through firewalls).</li>
+<li>The file goes over the data connection; when it is done the data connection closes; the control connection stays open for the next command.</li>
+<li>QUIT closes the control connection.</li>
+</ol>
+<p><strong>Before transfer, the client defines:</strong> file type (ASCII, EBCDIC, image/binary), data structure (file, record, page) and transmission mode (stream, block, compressed).</p>
+<p><strong>Why two connections:</strong> control is short commands that need low delay; data is bulk transfer that needs high throughput; separating them keeps control responsive. The control connection is <strong>persistent</strong>, the data connection is <strong>non-persistent</strong>.</p>
+<p><strong>Related:</strong> <strong>TFTP</strong> (Trivial FTP: UDP port 69, no login, for booting), <strong>SFTP</strong> (FTP over SSH, secure), <strong>anonymous FTP</strong> (user “anonymous”, public files).</p>
+<p><strong>Asked in:</strong> Jul 2023 Q8a, Dec 2024 Q1f. <strong>Hot</strong> <span class="bn">Beyond slides</span> (syllabus only)</p>
+<p><span class="wl">Model answers: <a href="papers.html#s18">S18</a>, <a href="papers.html#l26">L26</a> · <a href="videos/#t44">1 YouTube lesson</a> · <a href="./#t44">Open in the hub</a></span></p>
+</section>
+<section id="t45" class="level3">
+<h3>T45. HTTP and the World Wide Web</h3>
+<p><strong>In one line:</strong> The <strong>World Wide Web (WWW)</strong> is a distributed client-server service in which a <strong>browser</strong> fetches pages from <strong>web servers</strong>; <strong>HTTP</strong> (HyperText Transfer Protocol) is the protocol used to access the web, running over <strong>TCP port 80</strong>.</p>
+<p><strong>WWW architecture:</strong> pages (documents) are spread over many sites; a page can link to pages on other sites (hypertext). <strong>Client (browser):</strong> controller (takes keyboard and mouse input), client protocols (HTTP, FTP), interpreters (HTML, Java, JavaScript). <strong>Server:</strong> stores pages, answers requests (caching, multithreading). <strong>URL</strong> (uniform resource locator): <strong>protocol :// host : port / path</strong>, for example http://www.spa.ac.in:80/academics/index.html. <strong>Cookies</strong> let a stateless server remember a client (shopping carts, logins).</p>
+<p><strong>Web documents:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>How it is made</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Static</strong></td>
+<td>Fixed file on the server; same for every request</td>
+<td>HTML page</td>
+</tr>
+<tr class="even">
+<td><strong>Dynamic</strong></td>
+<td>Created by the server when requested</td>
+<td>CGI, server-side scripts: PHP, JSP, ASP</td>
+</tr>
+<tr class="odd">
+<td><strong>Active</strong></td>
+<td>Program sent to the browser and run on the client</td>
+<td>Java applet, JavaScript</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>HTTP transaction:</strong> the client sends a <strong>request message</strong>; the server sends a <strong>response message</strong>; HTTP itself is <strong>stateless</strong>.</p>
+<pre class="text"><code> Request:   GET /usr/bin/image1 HTTP/1.1        &lt;- request line: method, URL, version
+            Accept: image/gif                    &lt;- headers
+            (blank line)
+            (body, for POST)
+ Response:  HTTP/1.1 200 OK                      &lt;- status line: version, code, phrase
+            Date: ...  Server: ...  Content-Length: ...
+            (blank line)
+            (body: the document)</code></pre>
+<p><strong>Methods:</strong> GET (fetch a document), HEAD (headers only), POST (send data to the server), PUT (store a document), DELETE, TRACE (echo back), CONNECT (proxy tunnel), OPTIONS.</p>
+<p><strong>Status codes:</strong> 1xx informational (100 Continue), 2xx success (200 OK, 201 Created), 3xx redirection (301 Moved permanently, 304 Not modified), 4xx client error (400 Bad request, 403 Forbidden, 404 Not found), 5xx server error (500 Internal server error, 503 Service unavailable).</p>
+<p><strong>Headers:</strong> general, request (Accept, User-Agent, If-Modified-Since), response (Server, Age), entity (Content-Type, Content-Length, Last-Modified).</p>
+<p><strong>Persistent vs non-persistent:</strong> HTTP/1.0 opened a new TCP connection for every object (non-persistent); <strong>HTTP/1.1 keeps the connection open by default (persistent)</strong>, saving handshakes. <strong>Proxy server:</strong> keeps copies of responses (cache) to cut load and delay. Secure version: HTTPS (HTTP over TLS, port 443).</p>
+<p><strong>HTTP vs WWW (Jul 2023 Q9c):</strong> WWW is the <strong>service</strong> (the system of linked documents, browsers and servers); HTTP is the <strong>protocol</strong> that carries the documents between browser and server.</p>
+<p><strong>Asked in:</strong> Jul 2023 Q9c (HTTP and WWW), Jan 2024 Q9b (HTTP). <strong>Hot</strong></p>
+<p><span class="wl">Model answers: <a href="papers.html#l30">L30</a> · <a href="videos/#t45">2 YouTube lessons</a> · <a href="./#t45">Open in the hub</a></span></p>
+</section>
+<section id="t46" class="level3">
+<h3>T46. ATM (Asynchronous Transfer Mode)</h3>
+<p><strong>In one line:</strong> ATM is a cell-relay, connection-oriented switching technology that sends all data in fixed-size <strong>53-byte cells</strong> (5-byte header + 48-byte payload) over virtual circuits, designed to carry voice, video and data together at high speed. <span class="bn">Beyond slides</span></p>
+<p><strong>Design goals:</strong> high-speed transmission over fibre, interface with existing systems (packet networks), cheap hardware switching, support for different traffic types (voice, video, data) with QoS, connection-oriented service.</p>
+<p><strong>Why fixed small cells:</strong> switches can process them in hardware at a predictable rate; a long data packet cannot delay a voice cell much (low, steady delay), and multiplexing is simple.</p>
+<p><strong>Architecture:</strong></p>
+<pre class="text"><code>  User --UNI--&gt; [ATM switch] ==NNI== [ATM switch] ==NNI== [ATM switch] &lt;--UNI-- User
+                 Transmission path (TP)  contains  virtual paths (VP)  contain  virtual circuits (VC)
+                 Cell header carries VPI (virtual path id) + VCI (virtual circuit id)</code></pre>
+<ul>
+<li><strong>UNI</strong> (user-to-network interface) and <strong>NNI</strong> (network-to-network interface).</li>
+<li><strong>Virtual connections:</strong> a <strong>transmission path</strong> (physical link) holds many <strong>virtual paths</strong>, each holding many <strong>virtual circuits</strong>; a cell is switched by its <strong>VPI</strong> (8 bits at UNI, 12 at NNI) and <strong>VCI</strong> (16 bits). PVCs and SVCs.</li>
+<li><strong>Cell header (UNI):</strong> GFC (generic flow control), VPI, VCI, PT (payload type), CLP (cell loss priority), HEC (header error control).</li>
+</ul>
+<p><strong>Layers:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Layer</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>AAL</strong> (ATM adaptation layer)</td>
+<td>Converts user data into 48-byte payloads and back: <strong>AAL1</strong> constant bit rate (voice, video), <strong>AAL2</strong> variable bit rate (compressed audio and video), <strong>AAL3/4</strong> connection-oriented and connectionless data, <strong>AAL5</strong> (SEAL) simple and efficient for IP data</td>
+</tr>
+<tr class="even">
+<td><strong>ATM layer</strong></td>
+<td>Routing, traffic management, switching and multiplexing; adds the 5-byte header</td>
+</tr>
+<tr class="odd">
+<td><strong>Physical layer</strong></td>
+<td>Carries cells over SONET/SDH, T-lines or fibre</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Use and status:</strong> backbones of telephone companies, early broadband (ADSL), ATM LANs (LAN emulation); now largely replaced by IP/MPLS and Ethernet.</p>
+<p><strong>Asked in:</strong> Jan 2024 Q8a.</p>
+<p><span class="wl">Model answers: <a href="papers.html#l31">L31</a> · <a href="videos/#t46">1 YouTube lesson</a> · <a href="./#t46">Open in the hub</a></span></p>
+</section>
+<section id="u4-test" class="level3">
+<h3>Unit IV quick self-test</h3>
+<ol type="1">
+<li>Range of well-known ports? (0 to 1023.)</li>
+<li>Size of the UDP header? (8 bytes.) TCP header? (20 to 60 bytes.)</li>
+<li>Which TCP flag starts a connection? (SYN.) Ends it? (FIN.)</li>
+<li>After a time-out, TCP sets cwnd to? (1 MSS, and ssthresh to half the old cwnd.)</li>
+<li>DNS uses which transport and port? (UDP 53; TCP 53 for zone transfer.)</li>
+<li>DHCP’s four messages? (Discover, Offer, Request, Ack.)</li>
+<li>SMTP port? (25.) POP3? (110.) FTP control and data? (21, 20.) HTTP? (80.)</li>
+<li>HTTP status 404 means? (Not found.)</li>
+<li>ATM cell size? (53 bytes: 5 header + 48 payload.)</li>
+<li>Which web document runs on the client? (Active, for example JavaScript.)</li>
+</ol>
+</section>
+</section>
+
+</article>
+</div>
+<button id="totop" class="totop" hidden aria-label="Back to top">Top</button>
+<footer class="dfoot"><div class="dwrap"><p>Data Communication and Networking (ECC-311). Study notes written for exam revision from the class slides, lecture notes, syllabus and past papers. Back to the <a href="./">study hub</a>.</p></div></footer>
+<script>
+(()=>{const q=document.getElementById("dq"),n=document.getElementById("dn"),toc=document.getElementById("toc"),secs=[...document.querySelectorAll("article section.level3")];
+const txt=new Map(secs.map(s=>[s,s.textContent.toLowerCase()]));
+function run(){const v=q.value.trim().toLowerCase();let c=0;
+ for(const s of secs){const m=!v||txt.get(s).includes(v);s.hidden=!m;const kids=[...s.querySelectorAll("section.level4")];const mk=v&&m?kids.filter(k=>k.textContent.toLowerCase().includes(v)):[];
+  for(const k of kids)k.hidden=mk.length?!mk.includes(k):false;if(m&&v)c+=mk.length||1}
+ for(const s of document.querySelectorAll("article section.level2")){const any=!v||[...s.querySelectorAll("section.level3")].some(x=>!x.hidden)||(!s.querySelector("section.level3")&&s.textContent.toLowerCase().includes(v));s.hidden=!any}
+ for(const a of toc.querySelectorAll("a[href^='#']")){const t=document.getElementById(a.getAttribute("href").slice(1));const li=a.closest("li");if(li&&t)li.hidden=!!t.closest("[hidden]")}
+ n.textContent=v?(c?c+" section"+(c>1?"s":"")+" match":"No match. Try a shorter word."):"";}
+q.addEventListener("input",run);
+const det=document.getElementById("tocd");const mq=matchMedia("(min-width:1000px)");const sync=()=>{det.open=mq.matches};sync();mq.addEventListener("change",sync);
+toc.addEventListener("click",e=>{if(e.target.closest("a")&&!mq.matches)det.open=false});
+if(location.hash){const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)setTimeout(()=>t.scrollIntoView(),0)}
+const links=[...toc.querySelectorAll("a[href^='#']")];const byId=new Map(links.map(a=>[a.getAttribute("href").slice(1),a]));
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const a=byId.get(e.target.id);if(a){links.forEach(x=>x.removeAttribute("aria-current"));a.setAttribute("aria-current","true")}}},{rootMargin:"0px 0px -70% 0px"});
+for(const id of byId.keys()){const t=document.getElementById(id);if(t)io.observe(t)}
+const top=document.getElementById("totop");addEventListener("scroll",()=>{top.hidden=scrollY<900},{passive:true});top.addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));
+})();</script>
+</body>
+</html>
