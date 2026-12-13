@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study hub · {{SHORT}}</title>
+<meta name="description" content="{{DESC}}">
+<!--HEAD-->
+<style>
+/* VOICE: a calm study companion, plain and exact.
+   IDEA: the front desk of the subject: what to do today, then every resource and every topic one tap away.
+   COLOUR: navy ink, teal accent and amber, one colour per unit. */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f4,#0f1418);--card:light-dark(#fff,#1a2127);--ink:light-dark(#0f1d2b,#e6edf2);--mute:light-dark(#526170,#9aa9b6);
+ --acc:light-dark(#0b7a75,#3cc4bd);--soft:light-dark(#e6f4f3,#14302f);--line:light-dark(#d3dbe2,#2c363f);--amber:#e0a43a;
+ --u1:#2a6fb0;--u2:#0b7a75;--u3:#8a4fb8;--u4:#c2581b;--u5:#b8336a;--u6:#4d7c0f;--u7:#0e7490;--u8:#a16207;--u0:#66727d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Noto Sans','Segoe UI',system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+.band{padding:clamp(18px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.kick{font-size:14px;color:var(--mute)}.kick b{color:var(--acc)}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:6px 0 10px;letter-spacing:-.5px}
+h2{font-size:26px;line-height:1.15;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 16px;max-width:72ch}
+.btn,button{font:inherit;font-size:15px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover,button:hover{border-color:var(--acc)}
+button.on,.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.today{background:var(--card);border-radius:16px;padding:20px 22px;border-left:8px solid var(--c,var(--acc));display:grid;gap:6px}
+.today .d{font-size:14px;color:var(--mute)}
+.today h3{margin:0;font-size:24px;line-height:1.2}
+.today ul{margin:6px 0 0;padding-left:20px}
+.today li{margin:3px 0}
+.plan{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:14px;color:var(--mute)}
+.plan input{font:inherit;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--card);color:var(--ink)}
+.strip{display:grid;grid-template-columns:repeat(var(--n,14),minmax(0,1fr));gap:5px;margin-top:14px}
+.strip.long{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px}
+.strip.long .day{flex:0 0 92px;scroll-snap-align:start}
+.day{border:0;background:var(--card);border-radius:10px;padding:8px 4px;min-height:82px;display:grid;align-content:start;gap:2px;text-align:center;border-top:6px solid var(--c,var(--u0));cursor:pointer;justify-items:center}
+.day b{font-size:14px}.day span{font-size:11.5px;color:var(--mute);line-height:1.25}
+.day.mock{outline:2px dashed var(--amber);outline-offset:-4px}
+.day.now{box-shadow:0 0 0 3px var(--acc)}
+.day[aria-pressed="true"]{background:var(--soft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{background:var(--card);border-radius:14px;padding:16px 20px}
+.box h3{margin:0 0 8px;font-size:18px}
+.box table{width:100%;border-collapse:collapse;font-size:15px}
+.box td{padding:6px 4px;border-top:1px solid var(--line);vertical-align:top}
+.box td:first-child{font-weight:600;white-space:nowrap;padding-right:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:14px;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:9px;padding:6px 10px;background:var(--card);color:var(--ink);text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.chip:hover{border-color:var(--acc)}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.rc{background:var(--card);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);display:grid;gap:4px;border:1px solid transparent}
+.rc:hover{border-color:var(--acc)}
+.rc b{font-size:17px}.rc span{font-size:14px;color:var(--mute)}
+.rc i{font-style:normal;font-size:12px;color:var(--acc);font-weight:700;letter-spacing:.4px;text-transform:uppercase}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+.tools input{font:inherit;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card);color:var(--ink);flex:1 1 220px}
+.tools select{font:inherit;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--card);color:var(--ink)}
+.prog{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute);margin:-4px 0 12px}
+.prog div{flex:0 1 260px;height:10px;border-radius:6px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--acc);width:0}
+.uh{margin:18px 0 8px;font-size:18px;color:var(--c)}
+.tp{background:var(--card);border-radius:12px;margin-bottom:8px;border-left:6px solid var(--c)}
+.tp .hd{display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center;padding:10px 14px}
+.tp .id{font-weight:700;color:var(--c)}
+.tp h3{margin:0;font-size:16.5px;line-height:1.3}
+.tp.done h3::after{content:" ✓";color:var(--acc)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tag{font-size:12.5px;border:1px solid var(--line);border-radius:20px;padding:1px 9px;color:var(--mute)}
+.tag.hot{border-color:#c8371e;color:light-dark(#b0301a,#ef7a62);font-weight:600}
+.tag.num{border-color:var(--amber);color:light-dark(#8a5a00,#f0c060)}
+.panel{display:none;padding:0 14px 14px;gap:14px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.tp.open .panel{display:grid}
+.ytf iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;display:block;margin-bottom:8px;background:#000}
+.vids{display:grid;gap:6px}
+.vid{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;border:1px solid var(--line);border-radius:9px;padding:6px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.3}
+.vid:hover{border-color:var(--acc)}
+.vid img{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:var(--line);display:block}
+.vid small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
+.vid em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:var(--acc)}
+.vid em.x{color:var(--mute)}
+.ysearch{display:block;border:1px dashed var(--line);border-radius:9px;padding:8px 10px;font-size:14px;color:var(--ink);text-decoration:none}
+.ysearch:hover{border-color:var(--acc)}
+.links{display:grid;gap:6px;align-content:start}
+.links a{display:block;border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:14px;color:var(--ink);text-decoration:none;line-height:1.3}
+.links a:hover{border-color:var(--acc)}
+.links a b{color:var(--acc)}
+.links a small{display:block;color:var(--mute);font-size:12.5px}
+.lh{font-size:13px;color:var(--mute);font-weight:600;margin:6px 0 0}
+.ticks{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:8px}
+.ticks input{width:20px;height:20px}
+.note{font-size:14px;color:var(--mute);margin-top:14px;max-width:80ch}
+@media(max-width:860px){.two,.panel{grid-template-columns:1fr}.strip{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px}.day{flex:0 0 92px;scroll-snap-align:start}}
+</style>
+</head>
+<body>
+<!--SITEBAR-->
+<header class="band"><div class="wrap">
+  <div class="kick" id="kick"></div>
+  <h1 id="h1"></h1>
+  <p class="sub" id="lead"></p>
+  <div class="quick" id="quick"></div>
+</div></header>
+
+<section class="band" style="padding-top:0" id="today-band"><div class="wrap">
+  <div class="today" id="today"></div>
+  <div class="plan">
+    <label for="sd">Plan starts</label><input type="date" id="sd">
+    <button type="button" id="ics">Add the reminders to my calendar</button>
+    <span id="icsn" aria-live="polite"></span>
+  </div>
+  <div class="strip" id="strip"></div>
+  <p class="note" id="plannote"></p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div class="box"><h3>The paper</h3><table id="paper"></table></div>
+  <div class="box"><h3>Daily routine</h3><table id="routine"></table></div>
+</div></section>
+
+<section class="band" style="padding-top:0" id="hot-band"><div class="wrap">
+  <h2>Asked most often</h2>
+  <p class="sub" id="hotsub"></p>
+  <div class="chips" id="hot"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Resources</h2>
+  <p class="sub">All free, on this website.</p>
+  <div class="res" id="res"></div>
+</div></section>
+
+<section class="band" style="padding-top:0" id="topics"><div class="wrap">
+  <h2 id="th"></h2>
+  <p class="sub">Tap Watch to see a topic's YouTube lessons (they play here), its notes and its model answers. Ticks are saved on this phone.</p>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search topics" aria-label="Search topics">
+    <select id="fu" aria-label="Unit"><option value="">All units</option></select>
+    <button type="button" id="fh">Hot only</button>
+    <button type="button" id="fn" hidden>Numericals</button>
+    <button type="button" id="fx">Not asked yet</button>
+  </div>
+  <div class="prog"><div><i id="pbar"></i></div><span id="ptxt"></span></div>
+  <div id="list"></div>
+  <p class="note" id="foot"></p>
+</div></section>
+
+<script>
+{
+const D = /*__DATA__*/{};
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = { get(k, d){ try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch(e) { return d; } }, set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} } };
+const $ = id => document.getElementById(id);
+const K = D.key;
+let done = store.get(K + '-done', {});
+const ucol = u => `var(--u${u ? ((u - 1) % 8) + 1 : 0})`;
+const TP = Object.fromEntries(D.topics.map(t => [t.id, t]));
+const SITE = new URL('./', location.href).href;
+$('kick').innerHTML = D.kick;
+$('h1').textContent = D.h1;
+$('lead').textContent = D.lead;
+$('th').textContent = `All ${D.topics.length} topics`;
+$('q').placeholder = D.searchHint || 'Search topics';
+$('quick').innerHTML = [['Study guide', 'guide.html'], ['Solved papers', 'papers.html'], ['Recall trainer', 'trainer.html'], ['Videos', 'videos/'], ['Ask a doubt', 'ask.html']]
+  .map(([t, u], i) => `<a class="btn${i ? '' : ' pri'}" href="${u}">${t}</a>`).join('');
+$('paper').innerHTML = D.paper.map(r => `<tr><td>${esc(r[0])}</td><td>${r[1]}</td></tr>`).join('');
+$('routine').innerHTML = D.routine.map(r => `<tr><td>${esc(r[0])}</td><td>${r[1]}</td></tr>`).join('');
+$('res').innerHTML = D.cards.map(c => `<a class="rc" href="${esc(c.url)}"${c.dl ? ' download' : ''}><i>${esc(c.kind)}</i><b>${esc(c.t)}</b><span>${esc(c.d)}</span></a>`).join('');
+if (D.hot.length) {
+  $('hotsub').textContent = D.hotsub;
+  $('hot').innerHTML = D.hot.map(id => `<a class="chip" style="--c:${ucol(TP[id].u)}" href="#${id.toLowerCase()}" data-open="${id}">${id} ${esc(TP[id].short)}</a>`).join('');
+} else $('hot-band').hidden = true;
+$('foot').innerHTML = esc(D.foot);
+$('plannote').textContent = D.plannote;
+
+// ---------------- plan
+const DAY = 864e5;
+const todayLocal = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const okDate = s => /^\d{4}-\d{2}-\d{2}$/.test(s || '') && !isNaN(Date.parse(s + 'T00:00:00Z'));
+let start = store.get(K + '-start', D.start); if (!okDate(start)) start = D.start;
+const N = D.days.length;
+const dateOf = n => new Date(Date.parse(start + 'T00:00:00Z') + (n - 1) * DAY);
+const label = n => dateOf(n).toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'});
+const dayNow = () => Math.round((Date.parse(todayLocal() + 'T00:00:00Z') - Date.parse(start + 'T00:00:00Z')) / DAY) + 1;
+let shown = Math.min(N, Math.max(1, dayNow()));
+$('strip').style.setProperty('--n', N);
+$('strip').classList.toggle('long', N > 16);
+$('strip').setAttribute('aria-label', `${N}-day plan`);
+const tlink = id => `<a href="#${id.toLowerCase()}" data-open="${id}">${id} ${esc(TP[id].short)}</a>`;
+function drawPlan(){
+  const now = dayNow();
+  $('sd').value = start;
+  $('strip').innerHTML = D.days.map(d => `<button type="button" class="day${d.kind ? ' mock' : ''}${d.day === now ? ' now' : ''}" style="--c:${ucol(d.u)}" data-n="${d.day}" aria-pressed="${d.day === shown}"><b>Day ${d.day}</b><span>${esc(label(d.day))}</span><span>${esc(d.short)}</span></button>`).join('');
+  const d = D.days[shown - 1];
+  const lead = now < 1 ? `The plan starts ${esc(label(1))}. Here is day ${shown}.` : now > N ? `The ${N}-day plan ended ${esc(label(N))}. Keep clearing due cards and redo the mock papers until the exam.` : (shown === now ? 'Today' : 'Plan for');
+  const items = [];
+  if (d.topics.length) items.push(`New topics: ${d.topics.map(tlink).join(', ')}`);
+  if (d.answers.length) items.push(`Write from memory, then check: ${d.answers.map(a => `<a href="papers.html#${a}">${esc(D.ans[a] || a.toUpperCase())}</a>`).join('; ')}`);
+  if (d.extra) items.push(esc(d.extra));
+  items.push(`8:00 pm: <a href="trainer.html#cards">clear the due flashcards</a> (20 min)`);
+  $('today').style.setProperty('--c', ucol(d.u));
+  $('today').innerHTML = `<div class="d">${lead} · Day ${d.day} of ${N} · ${esc(label(d.day))}</div><h3>${esc(d.title)}</h3><ul>${items.map(x => `<li>${x}</li>`).join('')}</ul>`;
+}
+$('strip').addEventListener('click', e => { const b = e.target.closest('.day'); if (b) { shown = +b.dataset.n; drawPlan(); } });
+$('sd').addEventListener('change', e => { if (okDate(e.target.value)) { start = e.target.value; store.set(K + '-start', start); shown = Math.min(N, Math.max(1, dayNow())); drawPlan(); $('icsn').textContent = ''; } });
+
+// calendar file for the chosen start date (floating local times, so it works in any time zone)
+function ics(){
+  const pad = n => String(n).padStart(2, '0');
+  const stamp = (n, hh, mm, add) => { const t = new Date(dateOf(n).getTime() + (hh * 60 + mm + (add || 0)) * 6e4);
+    return `${t.getUTCFullYear()}${pad(t.getUTCMonth() + 1)}${pad(t.getUTCDate())}T${pad(t.getUTCHours())}${pad(t.getUTCMinutes())}00`; };
+  const escI = s => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+  const fold = s => { const out = []; while (s.length > 70) { out.push(s.slice(0, 70)); s = ' ' + s.slice(70); } out.push(s); return out.join('\r\n'); };
+  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', `PRODID:-//${K} revision//EN`, 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', `X-WR-CALNAME:${escI(D.short)} revision`];
+  const now = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
+  let n = 0;
+  const ev = (d, hh, mm, mins, sum, desc) => { n++; L.push('BEGIN:VEVENT', `UID:${K}-${start}-${d}-${hh}${mm}@study-site`, `DTSTAMP:${now}`,
+    `DTSTART:${stamp(d, hh, mm)}`, `DTEND:${stamp(d, hh, mm, mins)}`, fold('SUMMARY:' + escI(sum)), fold('DESCRIPTION:' + escI(desc)),
+    'BEGIN:VALARM', 'ACTION:DISPLAY', fold('DESCRIPTION:' + escI(sum)), 'TRIGGER:-PT10M', 'END:VALARM', 'END:VEVENT'); };
+  for (const d of D.days) {
+    ev(d.day, 20, 0, 20, `${D.short} flashcards (due cards only)`, `Day ${d.day} of ${N}: ${d.title}. Clear the due cards: ${SITE}trainer.html#cards\nToday's plan: ${SITE}`);
+    if (d.kind === 'mini') ev(d.day, 17, 0, 55, `${D.short} mini-mock (55 min)`, `${d.extra}\nModel answers: ${SITE}papers.html`);
+    if (d.kind === 'full') ev(d.day, 10, 0, D.minutes, `${D.short} full mock (${D.durationText})`, `${d.extra}\nExam simulator: ${SITE}trainer.html#mock`);
+  }
+  L.push('END:VCALENDAR');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([L.join('\r\n') + '\r\n'], {type: 'text/calendar'}));
+  a.download = `${K}-revision.ics`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  $('icsn').textContent = `${n} reminders from ${label(1)} saved as ${K}-revision.ics. Open it to add them to your calendar.`;
+}
+$('ics').addEventListener('click', ics);
+
+// ---------------- topics
+const fu = $('fu');
+fu.innerHTML += D.units.map(u => `<option value="${u.n}">${esc(u.name)}</option>`).join('');
+const anyNum = D.topics.some(t => t.num);
+$('fn').hidden = !anyNum;
+let fh = false, fn = false, fx = false;
+const vidHtml = y => `<a class="vid" href="https://www.youtube.com/watch?v=${encodeURIComponent(y[0])}" data-y="${esc(y[0])}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${encodeURIComponent(y[0])}/mqdefault.jpg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span>${y[3] ? '<em>From your documents</em>' : '<em class="x">Web pick</em>'} ${esc(y[1])}<small>${esc(y[2])}${y[2] ? ' · ' : ''}tap to play here</small></span></a>`;
+const ysearch = t => `<a class="ysearch" href="https://www.youtube.com/results?search_query=${encodeURIComponent(t.yq)}" target="_blank" rel="noopener">Search YouTube: <b>${esc(t.yq)}</b></a>`;
+function topicHtml(t){
+  const un = D.units.find(u => u.n === t.u) || {short: 'Unit ' + t.u};
+  return `<article class="tp${done[t.id] ? ' done' : ''}" id="${t.id.toLowerCase()}" style="--c:${ucol(t.u)}">
+    <div class="hd"><span class="id">${t.id}</span><div><h3>${esc(t.title)}</h3><div class="tags">
+      ${t.pri === 'Hot' ? '<span class="tag hot">Hot</span>' : ''}${t.asked ? `<span class="tag">Asked: ${esc(t.asked)}</span>` : '<span class="tag">Not asked yet</span>'}${t.num ? '<span class="tag num">Numerical</span>' : ''}<span class="tag">Day ${t.day}</span>${t.beyond ? '<span class="tag">Beyond notes</span>' : ''}</div></div>
+      <button type="button" data-t="${t.id}" aria-expanded="false">Watch</button></div>
+    <div class="panel"><div><div class="ytf"></div><div class="lh" style="margin-top:0">YouTube lessons (${t.yt.length})</div><div class="vids">${t.yt.map(vidHtml).join('')}${ysearch(t)}</div>
+      <label class="ticks"><input type="checkbox" data-done="${t.id}"${done[t.id] ? ' checked' : ''}> Done: watched, read and written</label></div>
+      <div class="links"><div class="lh" style="margin-top:0">Read and practise</div>
+        <a href="guide.html#${t.id.toLowerCase()}">Study guide: <b>${t.id}</b><small>Definition, key points, the diagram to draw, tables</small></a>
+        ${t.ans.map(a => `<a href="papers.html#${a[0]}">Model answer: <b>${esc(a[0].toUpperCase())}</b><small>${esc(a[1])}</small></a>`).join('')}
+        <a href="trainer.html#cards">Recall trainer: flashcards<small>Pick ${esc(un.short)} in the trainer</small></a>
+        <a href="ask.html?q=${encodeURIComponent(t.short)}">Ask a doubt about ${esc(t.short)}<small>Answers from these notes first</small></a>
+      </div></div></article>`;
+}
+function drawList(){
+  const q = $('q').value.trim().toLowerCase();
+  const out = D.topics.filter(t => (!fu.value || t.u === +fu.value) && (!fh || t.pri === 'Hot') && (!fn || t.num) && (!fx || !t.asked) && (!q || (t.id + ' ' + t.title + ' ' + t.keys).toLowerCase().includes(q)));
+  let h = '', lastU = 0;
+  for (const t of out) { if (t.u !== lastU) { lastU = t.u; const un = D.units.find(u => u.n === t.u); h += `<h3 class="uh" style="--c:${ucol(t.u)}">${esc(un ? un.name : 'Unit ' + t.u)}</h3>`; } h += topicHtml(t); }
+  $('list').innerHTML = h || '<p class="sub">No topic matches.</p>';
+  drawProg();
+}
+function drawProg(){ const n = D.topics.filter(t => done[t.id]).length; $('pbar').style.width = (100 * n / D.topics.length) + '%'; $('ptxt').textContent = `${n} of ${D.topics.length} topics done`; }
+function openTopic(id){
+  if (!$(id.toLowerCase())) { fu.value = ''; fh = fn = fx = false; $('q').value = ''; syncBtns(); drawList(); }
+  const el = $(id.toLowerCase()); if (!el) return;
+  toggle(el, true); el.scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+function toggle(el, force){
+  const open = force ?? !el.classList.contains('open');
+  el.classList.toggle('open', open);
+  const b = el.querySelector('[data-t]'); b.setAttribute('aria-expanded', open); b.textContent = open ? 'Close' : 'Watch';
+  if (!open) el.querySelector('.ytf').innerHTML = '';
+}
+function syncBtns(){ $('fh').classList.toggle('on', fh); $('fn').classList.toggle('on', fn); $('fx').classList.toggle('on', fx); }
+document.addEventListener('click', e => { const a = e.target.closest('[data-open]'); if (a) { e.preventDefault(); openTopic(a.dataset.open); } });
+$('list').addEventListener('click', e => {
+  const y = e.target.closest('[data-y]');
+  if (y) { e.preventDefault(); const f = y.closest('.tp').querySelector('.ytf');
+    f.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(y.dataset.y)}?autoplay=1&rel=0" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    f.scrollIntoView({behavior: 'smooth', block: 'nearest'}); return; }
+  const b = e.target.closest('[data-t]'); if (b) toggle(b.closest('.tp')); });
+$('list').addEventListener('change', e => { const c = e.target.closest('[data-done]'); if (c) { done[c.dataset.done] = c.checked ? 1 : 0; store.set(K + '-done', done); c.closest('.tp').classList.toggle('done', c.checked); drawProg(); } });
+$('q').addEventListener('input', drawList);
+fu.addEventListener('change', drawList);
+$('fh').addEventListener('click', () => { fh = !fh; syncBtns(); drawList(); });
+$('fn').addEventListener('click', () => { fn = !fn; syncBtns(); drawList(); });
+$('fx').addEventListener('click', () => { fx = !fx; syncBtns(); drawList(); });
+drawPlan(); drawList();
+const hm = /^#(t\d+)$/i.exec(location.hash); if (hm) openTopic(hm[1].toUpperCase());
+}
+</script>
+</body>
+</html>

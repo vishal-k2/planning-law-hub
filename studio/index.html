@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Site Maker</title>
+<meta name="description" content="Upload a subject's notes, slides, syllabus and past papers; get a full study website: study guide, solved papers, predicted questions, recall trainer, YouTube lessons, revision plan and Ask a doubt.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="templates/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#17202a">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<nav class="bar" aria-label="App">
+  <a class="brand" href="#/"><b>SM</b><span>Study Site Maker</span></a>
+  <div class="barlinks">
+    <a href="#/" data-nav="home">Subjects</a>
+    <a href="#/settings" data-nav="settings">Settings</a>
+    <a href="#/help" data-nav="help">How it works</a>
+  </div>
+</nav>
+<main id="view" class="wrap" tabindex="-1"></main>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="lib/jszip.min.js"></script>
+<script src="lib/cfb.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
