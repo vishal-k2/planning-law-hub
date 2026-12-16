@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask a doubt · GATE AR 2027</title>
+<meta name="description" content="Ask any GATE AR doubt. Answers come from the study hub lessons first, then the internet.">
+<meta name="theme-color" content="#ffd23f">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/gate.css">
+<script>try{var t=localStorage.getItem('gate27-track');document.documentElement.dataset.track=(t==='B2'?'B2':'B1')}catch(e){document.documentElement.dataset.track='B1'}</script>
+<style>:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121519);--ink:light-dark(#17202a,#eef1f4);--mute:light-dark(#4b5563,#a7b0ba);--line:light-dark(#dfe3e8,#2c333b);--card:light-dark(#ffffff,#1a1f25);--soft:light-dark(#f4f5f7,#1a1f25);--band:light-dark(#ffd23f,#2b2510);--bandink:light-dark(#17202a,#ffe48a);--blue:light-dark(#2f6fdb,#7aa7ff);--red:#c8283a;--green:#23804a;--teal:#0c7678;--purple:#7b3fb5;--mark:light-dark(#fff1a8,#4a3f10)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+.awrap{max-width:880px;margin:0 auto;padding:0 max(4vw,16px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.aband{background:var(--band);color:var(--bandink);padding:clamp(20px,4vw,40px) 0 22px}
+.aband h1{font-size:clamp(34px,6vw,50px)}
+.aband p{margin:6px 0 16px;max-width:62ch}
+.ask{display:flex;gap:8px;align-items:stretch;background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:6px}
+.ask textarea{flex:1;font:inherit;font-size:17px;line-height:1.4;border:0;background:transparent;color:var(--ink);resize:none;padding:8px 8px;min-height:48px;outline:0}
+.ask:focus-within{box-shadow:0 0 0 3px var(--blue)}
+.go{flex:none;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.02em;border:0;border-radius:8px;background:var(--ink);color:var(--bg);min-width:84px;min-height:48px;padding:0 18px;cursor:pointer}
+.go:disabled{opacity:.55;cursor:progress}
+.go:focus-visible,.chip:focus-visible,.seg button:focus-visible,.btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.opts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px;font-size:15px;font-weight:600}
+.seg{display:inline-flex;border:1.5px solid var(--bandink);border-radius:999px;overflow:hidden}
+.seg button{font:inherit;font-size:15px;font-weight:600;min-height:40px;padding:4px 14px;border:0;background:transparent;color:var(--bandink);cursor:pointer}
+.seg button[aria-checked=true]{background:var(--bandink);color:var(--band)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips .lab{font-size:14px;font-weight:600;align-self:center;margin-right:2px}
+.chip{font:inherit;font-size:15px;min-height:40px;padding:6px 12px;border-radius:999px;border:1.5px solid light-dark(rgba(23,32,42,.35),rgba(255,228,138,.4));background:light-dark(rgba(255,255,255,.65),rgba(0,0,0,.2));color:var(--bandink);cursor:pointer;text-align:left}
+.chip:hover{background:var(--card)}
+main{padding-top:22px;padding-bottom:30px}
+.empty{color:var(--mute)}
+.blk{margin:0 0 26px}
+.blk>h2{font-size:26px;margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.blk>h2 .n{font:600 14px Barlow,sans-serif;color:var(--mute)}
+.ans{border:2px solid var(--ink);border-radius:12px;padding:16px 18px;background:var(--card)}
+.ans .who{font-size:13px;font-weight:600;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-bottom:8px}
+.ans .who b{color:var(--ink);font-size:14px}
+.pill{font-size:12px;font-weight:600;padding:1px 7px;border-radius:4px;background:var(--soft);border:1px solid var(--line);color:var(--mute)}
+.md p{margin:0 0 10px}.md ul,.md ol{margin:0 0 10px;padding-left:22px}.md li{margin:3px 0}
+.md h3,.md h4{font:700 20px/1.2 "Barlow Condensed",sans-serif;margin:14px 0 6px}
+.md strong{font-weight:600}
+.md table{border-collapse:collapse;width:100%;font-size:15.5px;margin:8px 0 12px}
+.md th,.md td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.md th{background:var(--soft)}
+.tw{overflow-x:auto}
+.cite{display:inline-block;font-size:12px;font-weight:700;text-decoration:none;padding:0 5px;border-radius:4px;background:light-dark(#e8efff,#1c2740);color:light-dark(#1d4ea8,#9dbcff);vertical-align:1px;margin:0 1px}
+.bn{font-size:12px;font-weight:600;padding:0 6px;border-radius:4px;background:light-dark(#fff1c2,#3a3112);color:light-dark(#5c4300,#ffe48a)}
+.wait{display:flex;align-items:center;gap:10px;color:var(--mute)}
+.spin{width:18px;height:18px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--ink);animation:sp 1s linear infinite;flex:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none;border-top-color:var(--line)}}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:6px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer}
+.btn.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:hover{border-color:var(--ink)}
+.note{font-size:14px;color:var(--mute);margin-top:10px}
+.quick{border-left:5px solid var(--green);background:var(--soft);border-radius:0 10px 10px 0;padding:12px 14px;margin-bottom:10px}
+.quick .q{font-weight:600}
+.quick .a{margin-top:4px}
+.src{border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:var(--card)}
+.src .kind{font-size:13px;font-weight:600;color:var(--mute);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.src .kind i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.src h3{font-size:20px;margin:4px 0 6px}
+.src h3 a{color:var(--ink);text-decoration:none}
+.src h3 a:hover{text-decoration:underline}
+.src .ex{font-size:16px}
+.src .ex p{margin:0 0 6px}
+.src .go2{font-size:15px;font-weight:600}
+mark{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px}
+.blank{font-size:16px;padding:8px 0;border-bottom:1px solid var(--line)}
+.blank:last-child{border-bottom:0}
+.blank b{color:var(--green)}
+.web{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px}
+.web a{display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:8px 14px;border:1.5px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);background:var(--card);font-weight:600}
+.web a small{font-weight:400;color:var(--mute);font-size:13px}
+.web a:hover{border-color:var(--ink)}
+.wiki{border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start}
+.wiki img{width:72px;height:72px;object-fit:cover;border-radius:6px;flex:none}
+.weak{background:light-dark(#fff6d1,#2b2510);border-radius:8px;padding:10px 12px;margin-bottom:12px;font-size:15.5px}
+.set{padding-bottom:40px}
+.set details{border:1.5px solid var(--line);border-radius:10px;padding:4px 14px}
+.set summary{font:700 20px "Barlow Condensed",sans-serif;min-height:44px;display:flex;align-items:center;cursor:pointer}
+.set label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer}
+.set input[type=radio]{width:20px;height:20px;margin-top:3px;flex:none}
+.set .key{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px 30px}
+.set .key input{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);flex:1 1 240px}
+.set ol{margin:4px 0 10px 30px;padding-left:18px;font-size:15.5px}
+footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--mute);font-size:14.5px}
+@media(max-width:600px){.ask{flex-direction:column}.go{width:100%}.blk>h2{font-size:24px}}
+</style>
+<script src="assets/gate.js" defer></script><script src="assets/ask.js" defer></script>
+</head>
+<body>
+<nav class="plbar" aria-label="Site"><a class="plbrand" href="./"><b>AR</b><span>GATE AR 2027</span></a><div class="pllinks"><a href="./">Hub</a><a href="guide.html">Study guide</a><a href="papers.html">Past papers</a><a href="trainer.html">Trainer</a><a href="mock.html">Mock test</a><a href="numericals.html">Numericals</a><a href="formulas.html">Formulas</a><a href="videos.html">Videos</a><a href="ask.html" aria-current=page>Ask a doubt</a><a href="../">Planning Law I</a></div></nav>
+<header class="aband"><div class="awrap">
+ <h1>Ask a doubt</h1>
+ <p>Type any question from GATE Architecture and Planning. The answer is written from this site's lessons, numericals and solved papers first. If they don't cover it, it comes from Wikipedia, and you get one-tap searches on YouTube and the web.</p>
+ <form class="ask" id="f" role="search">
+  <label for="q" class="sr">Your doubt</label>
+  <textarea id="q" rows="2" placeholder="For example: Radburn vs the neighbourhood unit?" enterkeyhint="send" autocomplete="off"></textarea>
+  <button class="go" id="go" type="submit">Ask</button>
+ </form>
+ <div class="opts"><span id="ml">Answer as</span>
+  <div class="seg" role="radiogroup" aria-labelledby="ml" id="mode">
+   <button type="button" role="radio" data-m="short" aria-checked="true">Short answer</button>
+   <button type="button" role="radio" data-m="zero" aria-checked="false">Explain from zero</button>
+   <button type="button" role="radio" data-m="solve" aria-checked="false">Solve step by step</button>
+  </div>
+ </div>
+ <div class="chips" id="ex"></div>
+</div></header>
+
+<main class="awrap" id="out" aria-live="polite"><p class="empty" id="hint">Your answer will show here, with the lessons it came from.</p></main>
+
+<section class="awrap set" aria-label="Settings">
+ <details id="set"><summary>AI answer settings</summary>
+  <label><input type="radio" name="ai" value="free"><span><b>Free AI, no sign-in</b> (default). Uses Pollinations, a free AI service. Your question and the matching notes are sent to it. If it is busy, the page waits and tries again.</span></label>
+  <label><input type="radio" name="ai" value="gemini"><span><b>My own Gemini key</b>, also free. Better answers and no wait. A key you already saved on the Planning Law I hub works here too.</span></label>
+  <div id="gem" hidden>
+   <ol>
+    <li>Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> and sign in with Google.</li>
+    <li>Tap <b>Create API key</b> and copy it.</li>
+    <li>Paste it here and tap Save. It stays only in this browser.</li>
+   </ol>
+   <div class="key"><input id="gkey" type="password" autocomplete="off" placeholder="Paste your Gemini API key"><button type="button" class="btn dark" id="gsave">Save</button><button type="button" class="btn" id="gdel">Remove</button></div>
+   <p class="note" id="gmsg">On Google's free plan, Google may use what you send to improve its products. Don't type anything private.</p>
+  </div>
+  <label><input type="radio" name="ai" value="off"><span><b>No AI.</b> Show only the matching notes and the internet links.</span></label>
+ </details>
+</section>
+
+<footer><div class="awrap"><p>Answers are written by an AI from the lessons on this site. AI can make mistakes: check every fact against the lesson it links to before you rely on it in the exam.</p></div></footer>
+
+</body>
+</html>
